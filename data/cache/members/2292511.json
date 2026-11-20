@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-09T18:57:55.405Z",
+  "fetchedAt": "2026-11-20T20:58:08.501Z",
   "data": {
     "aliasSessionStats": {
       "alias": {
@@ -20,15 +20,15 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.4444444444444444,
-            "ppm": 1.3333333333333333,
-            "eightBallMatchPointsEarned": 4,
-            "matchesWon": 2,
-            "matchesPlayed": 3,
+            "pa": 0.6666666666666666,
+            "ppm": 2,
+            "eightBallMatchPointsEarned": 12,
+            "matchesWon": 5,
+            "matchesPlayed": 6,
             "eightBallBreakAndRuns": 1,
-            "eightOnBreaks": 1,
+            "eightOnBreaks": 2,
             "miniSlams": 1,
-            "rackless": 0,
+            "rackless": 1,
             "__typename": "EightBallPlayer"
           },
           {
@@ -40,13 +40,13 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.4444444444444444,
-            "ppm": 1.3333333333333333,
-            "eightBallMatchPointsEarned": 4,
-            "matchesWon": 2,
-            "matchesPlayed": 3,
+            "pa": 0.3333333333333333,
+            "ppm": 1,
+            "eightBallMatchPointsEarned": 7,
+            "matchesWon": 3,
+            "matchesPlayed": 7,
             "eightBallBreakAndRuns": 1,
-            "eightOnBreaks": 0,
+            "eightOnBreaks": 1,
             "miniSlams": 0,
             "rackless": 0,
             "__typename": "EightBallPlayer"
@@ -922,9 +922,9 @@
               "id": 140,
               "__typename": "Session"
             },
-            "eightOnBreaks": 1,
+            "eightOnBreaks": 2,
             "eightBallBreakAndRuns": 1,
-            "rackless": 0,
+            "rackless": 1,
             "miniSlams": 1,
             "__typename": "EightBallPlayer"
           },
@@ -934,7 +934,7 @@
               "id": 140,
               "__typename": "Session"
             },
-            "eightOnBreaks": 0,
+            "eightOnBreaks": 1,
             "eightBallBreakAndRuns": 1,
             "rackless": 0,
             "miniSlams": 0,
@@ -1378,12 +1378,12 @@
         "EightBallStats": [
           {
             "id": 801707364,
-            "matchesWon": 269,
-            "matchesPlayed": 425,
+            "matchesWon": 275,
+            "matchesPlayed": 434,
             "CLA": 0,
-            "defensiveShotAvg": 0.47,
-            "matchCountForLastTwoYrs": 134,
-            "lastPlayed": "2026-10-08T00:00:00+00:00",
+            "defensiveShotAvg": 0.46,
+            "matchCountForLastTwoYrs": 133,
+            "lastPlayed": "2026-11-19T00:00:00+00:00",
             "__typename": "EightBallLifetimeStatistics"
           }
         ],
@@ -1561,8 +1561,8 @@
         "league": {
           "news": [
             {
-              "id": 57849,
-              "title": "NEW APA Ultra Lightweight Pullover Presale Offer",
+              "id": 58750,
+              "title": "15% Off APA Hats",
               "__typename": "News"
             },
             {
@@ -1594,10 +1594,7 @@
       "MembershipBannerQuery": {
         "viewer": {
           "id": 3175746,
-          "fee": {
-            "message": "Click Here to Renew Your 2027 Membership!",
-            "__typename": "MemberFee"
-          },
+          "fee": null,
           "__typename": "Member"
         }
       },
@@ -1740,28 +1737,17 @@
       "notificationBell": {
         "viewer": {
           "id": 3175746,
-          "notificationBellCount": 2,
+          "notificationBellCount": 1,
           "notifications": [
             {
-              "id": 321459950,
+              "id": 327507991,
               "type": "scoreSheetsReady",
               "title": "Scoresheets and Stats have been updated!",
               "body": "Scoresheets have been released and Stats for Division 068 have been updated",
               "isRead": false,
-              "createdDate": "2026-10-09T15:44:20+00:00",
+              "createdDate": "2026-11-13T20:59:17+00:00",
               "typeId": null,
-              "metaData": "{\"reportId\":13995673,\"leagueDivisionSessionScheduleMatchId\":51767522,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
-              "__typename": "Notification"
-            },
-            {
-              "id": 320372185,
-              "type": "scoreSheetsReady",
-              "title": "Scoresheets and Stats have been updated!",
-              "body": "Scoresheets have been released and Stats for Division 068 have been updated",
-              "isRead": false,
-              "createdDate": "2026-10-02T20:49:12+00:00",
-              "typeId": null,
-              "metaData": "{\"reportId\":13951357,\"leagueDivisionSessionScheduleMatchId\":51767517,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "metaData": "{\"reportId\":14241957,\"leagueDivisionSessionScheduleMatchId\":51767549,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
               "__typename": "Notification"
             }
           ],
@@ -1785,17 +1771,9 @@
               }
             }
           ],
-          "membershipExpires": "2026-12-31T23:59:59Z",
+          "membershipExpires": "2027-12-31T23:59:59Z",
           "setting": "890",
-          "fee": {
-            "message": "Click Here to Renew Your 2027 Membership!",
-            "discount": 0,
-            "year": 2027,
-            "amount": 30,
-            "tax": 0,
-            "total": 30,
-            "__typename": "MemberFee"
-          },
+          "fee": null,
           "__typename": "Member"
         }
       },
@@ -2130,15 +2108,15 @@
               "role": "MEMBER",
               "rosterPosition": 8,
               "nickName": null,
-              "matchesPlayed": 3,
-              "matchesWon": 2,
+              "matchesPlayed": 6,
+              "matchesWon": 5,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
                 "__typename": "Session"
               },
               "skillLevel": 6,
-              "rank": null,
+              "rank": 1,
               "team": {
                 "id": 13138609,
                 "name": "Here We Go!",
@@ -2157,15 +2135,15 @@
               "role": "CAPTAIN",
               "rosterPosition": 1,
               "nickName": null,
-              "matchesPlayed": 3,
-              "matchesWon": 2,
+              "matchesPlayed": 7,
+              "matchesWon": 3,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
                 "__typename": "Session"
               },
               "skillLevel": 6,
-              "rank": null,
+              "rank": 1,
               "team": {
                 "id": 13138608,
                 "name": "The Railhouse",

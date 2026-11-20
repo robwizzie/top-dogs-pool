@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-13T20:31:25.863Z",
+  "fetchedAt": "2026-11-20T20:57:28.204Z",
   "data": {
     "teamPage": {
       "team": {
@@ -160,31 +160,6 @@
             }
           },
           {
-            "id": 93021805,
-            "memberNumber": "08212226",
-            "displayName": "Jimmy Sammons",
-            "alias": {
-              "id": 2788151,
-              "league": {
-                "id": 890,
-                "slug": "southjersey",
-                "isMine": true,
-                "__typename": "League"
-              },
-              "__typename": "Alias"
-            },
-            "matchesWon": 0,
-            "matchesPlayed": 0,
-            "pa": 0,
-            "ppm": 0,
-            "skillLevel": 3,
-            "__typename": "EightBallPlayer",
-            "member": {
-              "id": 3086057,
-              "__typename": "Member"
-            }
-          },
-          {
             "id": 93021801,
             "memberNumber": "08211677",
             "displayName": "Kat Schuler",
@@ -258,6 +233,31 @@
               "id": 3272415,
               "__typename": "Member"
             }
+          },
+          {
+            "id": 93343752,
+            "memberNumber": "08203626",
+            "displayName": "April Pippin",
+            "alias": {
+              "id": 2607179,
+              "league": {
+                "id": 890,
+                "slug": "southjersey",
+                "isMine": true,
+                "__typename": "League"
+              },
+              "__typename": "Alias"
+            },
+            "matchesWon": 0,
+            "matchesPlayed": 0,
+            "pa": 0,
+            "ppm": 0,
+            "skillLevel": 3,
+            "__typename": "EightBallPlayer",
+            "member": {
+              "id": 2965675,
+              "__typename": "Member"
+            }
           }
         ],
         "__typename": "Team"
@@ -267,8 +267,8 @@
       "team": {
         "id": 13139011,
         "sessionBonusPoints": 0,
-        "sessionPoints": 112,
-        "sessionTotalPoints": 112,
+        "sessionPoints": 124,
+        "sessionTotalPoints": 124,
         "division": {
           "id": 441441,
           "isTournament": false,
@@ -1003,11 +1003,28 @@
             "isPaid": null,
             "isTournament": false,
             "isScored": true,
-            "isFinalized": false,
+            "isFinalized": true,
             "isPlayoff": false,
             "description": null,
             "tableNumber": null,
-            "results": [],
+            "results": [
+              {
+                "homeAway": "HOME",
+                "points": {
+                  "total": 0,
+                  "__typename": "MatchResultPoints"
+                },
+                "__typename": "MatchResult"
+              },
+              {
+                "homeAway": "AWAY",
+                "points": {
+                  "total": 12,
+                  "__typename": "MatchResultPoints"
+                },
+                "__typename": "MatchResult"
+              }
+            ],
             "timeZone": {
               "id": "169",
               "name": "America/New_York",
@@ -1055,13 +1072,13 @@
             "type": "EIGHT",
             "id": 51767548,
             "isBye": false,
-            "status": "UNPLAYED",
+            "status": "COMPLETED",
             "scoresheet": null,
             "startTime": "2026-11-17T19:30:00-05:00",
             "isMine": false,
             "isPaid": null,
             "isTournament": false,
-            "isScored": false,
+            "isScored": true,
             "isFinalized": false,
             "isPlayoff": false,
             "description": null,

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-13T20:32:46.860Z",
+  "fetchedAt": "2026-11-20T20:59:45.466Z",
   "data": {
     "aliasSessionStats": {
       "alias": {
@@ -20,11 +20,11 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.5,
-            "ppm": 1.5,
+            "pa": 0.39999999999999997,
+            "ppm": 1.2,
             "eightBallMatchPointsEarned": 6,
             "matchesWon": 2,
-            "matchesPlayed": 4,
+            "matchesPlayed": 5,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
@@ -182,7 +182,7 @@
               "id": 140,
               "__typename": "Session"
             },
-            "nineOnSnaps": 0,
+            "nineOnSnaps": 1,
             "nineBallBreakAndRuns": 0,
             "miniSlams": 0,
             "skunks": 0,
@@ -350,24 +350,24 @@
         "EightBallStats": [
           {
             "id": 803215822,
-            "matchesWon": 61,
-            "matchesPlayed": 126,
+            "matchesWon": 62,
+            "matchesPlayed": 127,
             "CLA": 0,
-            "defensiveShotAvg": 2.86,
-            "matchCountForLastTwoYrs": 51,
-            "lastPlayed": "2026-11-10T00:00:00+00:00",
+            "defensiveShotAvg": 3.2,
+            "matchCountForLastTwoYrs": 52,
+            "lastPlayed": "2026-11-17T00:00:00+00:00",
             "__typename": "EightBallLifetimeStatistics"
           }
         ],
         "NineBallStats": [
           {
             "id": 903215822,
-            "matchesWon": 91,
-            "matchesPlayed": 174,
+            "matchesWon": 92,
+            "matchesPlayed": 175,
             "CLA": 0,
-            "defensiveShotAvg": 1.56,
-            "matchCountForLastTwoYrs": 62,
-            "lastPlayed": "2026-11-09T00:00:00+00:00",
+            "defensiveShotAvg": 1.55,
+            "matchCountForLastTwoYrs": 61,
+            "lastPlayed": "2026-11-16T00:00:00+00:00",
             "__typename": "NineBallLifetimeStatistics"
           }
         ],
@@ -510,6 +510,11 @@
         "feature": false,
         "league": {
           "news": [
+            {
+              "id": 58750,
+              "title": "15% Off APA Hats",
+              "__typename": "News"
+            },
             {
               "id": 57704,
               "title": "Scorekeeper Tablet Mode Is Available Now",
@@ -685,14 +690,14 @@
           "notificationBellCount": 1,
           "notifications": [
             {
-              "id": 326264045,
+              "id": 327507991,
               "type": "scoreSheetsReady",
               "title": "Scoresheets and Stats have been updated!",
               "body": "Scoresheets have been released and Stats for Division 068 have been updated",
               "isRead": false,
-              "createdDate": "2026-11-06T16:17:52+00:00",
+              "createdDate": "2026-11-13T20:59:17+00:00",
               "typeId": null,
-              "metaData": "{\"reportId\":14193083,\"leagueDivisionSessionScheduleMatchId\":51767544,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "metaData": "{\"reportId\":14241957,\"leagueDivisionSessionScheduleMatchId\":51767549,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
               "__typename": "Notification"
             }
           ],
@@ -1054,15 +1059,15 @@
               "role": "MEMBER",
               "rosterPosition": 3,
               "nickName": null,
-              "matchesPlayed": 2,
-              "matchesWon": 1,
+              "matchesPlayed": 3,
+              "matchesWon": 2,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
                 "__typename": "Session"
               },
               "skillLevel": 4,
-              "rank": null,
+              "rank": 1,
               "team": {
                 "id": 13139210,
                 "name": "Chalk to the Hand",
@@ -1081,7 +1086,7 @@
               "role": "MEMBER",
               "rosterPosition": 5,
               "nickName": null,
-              "matchesPlayed": 4,
+              "matchesPlayed": 5,
               "matchesWon": 2,
               "session": {
                 "id": 140,
@@ -1089,7 +1094,7 @@
                 "__typename": "Session"
               },
               "skillLevel": 4,
-              "rank": 6,
+              "rank": 8,
               "team": {
                 "id": 13139029,
                 "name": "Lights Out",

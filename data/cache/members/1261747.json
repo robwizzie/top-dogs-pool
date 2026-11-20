@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-13T20:38:25.962Z",
+  "fetchedAt": "2026-11-20T21:04:41.415Z",
   "data": {
     "aliasSessionStats": {
       "alias": {
@@ -20,15 +20,15 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.19047619047619047,
-            "ppm": 0.5714285714285714,
-            "eightBallMatchPointsEarned": 4,
-            "matchesWon": 2,
-            "matchesPlayed": 7,
+            "pa": 0.2916666666666667,
+            "ppm": 0.875,
+            "eightBallMatchPointsEarned": 7,
+            "matchesWon": 3,
+            "matchesPlayed": 8,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
-            "rackless": 0,
+            "rackless": 1,
             "__typename": "EightBallPlayer"
           },
           {
@@ -40,11 +40,11 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.3333333333333333,
-            "ppm": 1,
+            "pa": 0.2777777777777778,
+            "ppm": 0.8333333333333334,
             "eightBallMatchPointsEarned": 5,
             "matchesWon": 2,
-            "matchesPlayed": 5,
+            "matchesPlayed": 6,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
@@ -579,7 +579,7 @@
             },
             "eightOnBreaks": 0,
             "eightBallBreakAndRuns": 0,
-            "rackless": 0,
+            "rackless": 1,
             "miniSlams": 0,
             "__typename": "EightBallPlayer"
           },
@@ -986,11 +986,11 @@
           {
             "id": 801111230,
             "matchesWon": 110,
-            "matchesPlayed": 223,
+            "matchesPlayed": 224,
             "CLA": 0,
-            "defensiveShotAvg": 1.54,
+            "defensiveShotAvg": 1.55,
             "matchCountForLastTwoYrs": 132,
-            "lastPlayed": "2026-11-12T00:00:00+00:00",
+            "lastPlayed": "2026-11-17T00:00:00+00:00",
             "__typename": "EightBallLifetimeStatistics"
           }
         ],
@@ -1111,6 +1111,12 @@
       }
     },
     "memberTeams": {
+      "GenerateAccessTokenMutation": {
+        "generateAccessToken": {
+          "accessToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Im9seWR1dTRod0xkdHBJTEFsRGVtZi1YYjZNWjhueWg2bC1UdzN6bTRZQnMifQ.eyJjYW5WaWV3TWFnYXppbmUiOnRydWUsInVzZXJUeXBlIjoiTUVNQkVSIiwiYXBwbGljYXRpb25SZWZyZXNoVG9rZW5JZCI6IjgyMTMwMDgiLCJpYXQiOjE3OTUyMDg2NzcsImV4cCI6MTc5NTIwOTU3NywiaXNzIjoiQVBBIiwic3ViIjoiMjEyNDYwNCJ9.sHruSmtDTL36F_1qkY1E9YUcFJKK6JcjCLgn0TBuK_ndn-P_vmq2WZqGC-251braFFmyLxV3QS95aSY-W8CMY4tDw4nLcm9yMsBnTqzOJFwA9tASHkS9dXmuAuZtLPmoxbQZdokm7ss_eUBZ4GdaA_x-JovZ_CpLNFtvsu4aSrAf11kW9hpqsTAYerI2rcgAiTZSj9YNv5uE_1QM_WcThpc82LRqyaq8ZRYamM4XKaPf5ApFgFBuX0AKNzZlbfKbY9FFdWTkaHIdXzPpcgeFTj6aLTuJkGmuE8jofYTl8eWd3jEBhe4VEqRi8C9j3VY7JJDA8LNEWkxWzv1FHO8-Mw",
+          "__typename": "AccessTokenPayload"
+        }
+      },
       "viewerLeagues": {
         "viewer": {
           "id": 3175746,
@@ -1145,6 +1151,11 @@
         "feature": false,
         "league": {
           "news": [
+            {
+              "id": 58750,
+              "title": "15% Off APA Hats",
+              "__typename": "News"
+            },
             {
               "id": 57704,
               "title": "Scorekeeper Tablet Mode Is Available Now",
@@ -1320,14 +1331,14 @@
           "notificationBellCount": 1,
           "notifications": [
             {
-              "id": 326264045,
+              "id": 327507991,
               "type": "scoreSheetsReady",
               "title": "Scoresheets and Stats have been updated!",
               "body": "Scoresheets have been released and Stats for Division 068 have been updated",
               "isRead": false,
-              "createdDate": "2026-11-06T16:17:52+00:00",
+              "createdDate": "2026-11-13T20:59:17+00:00",
               "typeId": null,
-              "metaData": "{\"reportId\":14193083,\"leagueDivisionSessionScheduleMatchId\":51767544,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "metaData": "{\"reportId\":14241957,\"leagueDivisionSessionScheduleMatchId\":51767549,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
               "__typename": "Notification"
             }
           ],
@@ -1689,15 +1700,15 @@
               "role": "CO_CAPTAIN",
               "rosterPosition": 2,
               "nickName": null,
-              "matchesPlayed": 7,
-              "matchesWon": 2,
+              "matchesPlayed": 8,
+              "matchesWon": 3,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
                 "__typename": "Session"
               },
               "skillLevel": 4,
-              "rank": 9,
+              "rank": 11,
               "team": {
                 "id": 13138979,
                 "name": "All Pockets Available",
@@ -1716,7 +1727,7 @@
               "role": "CO_CAPTAIN",
               "rosterPosition": 2,
               "nickName": null,
-              "matchesPlayed": 5,
+              "matchesPlayed": 6,
               "matchesWon": 2,
               "session": {
                 "id": 140,
@@ -1724,7 +1735,7 @@
                 "__typename": "Session"
               },
               "skillLevel": 4,
-              "rank": 6,
+              "rank": 10,
               "team": {
                 "id": 13138982,
                 "name": "Break 8 Away",

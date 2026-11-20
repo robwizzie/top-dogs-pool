@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-13T20:37:15.715Z",
+  "fetchedAt": "2026-11-20T21:03:15.191Z",
   "data": {
     "aliasSessionStats": {
       "alias": {
@@ -60,13 +60,13 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.3333333333333333,
-            "ppm": 1,
-            "eightBallMatchPointsEarned": 6,
-            "matchesWon": 2,
-            "matchesPlayed": 6,
+            "pa": 0.4285714285714286,
+            "ppm": 1.2857142857142858,
+            "eightBallMatchPointsEarned": 9,
+            "matchesWon": 3,
+            "matchesPlayed": 7,
             "eightBallBreakAndRuns": 0,
-            "eightOnBreaks": 0,
+            "eightOnBreaks": 1,
             "miniSlams": 0,
             "rackless": 0,
             "__typename": "EightBallPlayer"
@@ -1278,7 +1278,7 @@
               "id": 140,
               "__typename": "Session"
             },
-            "eightOnBreaks": 0,
+            "eightOnBreaks": 1,
             "eightBallBreakAndRuns": 0,
             "rackless": 0,
             "miniSlams": 0,
@@ -2202,24 +2202,24 @@
         "EightBallStats": [
           {
             "id": 802638299,
-            "matchesWon": 326,
-            "matchesPlayed": 609,
+            "matchesWon": 329,
+            "matchesPlayed": 612,
             "CLA": 0,
             "defensiveShotAvg": 2.27,
-            "matchCountForLastTwoYrs": 214,
-            "lastPlayed": "2026-11-12T00:00:00+00:00",
+            "matchCountForLastTwoYrs": 216,
+            "lastPlayed": "2026-11-19T00:00:00+00:00",
             "__typename": "EightBallLifetimeStatistics"
           }
         ],
         "NineBallStats": [
           {
             "id": 902638299,
-            "matchesWon": 183,
-            "matchesPlayed": 338,
+            "matchesWon": 184,
+            "matchesPlayed": 339,
             "CLA": 0,
             "defensiveShotAvg": 2.33,
             "matchCountForLastTwoYrs": 87,
-            "lastPlayed": "2026-11-09T00:00:00+00:00",
+            "lastPlayed": "2026-11-16T00:00:00+00:00",
             "__typename": "NineBallLifetimeStatistics"
           }
         ],
@@ -2384,6 +2384,11 @@
         "feature": false,
         "league": {
           "news": [
+            {
+              "id": 58750,
+              "title": "15% Off APA Hats",
+              "__typename": "News"
+            },
             {
               "id": 57704,
               "title": "Scorekeeper Tablet Mode Is Available Now",
@@ -2559,14 +2564,14 @@
           "notificationBellCount": 1,
           "notifications": [
             {
-              "id": 326264045,
+              "id": 327507991,
               "type": "scoreSheetsReady",
               "title": "Scoresheets and Stats have been updated!",
               "body": "Scoresheets have been released and Stats for Division 068 have been updated",
               "isRead": false,
-              "createdDate": "2026-11-06T16:17:52+00:00",
+              "createdDate": "2026-11-13T20:59:17+00:00",
               "typeId": null,
-              "metaData": "{\"reportId\":14193083,\"leagueDivisionSessionScheduleMatchId\":51767544,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "metaData": "{\"reportId\":14241957,\"leagueDivisionSessionScheduleMatchId\":51767549,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
               "__typename": "Notification"
             }
           ],
@@ -2928,8 +2933,8 @@
               "role": "CAPTAIN",
               "rosterPosition": 1,
               "nickName": "Joe ($807)",
-              "matchesPlayed": 5,
-              "matchesWon": 1,
+              "matchesPlayed": 6,
+              "matchesWon": 2,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
@@ -2990,7 +2995,7 @@
                 "__typename": "Session"
               },
               "skillLevel": 5,
-              "rank": 9,
+              "rank": 8,
               "team": {
                 "id": 13138999,
                 "name": "The Office Buds",
@@ -3009,15 +3014,15 @@
               "role": "MEMBER",
               "rosterPosition": 7,
               "nickName": "Joe ($807)",
-              "matchesPlayed": 6,
-              "matchesWon": 2,
+              "matchesPlayed": 7,
+              "matchesWon": 3,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
                 "__typename": "Session"
               },
               "skillLevel": 5,
-              "rank": 4,
+              "rank": 5,
               "team": {
                 "id": 13139003,
                 "name": "Wicktory",

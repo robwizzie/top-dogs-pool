@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-02T21:21:16.340Z",
+  "fetchedAt": "2026-11-20T21:07:13.846Z",
   "data": {
     "aliasSessionStats": {
       "alias": {
@@ -20,11 +20,11 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 1,
-            "ppm": 3,
-            "eightBallMatchPointsEarned": 3,
-            "matchesWon": 1,
-            "matchesPlayed": 1,
+            "pa": 0.6666666666666666,
+            "ppm": 2,
+            "eightBallMatchPointsEarned": 8,
+            "matchesWon": 3,
+            "matchesPlayed": 4,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
@@ -2223,12 +2223,12 @@
         "EightBallStats": [
           {
             "id": 802169369,
-            "matchesWon": 469,
-            "matchesPlayed": 784,
+            "matchesWon": 473,
+            "matchesPlayed": 791,
             "CLA": 7,
-            "defensiveShotAvg": 1.5,
-            "matchCountForLastTwoYrs": 154,
-            "lastPlayed": "2026-09-29T00:00:00+00:00",
+            "defensiveShotAvg": 1.51,
+            "matchCountForLastTwoYrs": 153,
+            "lastPlayed": "2026-11-10T00:00:00+00:00",
             "__typename": "EightBallLifetimeStatistics"
           }
         ],
@@ -2239,7 +2239,7 @@
             "matchesPlayed": 68,
             "CLA": 0,
             "defensiveShotAvg": 1.63,
-            "matchCountForLastTwoYrs": 34,
+            "matchCountForLastTwoYrs": 39,
             "lastPlayed": "2023-12-04T00:00:00+00:00",
             "__typename": "NineBallLifetimeStatistics"
           }
@@ -2472,18 +2472,13 @@
         "league": {
           "news": [
             {
-              "id": 57749,
-              "title": "15% Off American Poolplayer T-shirts",
+              "id": 58750,
+              "title": "15% Off APA Hats",
               "__typename": "News"
             },
             {
               "id": 57704,
               "title": "Scorekeeper Tablet Mode Is Available Now",
-              "__typename": "News"
-            },
-            {
-              "id": 57490,
-              "title": "Update Scorekeeper Today!!!",
               "__typename": "News"
             },
             {
@@ -2510,10 +2505,7 @@
       "MembershipBannerQuery": {
         "viewer": {
           "id": 3175746,
-          "fee": {
-            "message": "Click Here to Renew Your 2027 Membership!",
-            "__typename": "MemberFee"
-          },
+          "fee": null,
           "__typename": "Member"
         }
       },
@@ -2656,28 +2648,17 @@
       "notificationBell": {
         "viewer": {
           "id": 3175746,
-          "notificationBellCount": 2,
+          "notificationBellCount": 1,
           "notifications": [
             {
-              "id": 320372185,
+              "id": 327507991,
               "type": "scoreSheetsReady",
               "title": "Scoresheets and Stats have been updated!",
               "body": "Scoresheets have been released and Stats for Division 068 have been updated",
               "isRead": false,
-              "createdDate": "2026-10-02T20:49:12+00:00",
+              "createdDate": "2026-11-13T20:59:17+00:00",
               "typeId": null,
-              "metaData": "{\"reportId\":13951357,\"leagueDivisionSessionScheduleMatchId\":51767517,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
-              "__typename": "Notification"
-            },
-            {
-              "id": 319191433,
-              "type": "scoreSheetsReady",
-              "title": "Scoresheets and Stats have been updated!",
-              "body": "Scoresheets have been released and Stats for Division 068 have been updated",
-              "isRead": false,
-              "createdDate": "2026-09-25T17:19:23+00:00",
-              "typeId": null,
-              "metaData": "{\"reportId\":13901948,\"leagueDivisionSessionScheduleMatchId\":51767512,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "metaData": "{\"reportId\":14241957,\"leagueDivisionSessionScheduleMatchId\":51767549,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
               "__typename": "Notification"
             }
           ],
@@ -2701,17 +2682,9 @@
               }
             }
           ],
-          "membershipExpires": "2026-12-31T23:59:59Z",
+          "membershipExpires": "2027-12-31T23:59:59Z",
           "setting": "890",
-          "fee": {
-            "message": "Click Here to Renew Your 2027 Membership!",
-            "discount": 0,
-            "year": 2027,
-            "amount": 30,
-            "tax": 0,
-            "total": 30,
-            "__typename": "MemberFee"
-          },
+          "fee": null,
           "__typename": "Member"
         }
       },
@@ -3047,8 +3020,8 @@
               "role": "MEMBER",
               "rosterPosition": 5,
               "nickName": "Freddy",
-              "matchesPlayed": 1,
-              "matchesWon": 1,
+              "matchesPlayed": 4,
+              "matchesWon": 3,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",

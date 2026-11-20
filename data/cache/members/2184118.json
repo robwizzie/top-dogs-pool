@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-16T17:28:38.927Z",
+  "fetchedAt": "2026-11-20T21:06:17.203Z",
   "data": {
     "aliasSessionStats": {
       "alias": {
@@ -20,11 +20,11 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.4166666666666667,
-            "ppm": 1.25,
-            "eightBallMatchPointsEarned": 5,
-            "matchesWon": 2,
-            "matchesPlayed": 4,
+            "pa": 0.4666666666666666,
+            "ppm": 1.4,
+            "eightBallMatchPointsEarned": 7,
+            "matchesWon": 3,
+            "matchesPlayed": 5,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
@@ -40,13 +40,13 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.7777777777777778,
-            "ppm": 2.3333333333333335,
-            "eightBallMatchPointsEarned": 7,
-            "matchesWon": 3,
-            "matchesPlayed": 3,
+            "pa": 0.5238095238095238,
+            "ppm": 1.5714285714285714,
+            "eightBallMatchPointsEarned": 11,
+            "matchesWon": 5,
+            "matchesPlayed": 7,
             "eightBallBreakAndRuns": 1,
-            "eightOnBreaks": 0,
+            "eightOnBreaks": 1,
             "miniSlams": 0,
             "rackless": 1,
             "__typename": "EightBallPlayer"
@@ -984,7 +984,7 @@
               "id": 140,
               "__typename": "Session"
             },
-            "nineOnSnaps": 1,
+            "nineOnSnaps": 5,
             "nineBallBreakAndRuns": 0,
             "miniSlams": 0,
             "skunks": 0,
@@ -997,7 +997,7 @@
               "__typename": "Session"
             },
             "nineOnSnaps": 0,
-            "nineBallBreakAndRuns": 0,
+            "nineBallBreakAndRuns": 1,
             "miniSlams": 0,
             "skunks": 0,
             "__typename": "NineBallPlayer"
@@ -1008,7 +1008,7 @@
               "id": 140,
               "__typename": "Session"
             },
-            "eightOnBreaks": 0,
+            "eightOnBreaks": 1,
             "eightBallBreakAndRuns": 1,
             "rackless": 1,
             "miniSlams": 0,
@@ -2136,24 +2136,24 @@
         "EightBallStats": [
           {
             "id": 801575019,
-            "matchesWon": 189,
-            "matchesPlayed": 365,
+            "matchesWon": 193,
+            "matchesPlayed": 372,
             "CLA": 5,
-            "defensiveShotAvg": 3.12,
-            "matchCountForLastTwoYrs": 101,
-            "lastPlayed": "2026-10-15T00:00:00+00:00",
+            "defensiveShotAvg": 3.13,
+            "matchCountForLastTwoYrs": 107,
+            "lastPlayed": "2026-11-19T00:00:00+00:00",
             "__typename": "EightBallLifetimeStatistics"
           }
         ],
         "NineBallStats": [
           {
             "id": 901575019,
-            "matchesWon": 310,
-            "matchesPlayed": 611,
+            "matchesWon": 316,
+            "matchesPlayed": 619,
             "CLA": 0,
-            "defensiveShotAvg": 2.6,
+            "defensiveShotAvg": 2.63,
             "matchCountForLastTwoYrs": 78,
-            "lastPlayed": "2026-10-12T00:00:00+00:00",
+            "lastPlayed": "2026-11-16T00:00:00+00:00",
             "__typename": "NineBallLifetimeStatistics"
           }
         ],
@@ -2473,6 +2473,11 @@
         "league": {
           "news": [
             {
+              "id": 58750,
+              "title": "15% Off APA Hats",
+              "__typename": "News"
+            },
+            {
               "id": 57704,
               "title": "Scorekeeper Tablet Mode Is Available Now",
               "__typename": "News"
@@ -2501,10 +2506,7 @@
       "MembershipBannerQuery": {
         "viewer": {
           "id": 3175746,
-          "fee": {
-            "message": "Click Here to Renew Your 2027 Membership!",
-            "__typename": "MemberFee"
-          },
+          "fee": null,
           "__typename": "Member"
         }
       },
@@ -2647,28 +2649,17 @@
       "notificationBell": {
         "viewer": {
           "id": 3175746,
-          "notificationBellCount": 2,
+          "notificationBellCount": 1,
           "notifications": [
             {
-              "id": 322640538,
+              "id": 327507991,
               "type": "scoreSheetsReady",
               "title": "Scoresheets and Stats have been updated!",
               "body": "Scoresheets have been released and Stats for Division 068 have been updated",
               "isRead": false,
-              "createdDate": "2026-10-16T15:34:02+00:00",
+              "createdDate": "2026-11-13T20:59:17+00:00",
               "typeId": null,
-              "metaData": "{\"reportId\":14043779,\"leagueDivisionSessionScheduleMatchId\":51767530,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
-              "__typename": "Notification"
-            },
-            {
-              "id": 321459950,
-              "type": "scoreSheetsReady",
-              "title": "Scoresheets and Stats have been updated!",
-              "body": "Scoresheets have been released and Stats for Division 068 have been updated",
-              "isRead": false,
-              "createdDate": "2026-10-09T15:44:20+00:00",
-              "typeId": null,
-              "metaData": "{\"reportId\":13995673,\"leagueDivisionSessionScheduleMatchId\":51767522,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "metaData": "{\"reportId\":14241957,\"leagueDivisionSessionScheduleMatchId\":51767549,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
               "__typename": "Notification"
             }
           ],
@@ -2692,17 +2683,9 @@
               }
             }
           ],
-          "membershipExpires": "2026-12-31T23:59:59Z",
+          "membershipExpires": "2027-12-31T23:59:59Z",
           "setting": "890",
-          "fee": {
-            "message": "Click Here to Renew Your 2027 Membership!",
-            "discount": 0,
-            "year": 2027,
-            "amount": 30,
-            "tax": 0,
-            "total": 30,
-            "__typename": "MemberFee"
-          },
+          "fee": null,
           "__typename": "Member"
         }
       },
@@ -3038,15 +3021,15 @@
               "role": "MEMBER",
               "rosterPosition": 5,
               "nickName": "Lazo",
-              "matchesPlayed": 4,
-              "matchesWon": 2,
+              "matchesPlayed": 5,
+              "matchesWon": 3,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
                 "__typename": "Session"
               },
               "skillLevel": 6,
-              "rank": null,
+              "rank": 1,
               "team": {
                 "id": 13138612,
                 "name": "8 Balls for Sale",
@@ -3065,8 +3048,8 @@
               "role": "MEMBER",
               "rosterPosition": 7,
               "nickName": "Lazo",
-              "matchesPlayed": 4,
-              "matchesWon": 3,
+              "matchesPlayed": 6,
+              "matchesWon": 5,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
@@ -3092,8 +3075,8 @@
               "role": "MEMBER",
               "rosterPosition": 4,
               "nickName": "Lazo",
-              "matchesPlayed": 2,
-              "matchesWon": 1,
+              "matchesPlayed": 3,
+              "matchesWon": 2,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
@@ -3119,15 +3102,15 @@
               "role": "MEMBER",
               "rosterPosition": 7,
               "nickName": "Lazo",
-              "matchesPlayed": 3,
-              "matchesWon": 3,
+              "matchesPlayed": 7,
+              "matchesWon": 5,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
                 "__typename": "Session"
               },
               "skillLevel": 6,
-              "rank": null,
+              "rank": 1,
               "team": {
                 "id": 13139181,
                 "name": "Jack's or Better",
