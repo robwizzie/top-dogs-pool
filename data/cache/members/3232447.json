@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-20T20:59:03.778Z",
+  "fetchedAt": "2026-11-27T21:51:55.599Z",
   "data": {
     "aliasSessionStats": {
       "alias": {
@@ -20,11 +20,11 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.5555555555555556,
-            "ppm": 1.6666666666666667,
-            "eightBallMatchPointsEarned": 5,
-            "matchesWon": 2,
-            "matchesPlayed": 3,
+            "pa": 0.5833333333333334,
+            "ppm": 1.75,
+            "eightBallMatchPointsEarned": 7,
+            "matchesWon": 3,
+            "matchesPlayed": 4,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
@@ -40,11 +40,11 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.5,
-            "ppm": 1.5,
+            "pa": 0.39999999999999997,
+            "ppm": 1.2,
             "eightBallMatchPointsEarned": 6,
             "matchesWon": 3,
-            "matchesPlayed": 4,
+            "matchesPlayed": 5,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
@@ -1314,7 +1314,7 @@
             "matchesPlayed": 238,
             "CLA": 0,
             "defensiveShotAvg": 0.96,
-            "matchCountForLastTwoYrs": 110,
+            "matchCountForLastTwoYrs": 107,
             "lastPlayed": "2026-11-19T00:00:00+00:00",
             "__typename": "EightBallLifetimeStatistics"
           }
@@ -1326,7 +1326,7 @@
             "matchesPlayed": 154,
             "CLA": 0,
             "defensiveShotAvg": 1.25,
-            "matchCountForLastTwoYrs": 107,
+            "matchCountForLastTwoYrs": 103,
             "lastPlayed": "2026-11-09T00:00:00+00:00",
             "__typename": "NineBallLifetimeStatistics"
           }
@@ -1437,6 +1437,21 @@
         "feature": false,
         "league": {
           "news": [
+            {
+              "id": 58957,
+              "title": "15% Off APA Tumblers",
+              "__typename": "News"
+            },
+            {
+              "id": 58958,
+              "title": "15% Off APA T-Shirts",
+              "__typename": "News"
+            },
+            {
+              "id": 58853,
+              "title": "15% Off APA Jerseys",
+              "__typename": "News"
+            },
             {
               "id": 58750,
               "title": "15% Off APA Hats",
@@ -1614,17 +1629,28 @@
       "notificationBell": {
         "viewer": {
           "id": 3175746,
-          "notificationBellCount": 1,
+          "notificationBellCount": 2,
           "notifications": [
             {
-              "id": 327507991,
+              "id": 329652416,
               "type": "scoreSheetsReady",
               "title": "Scoresheets and Stats have been updated!",
               "body": "Scoresheets have been released and Stats for Division 068 have been updated",
               "isRead": false,
-              "createdDate": "2026-11-13T20:59:17+00:00",
+              "createdDate": "2026-11-26T12:27:44+00:00",
               "typeId": null,
-              "metaData": "{\"reportId\":14241957,\"leagueDivisionSessionScheduleMatchId\":51767549,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "metaData": "{\"reportId\":14322918,\"leagueDivisionSessionScheduleMatchId\":51767557,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "__typename": "Notification"
+            },
+            {
+              "id": 328801231,
+              "type": "scoreSheetsReady",
+              "title": "Scoresheets and Stats have been updated!",
+              "body": "Scoresheets have been released and Stats for Division 068 have been updated",
+              "isRead": false,
+              "createdDate": "2026-11-20T22:12:50+00:00",
+              "typeId": null,
+              "metaData": "{\"reportId\":14291698,\"leagueDivisionSessionScheduleMatchId\":51767552,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
               "__typename": "Notification"
             }
           ],
@@ -1994,7 +2020,7 @@
                 "__typename": "Session"
               },
               "skillLevel": 4,
-              "rank": 2,
+              "rank": 5,
               "team": {
                 "id": 13139077,
                 "name": "Diamond Cutters",
@@ -2013,8 +2039,8 @@
               "role": "MEMBER",
               "rosterPosition": 5,
               "nickName": null,
-              "matchesPlayed": 3,
-              "matchesWon": 2,
+              "matchesPlayed": 4,
+              "matchesWon": 3,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
@@ -2048,7 +2074,7 @@
                 "__typename": "Session"
               },
               "skillLevel": 4,
-              "rank": 9,
+              "rank": 13,
               "team": {
                 "id": 13139081,
                 "name": "Scratch N Sniff",
@@ -2067,7 +2093,7 @@
               "role": "MEMBER",
               "rosterPosition": 7,
               "nickName": null,
-              "matchesPlayed": 4,
+              "matchesPlayed": 5,
               "matchesWon": 3,
               "session": {
                 "id": 140,
@@ -2075,7 +2101,7 @@
                 "__typename": "Session"
               },
               "skillLevel": 4,
-              "rank": 8,
+              "rank": 11,
               "team": {
                 "id": 13138608,
                 "name": "The Railhouse",

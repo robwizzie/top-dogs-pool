@@ -1,13 +1,13 @@
 {
-  "fetchedAt": "2026-11-20T20:57:49.499Z",
+  "fetchedAt": "2026-11-27T21:48:56.846Z",
   "data": {
     "teamPage": {
       "team": {
         "id": 13138612,
         "name": "8 Balls for Sale",
         "number": "06804",
-        "isTied": true,
-        "standing": 3,
+        "isTied": false,
+        "standing": 4,
         "division": {
           "id": 441441,
           "name": "Gl-68",
@@ -73,10 +73,10 @@
               },
               "__typename": "Alias"
             },
-            "matchesWon": 4,
-            "matchesPlayed": 5,
-            "pa": 0.6,
-            "ppm": 1.8,
+            "matchesWon": 5,
+            "matchesPlayed": 6,
+            "pa": 0.611111111111111,
+            "ppm": 1.8333333333333333,
             "skillLevel": 6,
             "__typename": "EightBallPlayer",
             "member": {
@@ -123,11 +123,11 @@
               },
               "__typename": "Alias"
             },
-            "matchesWon": 2,
-            "matchesPlayed": 7,
-            "pa": 0.2857142857142857,
-            "ppm": 0.8571428571428571,
-            "skillLevel": 4,
+            "matchesWon": 3,
+            "matchesPlayed": 9,
+            "pa": 0.3333333333333333,
+            "ppm": 1,
+            "skillLevel": 3,
             "__typename": "EightBallPlayer",
             "member": {
               "id": 3310666,
@@ -148,8 +148,8 @@
               },
               "__typename": "Alias"
             },
-            "matchesWon": 4,
-            "matchesPlayed": 6,
+            "matchesWon": 6,
+            "matchesPlayed": 8,
             "pa": 0.6666666666666666,
             "ppm": 2,
             "skillLevel": 4,
@@ -173,10 +173,10 @@
               },
               "__typename": "Alias"
             },
-            "matchesWon": 3,
-            "matchesPlayed": 5,
-            "pa": 0.4666666666666666,
-            "ppm": 1.4,
+            "matchesWon": 4,
+            "matchesPlayed": 6,
+            "pa": 0.5,
+            "ppm": 1.5,
             "skillLevel": 6,
             "__typename": "EightBallPlayer",
             "member": {
@@ -198,10 +198,10 @@
               },
               "__typename": "Alias"
             },
-            "matchesWon": 3,
-            "matchesPlayed": 7,
-            "pa": 0.4761904761904762,
-            "ppm": 1.4285714285714286,
+            "matchesWon": 4,
+            "matchesPlayed": 9,
+            "pa": 0.5185185185185185,
+            "ppm": 1.5555555555555556,
             "skillLevel": 3,
             "__typename": "EightBallPlayer",
             "member": {
@@ -224,9 +224,9 @@
               "__typename": "Alias"
             },
             "matchesWon": 2,
-            "matchesPlayed": 7,
-            "pa": 0.2857142857142857,
-            "ppm": 0.8571428571428571,
+            "matchesPlayed": 8,
+            "pa": 0.25,
+            "ppm": 0.75,
             "skillLevel": 4,
             "__typename": "EightBallPlayer",
             "member": {
@@ -249,9 +249,9 @@
               "__typename": "Alias"
             },
             "matchesWon": 4,
-            "matchesPlayed": 4,
-            "pa": 0.6666666666666666,
-            "ppm": 2,
+            "matchesPlayed": 5,
+            "pa": 0.5333333333333333,
+            "ppm": 1.6,
             "skillLevel": 5,
             "__typename": "EightBallPlayer",
             "member": {
@@ -267,8 +267,8 @@
       "team": {
         "id": 13138612,
         "sessionBonusPoints": 0,
-        "sessionPoints": 112,
-        "sessionTotalPoints": 112,
+        "sessionPoints": 135,
+        "sessionTotalPoints": 135,
         "division": {
           "id": 441441,
           "isTournament": false,
@@ -1087,11 +1087,28 @@
             "isPaid": null,
             "isTournament": false,
             "isScored": true,
-            "isFinalized": false,
+            "isFinalized": true,
             "isPlayoff": false,
             "description": null,
             "tableNumber": null,
-            "results": [],
+            "results": [
+              {
+                "homeAway": "HOME",
+                "points": {
+                  "total": 6,
+                  "__typename": "MatchResultPoints"
+                },
+                "__typename": "MatchResult"
+              },
+              {
+                "homeAway": "AWAY",
+                "points": {
+                  "total": 14,
+                  "__typename": "MatchResultPoints"
+                },
+                "__typename": "MatchResult"
+              }
+            ],
             "timeZone": {
               "id": "169",
               "name": "America/New_York",
@@ -1143,18 +1160,35 @@
             "type": "EIGHT",
             "id": 51767553,
             "isBye": false,
-            "status": "UNPLAYED",
+            "status": "COMPLETED",
             "scoresheet": null,
             "startTime": "2026-11-24T19:30:00-05:00",
             "isMine": false,
             "isPaid": null,
             "isTournament": false,
-            "isScored": false,
-            "isFinalized": false,
+            "isScored": true,
+            "isFinalized": true,
             "isPlayoff": false,
             "description": null,
             "tableNumber": null,
-            "results": [],
+            "results": [
+              {
+                "homeAway": "HOME",
+                "points": {
+                  "total": 12,
+                  "__typename": "MatchResultPoints"
+                },
+                "__typename": "MatchResult"
+              },
+              {
+                "homeAway": "AWAY",
+                "points": {
+                  "total": 9,
+                  "__typename": "MatchResultPoints"
+                },
+                "__typename": "MatchResult"
+              }
+            ],
             "timeZone": {
               "id": "169",
               "name": "America/New_York",

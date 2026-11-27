@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-20T20:55:12.195Z",
+  "fetchedAt": "2026-11-27T21:47:07.508Z",
   "data": {
     "aliasSessionStats": {
       "alias": {
@@ -22,13 +22,13 @@
             },
             "pa": 0.6666666666666666,
             "ppm": 2,
-            "eightBallMatchPointsEarned": 12,
-            "matchesWon": 4,
-            "matchesPlayed": 6,
+            "eightBallMatchPointsEarned": 16,
+            "matchesWon": 5,
+            "matchesPlayed": 8,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 1,
             "miniSlams": 0,
-            "rackless": 0,
+            "rackless": 1,
             "__typename": "EightBallPlayer"
           },
           {
@@ -104,7 +104,7 @@
             },
             "eightOnBreaks": 1,
             "eightBallBreakAndRuns": 0,
-            "rackless": 0,
+            "rackless": 1,
             "miniSlams": 0,
             "__typename": "EightBallPlayer"
           },
@@ -138,12 +138,12 @@
         "EightBallStats": [
           {
             "id": 803371021,
-            "matchesWon": 7,
-            "matchesPlayed": 16,
+            "matchesWon": 8,
+            "matchesPlayed": 17,
             "CLA": 0,
-            "defensiveShotAvg": 1.19,
-            "matchCountForLastTwoYrs": 16,
-            "lastPlayed": "2026-11-17T00:00:00+00:00",
+            "defensiveShotAvg": 1.12,
+            "matchCountForLastTwoYrs": 17,
+            "lastPlayed": "2026-11-24T00:00:00+00:00",
             "__typename": "EightBallLifetimeStatistics"
           }
         ],
@@ -232,6 +232,21 @@
         "feature": false,
         "league": {
           "news": [
+            {
+              "id": 58957,
+              "title": "15% Off APA Tumblers",
+              "__typename": "News"
+            },
+            {
+              "id": 58958,
+              "title": "15% Off APA T-Shirts",
+              "__typename": "News"
+            },
+            {
+              "id": 58853,
+              "title": "15% Off APA Jerseys",
+              "__typename": "News"
+            },
             {
               "id": 58750,
               "title": "15% Off APA Hats",
@@ -409,17 +424,28 @@
       "notificationBell": {
         "viewer": {
           "id": 3175746,
-          "notificationBellCount": 1,
+          "notificationBellCount": 2,
           "notifications": [
             {
-              "id": 327507991,
+              "id": 329652416,
               "type": "scoreSheetsReady",
               "title": "Scoresheets and Stats have been updated!",
               "body": "Scoresheets have been released and Stats for Division 068 have been updated",
               "isRead": false,
-              "createdDate": "2026-11-13T20:59:17+00:00",
+              "createdDate": "2026-11-26T12:27:44+00:00",
               "typeId": null,
-              "metaData": "{\"reportId\":14241957,\"leagueDivisionSessionScheduleMatchId\":51767549,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "metaData": "{\"reportId\":14322918,\"leagueDivisionSessionScheduleMatchId\":51767557,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "__typename": "Notification"
+            },
+            {
+              "id": 328801231,
+              "type": "scoreSheetsReady",
+              "title": "Scoresheets and Stats have been updated!",
+              "body": "Scoresheets have been released and Stats for Division 068 have been updated",
+              "isRead": false,
+              "createdDate": "2026-11-20T22:12:50+00:00",
+              "typeId": null,
+              "metaData": "{\"reportId\":14291698,\"leagueDivisionSessionScheduleMatchId\":51767552,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
               "__typename": "Notification"
             }
           ],
@@ -509,15 +535,15 @@
               "role": "MEMBER",
               "rosterPosition": 8,
               "nickName": null,
-              "matchesPlayed": 6,
-              "matchesWon": 4,
+              "matchesPlayed": 8,
+              "matchesWon": 5,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
                 "__typename": "Session"
               },
               "skillLevel": 2,
-              "rank": null,
+              "rank": 1,
               "team": {
                 "id": 13139030,
                 "name": "Top Dawgs",

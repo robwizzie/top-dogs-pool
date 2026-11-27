@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-20T20:58:26.013Z",
+  "fetchedAt": "2026-11-27T21:51:34.426Z",
   "data": {
     "aliasSessionStats": {
       "alias": {
@@ -40,11 +40,11 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.38095238095238093,
-            "ppm": 1.1428571428571428,
-            "eightBallMatchPointsEarned": 8,
+            "pa": 0.375,
+            "ppm": 1.125,
+            "eightBallMatchPointsEarned": 9,
             "matchesWon": 3,
-            "matchesPlayed": 7,
+            "matchesPlayed": 8,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
@@ -240,11 +240,11 @@
           {
             "id": 803350532,
             "matchesWon": 24,
-            "matchesPlayed": 55,
+            "matchesPlayed": 56,
             "CLA": 0,
-            "defensiveShotAvg": 0.59,
-            "matchCountForLastTwoYrs": 55,
-            "lastPlayed": "2026-11-12T00:00:00+00:00",
+            "defensiveShotAvg": 0.58,
+            "matchCountForLastTwoYrs": 56,
+            "lastPlayed": "2026-11-24T00:00:00+00:00",
             "__typename": "EightBallLifetimeStatistics"
           }
         ],
@@ -322,6 +322,21 @@
         "feature": false,
         "league": {
           "news": [
+            {
+              "id": 58957,
+              "title": "15% Off APA Tumblers",
+              "__typename": "News"
+            },
+            {
+              "id": 58958,
+              "title": "15% Off APA T-Shirts",
+              "__typename": "News"
+            },
+            {
+              "id": 58853,
+              "title": "15% Off APA Jerseys",
+              "__typename": "News"
+            },
             {
               "id": 58750,
               "title": "15% Off APA Hats",
@@ -499,17 +514,28 @@
       "notificationBell": {
         "viewer": {
           "id": 3175746,
-          "notificationBellCount": 1,
+          "notificationBellCount": 2,
           "notifications": [
             {
-              "id": 327507991,
+              "id": 329652416,
               "type": "scoreSheetsReady",
               "title": "Scoresheets and Stats have been updated!",
               "body": "Scoresheets have been released and Stats for Division 068 have been updated",
               "isRead": false,
-              "createdDate": "2026-11-13T20:59:17+00:00",
+              "createdDate": "2026-11-26T12:27:44+00:00",
               "typeId": null,
-              "metaData": "{\"reportId\":14241957,\"leagueDivisionSessionScheduleMatchId\":51767549,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "metaData": "{\"reportId\":14322918,\"leagueDivisionSessionScheduleMatchId\":51767557,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "__typename": "Notification"
+            },
+            {
+              "id": 328801231,
+              "type": "scoreSheetsReady",
+              "title": "Scoresheets and Stats have been updated!",
+              "body": "Scoresheets have been released and Stats for Division 068 have been updated",
+              "isRead": false,
+              "createdDate": "2026-11-20T22:12:50+00:00",
+              "typeId": null,
+              "metaData": "{\"reportId\":14291698,\"leagueDivisionSessionScheduleMatchId\":51767552,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
               "__typename": "Notification"
             }
           ],
@@ -626,7 +652,7 @@
               "role": "MEMBER",
               "rosterPosition": 3,
               "nickName": null,
-              "matchesPlayed": 7,
+              "matchesPlayed": 8,
               "matchesWon": 3,
               "session": {
                 "id": 140,
@@ -634,7 +660,7 @@
                 "__typename": "Session"
               },
               "skillLevel": 3,
-              "rank": 7,
+              "rank": 10,
               "team": {
                 "id": 13138608,
                 "name": "The Railhouse",

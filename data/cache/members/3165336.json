@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-20T21:02:52.550Z",
+  "fetchedAt": "2026-11-27T21:50:02.010Z",
   "data": {
     "aliasSessionStats": {
       "alias": {
@@ -20,11 +20,11 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.05555555555555555,
-            "ppm": 0.16666666666666666,
-            "eightBallMatchPointsEarned": 1,
-            "matchesWon": 0,
-            "matchesPlayed": 6,
+            "pa": 0.14285714285714285,
+            "ppm": 0.42857142857142855,
+            "eightBallMatchPointsEarned": 3,
+            "matchesWon": 1,
+            "matchesPlayed": 7,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
@@ -742,12 +742,12 @@
         "EightBallStats": [
           {
             "id": 802911113,
-            "matchesWon": 87,
-            "matchesPlayed": 174,
+            "matchesWon": 88,
+            "matchesPlayed": 175,
             "CLA": 0,
-            "defensiveShotAvg": 1.59,
-            "matchCountForLastTwoYrs": 97,
-            "lastPlayed": "2026-11-12T00:00:00+00:00",
+            "defensiveShotAvg": 1.58,
+            "matchCountForLastTwoYrs": 98,
+            "lastPlayed": "2026-11-24T00:00:00+00:00",
             "__typename": "EightBallLifetimeStatistics"
           }
         ],
@@ -869,6 +869,21 @@
         "feature": false,
         "league": {
           "news": [
+            {
+              "id": 58957,
+              "title": "15% Off APA Tumblers",
+              "__typename": "News"
+            },
+            {
+              "id": 58958,
+              "title": "15% Off APA T-Shirts",
+              "__typename": "News"
+            },
+            {
+              "id": 58853,
+              "title": "15% Off APA Jerseys",
+              "__typename": "News"
+            },
             {
               "id": 58750,
               "title": "15% Off APA Hats",
@@ -1046,17 +1061,28 @@
       "notificationBell": {
         "viewer": {
           "id": 3175746,
-          "notificationBellCount": 1,
+          "notificationBellCount": 2,
           "notifications": [
             {
-              "id": 327507991,
+              "id": 329652416,
               "type": "scoreSheetsReady",
               "title": "Scoresheets and Stats have been updated!",
               "body": "Scoresheets have been released and Stats for Division 068 have been updated",
               "isRead": false,
-              "createdDate": "2026-11-13T20:59:17+00:00",
+              "createdDate": "2026-11-26T12:27:44+00:00",
               "typeId": null,
-              "metaData": "{\"reportId\":14241957,\"leagueDivisionSessionScheduleMatchId\":51767549,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "metaData": "{\"reportId\":14322918,\"leagueDivisionSessionScheduleMatchId\":51767557,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "__typename": "Notification"
+            },
+            {
+              "id": 328801231,
+              "type": "scoreSheetsReady",
+              "title": "Scoresheets and Stats have been updated!",
+              "body": "Scoresheets have been released and Stats for Division 068 have been updated",
+              "isRead": false,
+              "createdDate": "2026-11-20T22:12:50+00:00",
+              "typeId": null,
+              "metaData": "{\"reportId\":14291698,\"leagueDivisionSessionScheduleMatchId\":51767552,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
               "__typename": "Notification"
             }
           ],
@@ -1417,15 +1443,15 @@
               "role": "MEMBER",
               "rosterPosition": 6,
               "nickName": null,
-              "matchesPlayed": 6,
-              "matchesWon": 0,
+              "matchesPlayed": 7,
+              "matchesWon": 1,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
                 "__typename": "Session"
               },
               "skillLevel": 4,
-              "rank": 12,
+              "rank": 16,
               "team": {
                 "id": 13138887,
                 "name": "Nailed It!!",
@@ -1452,7 +1478,7 @@
                 "__typename": "Session"
               },
               "skillLevel": 4,
-              "rank": 14,
+              "rank": 15,
               "team": {
                 "id": 13138980,
                 "name": "Wanna talk about it?",

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-20T21:03:21.867Z",
+  "fetchedAt": "2026-11-27T21:53:43.770Z",
   "data": {
     "aliasSessionStats": {
       "alias": {
@@ -20,11 +20,11 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.7142857142857143,
-            "ppm": 2.142857142857143,
-            "eightBallMatchPointsEarned": 15,
-            "matchesWon": 6,
-            "matchesPlayed": 7,
+            "pa": 0.6296296296296297,
+            "ppm": 1.8888888888888888,
+            "eightBallMatchPointsEarned": 17,
+            "matchesWon": 7,
+            "matchesPlayed": 9,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
@@ -592,7 +592,7 @@
               "id": 140,
               "__typename": "Session"
             },
-            "nineOnSnaps": 0,
+            "nineOnSnaps": 1,
             "nineBallBreakAndRuns": 0,
             "miniSlams": 0,
             "skunks": 0,
@@ -1084,12 +1084,12 @@
         "EightBallStats": [
           {
             "id": 802956192,
-            "matchesWon": 142,
-            "matchesPlayed": 273,
+            "matchesWon": 143,
+            "matchesPlayed": 274,
             "CLA": 0,
             "defensiveShotAvg": 1.26,
-            "matchCountForLastTwoYrs": 146,
-            "lastPlayed": "2026-11-17T00:00:00+00:00",
+            "matchCountForLastTwoYrs": 145,
+            "lastPlayed": "2026-11-24T00:00:00+00:00",
             "__typename": "EightBallLifetimeStatistics"
           }
         ],
@@ -1097,11 +1097,11 @@
           {
             "id": 902956192,
             "matchesWon": 81,
-            "matchesPlayed": 178,
+            "matchesPlayed": 179,
             "CLA": 0,
-            "defensiveShotAvg": 1.33,
+            "defensiveShotAvg": 1.32,
             "matchCountForLastTwoYrs": 68,
-            "lastPlayed": "2026-11-09T00:00:00+00:00",
+            "lastPlayed": "2026-11-23T00:00:00+00:00",
             "__typename": "NineBallLifetimeStatistics"
           }
         ],
@@ -1222,6 +1222,21 @@
         "feature": false,
         "league": {
           "news": [
+            {
+              "id": 58957,
+              "title": "15% Off APA Tumblers",
+              "__typename": "News"
+            },
+            {
+              "id": 58958,
+              "title": "15% Off APA T-Shirts",
+              "__typename": "News"
+            },
+            {
+              "id": 58853,
+              "title": "15% Off APA Jerseys",
+              "__typename": "News"
+            },
             {
               "id": 58750,
               "title": "15% Off APA Hats",
@@ -1399,17 +1414,28 @@
       "notificationBell": {
         "viewer": {
           "id": 3175746,
-          "notificationBellCount": 1,
+          "notificationBellCount": 2,
           "notifications": [
             {
-              "id": 327507991,
+              "id": 329652416,
               "type": "scoreSheetsReady",
               "title": "Scoresheets and Stats have been updated!",
               "body": "Scoresheets have been released and Stats for Division 068 have been updated",
               "isRead": false,
-              "createdDate": "2026-11-13T20:59:17+00:00",
+              "createdDate": "2026-11-26T12:27:44+00:00",
               "typeId": null,
-              "metaData": "{\"reportId\":14241957,\"leagueDivisionSessionScheduleMatchId\":51767549,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "metaData": "{\"reportId\":14322918,\"leagueDivisionSessionScheduleMatchId\":51767557,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "__typename": "Notification"
+            },
+            {
+              "id": 328801231,
+              "type": "scoreSheetsReady",
+              "title": "Scoresheets and Stats have been updated!",
+              "body": "Scoresheets have been released and Stats for Division 068 have been updated",
+              "isRead": false,
+              "createdDate": "2026-11-20T22:12:50+00:00",
+              "typeId": null,
+              "metaData": "{\"reportId\":14291698,\"leagueDivisionSessionScheduleMatchId\":51767552,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
               "__typename": "Notification"
             }
           ],
@@ -1771,7 +1797,7 @@
               "role": "MEMBER",
               "rosterPosition": 6,
               "nickName": "Mike",
-              "matchesPlayed": 5,
+              "matchesPlayed": 6,
               "matchesWon": 3,
               "session": {
                 "id": 140,
@@ -1779,7 +1805,7 @@
                 "__typename": "Session"
               },
               "skillLevel": 4,
-              "rank": 1,
+              "rank": 6,
               "team": {
                 "id": 13139008,
                 "name": "Bank Shot Bullies",
@@ -1798,15 +1824,15 @@
               "role": "CO_CAPTAIN",
               "rosterPosition": 2,
               "nickName": "Mike",
-              "matchesPlayed": 7,
-              "matchesWon": 6,
+              "matchesPlayed": 9,
+              "matchesWon": 7,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
                 "__typename": "Session"
               },
               "skillLevel": 4,
-              "rank": 2,
+              "rank": 4,
               "team": {
                 "id": 13139011,
                 "name": "Boys From The Basement",

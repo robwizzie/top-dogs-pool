@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-20T21:04:47.427Z",
+  "fetchedAt": "2026-11-27T21:54:33.995Z",
   "data": {
     "aliasSessionStats": {
       "alias": {
@@ -20,11 +20,11 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.08333333333333333,
-            "ppm": 0.25,
+            "pa": 0.06666666666666667,
+            "ppm": 0.2,
             "eightBallMatchPointsEarned": 1,
             "matchesWon": 0,
-            "matchesPlayed": 4,
+            "matchesPlayed": 5,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
@@ -962,11 +962,11 @@
           {
             "id": 802575434,
             "matchesWon": 156,
-            "matchesPlayed": 302,
+            "matchesPlayed": 303,
             "CLA": 4,
-            "defensiveShotAvg": 2.86,
+            "defensiveShotAvg": 2.85,
             "matchCountForLastTwoYrs": 106,
-            "lastPlayed": "2026-11-03T00:00:00+00:00",
+            "lastPlayed": "2026-11-24T00:00:00+00:00",
             "__typename": "EightBallLifetimeStatistics"
           }
         ],
@@ -1320,6 +1320,21 @@
         "league": {
           "news": [
             {
+              "id": 58957,
+              "title": "15% Off APA Tumblers",
+              "__typename": "News"
+            },
+            {
+              "id": 58958,
+              "title": "15% Off APA T-Shirts",
+              "__typename": "News"
+            },
+            {
+              "id": 58853,
+              "title": "15% Off APA Jerseys",
+              "__typename": "News"
+            },
+            {
               "id": 58750,
               "title": "15% Off APA Hats",
               "__typename": "News"
@@ -1496,17 +1511,28 @@
       "notificationBell": {
         "viewer": {
           "id": 3175746,
-          "notificationBellCount": 1,
+          "notificationBellCount": 2,
           "notifications": [
             {
-              "id": 327507991,
+              "id": 329652416,
               "type": "scoreSheetsReady",
               "title": "Scoresheets and Stats have been updated!",
               "body": "Scoresheets have been released and Stats for Division 068 have been updated",
               "isRead": false,
-              "createdDate": "2026-11-13T20:59:17+00:00",
+              "createdDate": "2026-11-26T12:27:44+00:00",
               "typeId": null,
-              "metaData": "{\"reportId\":14241957,\"leagueDivisionSessionScheduleMatchId\":51767549,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "metaData": "{\"reportId\":14322918,\"leagueDivisionSessionScheduleMatchId\":51767557,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "__typename": "Notification"
+            },
+            {
+              "id": 328801231,
+              "type": "scoreSheetsReady",
+              "title": "Scoresheets and Stats have been updated!",
+              "body": "Scoresheets have been released and Stats for Division 068 have been updated",
+              "isRead": false,
+              "createdDate": "2026-11-20T22:12:50+00:00",
+              "typeId": null,
+              "metaData": "{\"reportId\":14291698,\"leagueDivisionSessionScheduleMatchId\":51767552,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
               "__typename": "Notification"
             }
           ],
@@ -1868,7 +1894,7 @@
               "role": "MEMBER",
               "rosterPosition": 3,
               "nickName": null,
-              "matchesPlayed": 4,
+              "matchesPlayed": 5,
               "matchesWon": 0,
               "session": {
                 "id": 140,
@@ -1876,7 +1902,7 @@
                 "__typename": "Session"
               },
               "skillLevel": 5,
-              "rank": 4,
+              "rank": 6,
               "team": {
                 "id": 13138982,
                 "name": "Break 8 Away",

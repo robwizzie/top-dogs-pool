@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-20T20:59:17.740Z",
+  "fetchedAt": "2026-11-27T21:50:43.790Z",
   "data": {
     "aliasSessionStats": {
       "alias": {
@@ -20,11 +20,11 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.5,
-            "ppm": 1.5,
-            "eightBallMatchPointsEarned": 9,
+            "pa": 0.4761904761904762,
+            "ppm": 1.4285714285714286,
+            "eightBallMatchPointsEarned": 10,
             "matchesWon": 4,
-            "matchesPlayed": 6,
+            "matchesPlayed": 7,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
@@ -40,11 +40,11 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.25,
-            "ppm": 0.75,
-            "eightBallMatchPointsEarned": 3,
-            "matchesWon": 1,
-            "matchesPlayed": 4,
+            "pa": 0.3888888888888889,
+            "ppm": 1.1666666666666667,
+            "eightBallMatchPointsEarned": 7,
+            "matchesWon": 3,
+            "matchesPlayed": 6,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
@@ -2128,7 +2128,7 @@
               "id": 140,
               "__typename": "Session"
             },
-            "nineOnSnaps": 0,
+            "nineOnSnaps": 1,
             "nineBallBreakAndRuns": 0,
             "miniSlams": 0,
             "skunks": 0,
@@ -3796,24 +3796,24 @@
         "EightBallStats": [
           {
             "id": 800706436,
-            "matchesWon": 608,
-            "matchesPlayed": 1056,
+            "matchesWon": 609,
+            "matchesPlayed": 1057,
             "CLA": null,
             "defensiveShotAvg": 1.6,
-            "matchCountForLastTwoYrs": 108,
-            "lastPlayed": "2026-11-19T00:00:00+00:00",
+            "matchCountForLastTwoYrs": 107,
+            "lastPlayed": "2026-11-24T00:00:00+00:00",
             "__typename": "EightBallLifetimeStatistics"
           }
         ],
         "NineBallStats": [
           {
             "id": 900706436,
-            "matchesWon": 260,
-            "matchesPlayed": 464,
+            "matchesWon": 261,
+            "matchesPlayed": 465,
             "CLA": null,
-            "defensiveShotAvg": 1.11,
+            "defensiveShotAvg": 1.12,
             "matchCountForLastTwoYrs": 101,
-            "lastPlayed": "2026-11-02T00:00:00+00:00",
+            "lastPlayed": "2026-11-23T00:00:00+00:00",
             "__typename": "NineBallLifetimeStatistics"
           }
         ],
@@ -4122,6 +4122,21 @@
         "league": {
           "news": [
             {
+              "id": 58957,
+              "title": "15% Off APA Tumblers",
+              "__typename": "News"
+            },
+            {
+              "id": 58958,
+              "title": "15% Off APA T-Shirts",
+              "__typename": "News"
+            },
+            {
+              "id": 58853,
+              "title": "15% Off APA Jerseys",
+              "__typename": "News"
+            },
+            {
               "id": 58750,
               "title": "15% Off APA Hats",
               "__typename": "News"
@@ -4298,17 +4313,28 @@
       "notificationBell": {
         "viewer": {
           "id": 3175746,
-          "notificationBellCount": 1,
+          "notificationBellCount": 2,
           "notifications": [
             {
-              "id": 327507991,
+              "id": 329652416,
               "type": "scoreSheetsReady",
               "title": "Scoresheets and Stats have been updated!",
               "body": "Scoresheets have been released and Stats for Division 068 have been updated",
               "isRead": false,
-              "createdDate": "2026-11-13T20:59:17+00:00",
+              "createdDate": "2026-11-26T12:27:44+00:00",
               "typeId": null,
-              "metaData": "{\"reportId\":14241957,\"leagueDivisionSessionScheduleMatchId\":51767549,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "metaData": "{\"reportId\":14322918,\"leagueDivisionSessionScheduleMatchId\":51767557,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "__typename": "Notification"
+            },
+            {
+              "id": 328801231,
+              "type": "scoreSheetsReady",
+              "title": "Scoresheets and Stats have been updated!",
+              "body": "Scoresheets have been released and Stats for Division 068 have been updated",
+              "isRead": false,
+              "createdDate": "2026-11-20T22:12:50+00:00",
+              "typeId": null,
+              "metaData": "{\"reportId\":14291698,\"leagueDivisionSessionScheduleMatchId\":51767552,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
               "__typename": "Notification"
             }
           ],
@@ -4378,7 +4404,7 @@
                 },
                 {
                   "__typename": "NineBallLifetimeStatistics",
-                  "skillLevel": 5,
+                  "skillLevel": 6,
                   "CLA": null
                 }
               ],
@@ -4670,7 +4696,7 @@
               "role": "MEMBER",
               "rosterPosition": 6,
               "nickName": "The Dude",
-              "matchesPlayed": 6,
+              "matchesPlayed": 7,
               "matchesWon": 4,
               "session": {
                 "id": 140,
@@ -4678,7 +4704,7 @@
                 "__typename": "Session"
               },
               "skillLevel": 5,
-              "rank": 3,
+              "rank": 5,
               "team": {
                 "id": 13138979,
                 "name": "All Pockets Available",
@@ -4704,8 +4730,8 @@
                 "name": "Fall 2026",
                 "__typename": "Session"
               },
-              "skillLevel": 5,
-              "rank": null,
+              "skillLevel": 6,
+              "rank": 2,
               "team": {
                 "id": 13139216,
                 "name": "Let's Go Brandon",
@@ -4724,8 +4750,8 @@
               "role": "CAPTAIN",
               "rosterPosition": 1,
               "nickName": "The Dude",
-              "matchesPlayed": 4,
-              "matchesWon": 1,
+              "matchesPlayed": 6,
+              "matchesWon": 3,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
@@ -4751,15 +4777,15 @@
               "role": "CO_CAPTAIN",
               "rosterPosition": 2,
               "nickName": "The Dude",
-              "matchesPlayed": 2,
-              "matchesWon": 0,
+              "matchesPlayed": 3,
+              "matchesWon": 1,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
                 "__typename": "Session"
               },
-              "skillLevel": 5,
-              "rank": 2,
+              "skillLevel": 6,
+              "rank": 5,
               "team": {
                 "id": 13139032,
                 "name": "Sinking D's Balls",
