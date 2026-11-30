@@ -51,7 +51,7 @@ check("missing skill refused with name", !missing.ok && missing.error.includes("
   s = reduce(s, { type: "timeout", side: 0 });
   check("timeout spent", s.players[0].timeoutsRemaining === 0 && s.players[0].timeoutsUsed === 1);
   const blocked = reduce(s, { type: "timeout", side: 0 });
-  check("cannot overspend timeouts", blocked === s, blocked.players[0]);
+  check("cannot overspend timeouts", blocked.players[0].timeoutsRemaining === 0 && blocked.players[0].timeoutsUsed === 1 && blocked.version === s.version + 1, blocked.players[0]);
   s = reduce(s, { type: "rack_won", side: 0, kind: "normal" });
   check("timeouts reset on new rack", s.players[0].timeoutsRemaining === 1 && s.players[0].timeoutsUsed === 0);
   check("winner breaks next", s.breaker === 0 && s.turn === 0);
@@ -174,6 +174,50 @@ check("missing skill refused with name", !missing.ok && missing.error.includes("
   ];
   const s = replay(setup, events);
   check("version == event count", s.version === events.length, s.version);
+}
+
+// --- regressions from the pre-tournament review ---------------------------
+{
+  // Ignored events must still advance the version, or every later tap
+  // conflicts with the server's matches.version forever.
+  const st = buildSetup({ game: "8-ball", isCasual: false, breaker: 0, players: [
+    { userId: "a", name: "A", skill: 5 }, { userId: "b", name: "B", skill: 5 }] });
+  if (!st.ok) throw new Error(st.error);
+  const log: MatchEvent[] = [
+    { type: "timeout", side: 0 }, { type: "timeout", side: 0 }, // SL5 has one
+    { type: "timeout_cancelled", side: 1 },                      // none used
+  ];
+  check("ignored events still bump version", replay(st.setup, log).version === log.length,
+    replay(st.setup, log).version);
+  let done = initialState(st.setup);
+  for (let i = 0; i < 4; i++) done = reduce(done, { type: "rack_won", side: 1, kind: "normal" });
+  check("B won 4-0", done.status === "complete" && done.winner === 1);
+  const after = reduce(done, { type: "turn_over" });
+  check("event after completion bumps version", after.version === done.version + 1);
+
+  // Correcting the loser's score must not reopen a decided match.
+  const adj = reduce(done, { type: "adjust", side: 0, field: "score", delta: -1 });
+  check("loser adjust keeps match won", adj.status === "complete" && adj.winner === 1, adj.status);
+  const undoWin = reduce(done, { type: "adjust", side: 1, field: "score", delta: -1 });
+  check("winner adjust below target reopens", undoWin.status === "in_progress" && undoWin.winner === null);
+
+  // Side 0 forfeiting is still a forfeit (0 is falsy).
+  const f0 = reduce(initialState(st.setup), { type: "forfeit", side: 0 });
+  check("forfeit by side 0 earns no sweep", earnedPatches(f0).length === 0, earnedPatches(f0));
+
+  // Flat race: no skill levels needed, both race to the same number.
+  const flat = buildSetup({ game: "8-ball", isCasual: false, breaker: 1, raceTo: 3, players: [
+    { userId: "a", name: "A", skill: null }, { userId: "b", name: "B", skill: 6 }] });
+  check("flat race builds without SL", flat.ok);
+  if (flat.ok) {
+    check("flat race targets", flat.setup.players.every((p) => p.target === 3));
+    check("flat race breaker first", flat.setup.players[0].userId === "b");
+    check("missing SL stored as 0", flat.setup.players[1].skill === 0);
+    check("no-SL player gets one timeout", initialState(flat.setup).players[1].timeoutsRemaining === 1);
+  }
+  const flat9 = buildSetup({ game: "9-ball", isCasual: false, breaker: 0, raceTo: 3, players: [
+    { userId: "a", name: "A", skill: null }, { userId: "b", name: "B", skill: 6 }] });
+  check("9-ball ignores flat race and still needs SL", !flat9.ok);
 }
 
 console.log(failures === 0 ? "ALL MATCH TESTS PASSED" : `${failures} FAILURES`);

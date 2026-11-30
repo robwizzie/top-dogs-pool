@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { UserPlus } from "lucide-react";
 import { getSupabaseBrowser } from "@/lib/rack/supabase/browser";
+import { setCurrentMatch } from "@/lib/rack/table";
 import { buildSetup, initialState, type PlayerSide } from "@/lib/rack/rules/match";
 import { GAME_TYPES, raceLabel, type GameType } from "@/lib/rack/rules/race";
 import { skillFor, type ProfileRow } from "@/lib/rack/types";
@@ -105,11 +106,14 @@ export function MatchSetupForm({
 
       // Point the room at the new match so every device in it follows along.
       // Without this the match exists but nobody's screen opens it.
-      const { error: pointError } = await supabase
-        .from("rooms")
-        .update({ current_match_id: data.id })
-        .eq("id", roomId);
-      if (pointError) throw pointError;
+      try {
+        await setCurrentMatch(supabase, roomId, data.id as string);
+      } catch (pointError) {
+        // Don't leave an orphan "in progress" match nobody can see. Only the
+        // host may update matches directly, so this is best-effort.
+        await supabase.from("matches").update({ status: "abandoned" }).eq("id", data.id);
+        throw pointError;
+      }
 
       onStarted(data.id as string);
     } catch (err) {

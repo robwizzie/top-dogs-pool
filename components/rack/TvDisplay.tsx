@@ -4,6 +4,7 @@ import { Flame, Mountain } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLiveMatch } from "@/lib/rack/hooks/useLiveMatch";
 import { useRoom } from "@/lib/rack/hooks/useRoom";
+import { useWakeLock } from "@/lib/rack/hooks/useWakeLock";
 import { hillState, sweepWatch, type MatchState, type PlayerSide } from "@/lib/rack/rules/match";
 import { raceLabel } from "@/lib/rack/rules/race";
 
@@ -23,6 +24,7 @@ const SCREEN = "flex min-h-dvh flex-col overflow-hidden p-[3vmin]";
 export function TvDisplay({ code }: { code: string }) {
   const room = useRoom(code, null);
   const live = useLiveMatch(room.room?.current_match_id ?? null, null);
+  useWakeLock();
 
   if (room.loading) return <Splash title="Connecting…" />;
   if (room.error || !room.room) return <Splash title={`No table ${code}`} />;
@@ -113,8 +115,9 @@ function TvSide({
         {p.name}
       </p>
       <p className="mt-[1vmin] text-[2vmin] uppercase tracking-[0.3em] text-[hsl(var(--rack-fg-muted))]">
-        SL {p.skill}
-        {state.breaker === side && " · breaking"}
+        {[p.skill > 0 && `SL ${p.skill}`, state.breaker === side && "breaking"]
+          .filter(Boolean)
+          .join(" · ")}
       </p>
 
       <p className="my-[2vmin] font-[family-name:var(--rack-font-display)] text-[22vmin] leading-none text-[hsl(var(--rack-accent))]">

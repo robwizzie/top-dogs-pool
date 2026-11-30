@@ -43,6 +43,9 @@ export type LiveMatch = {
  * Writes are serialised through a promise chain: a rapid double-tap becomes
  * two ordered events rather than two racing read-modify-writes.
  */
+/** How long a finished match stays undoable before its result is banked. */
+export const FINALIZE_GRACE_MS = 20_000;
+
 export function useLiveMatch(matchId: string | null, viewerId: string | null): LiveMatch {
   const supabase = getSupabaseBrowser();
 
@@ -79,6 +82,13 @@ export function useLiveMatch(matchId: string | null, viewerId: string | null): L
     }
     let active = true;
     setLoading(true);
+    // A different match: nothing from the previous one may leak in — its
+    // queued taps or its version, which realtime updates are compared against.
+    applyServer(null);
+    applyPending([]);
+    setRow(null);
+    setError(null);
+    setupRef.current = null;
 
     void (async () => {
       const { data, error: err } = await supabase
@@ -132,11 +142,46 @@ export function useLiveMatch(matchId: string | null, viewerId: string | null): L
     return () => {
       active = false;
     };
+  }, [supabase, matchId, applyServer, applyPending]);
+
+  /* ---- resync -------------------------------------------------------- */
+  // Re-read the row and take it as the truth. Used when a realtime payload
+  // goes backwards (an undo on another phone lowers the version, so a plain
+  // "newer wins" check would ignore it) and when a phone wakes up or the
+  // socket reconnects, since realtime does not replay what was missed.
+  const resync = useCallback(async () => {
+    if (!supabase || !matchId) return;
+    const { data } = await supabase
+      .from("matches")
+      .select("*")
+      .eq("id", matchId)
+      .maybeSingle();
+    if (!data) return;
+    const fresh = data as MatchRow;
+    setRow(fresh);
+    setupRef.current = fresh.setup ?? setupRef.current;
+    if (fresh.live_state && pendingRef.current.length === 0) {
+      applyServer(fresh.live_state);
+    }
   }, [supabase, matchId, applyServer]);
+
+  useEffect(() => {
+    if (!matchId) return;
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void resync();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("online", onVisible);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("online", onVisible);
+    };
+  }, [matchId, resync]);
 
   /* ---- realtime ------------------------------------------------------ */
   useEffect(() => {
     if (!supabase || !matchId) return;
+    let subscribedOnce = false;
 
     const channel = supabase
       .channel(`rack_match_${matchId}`)
@@ -157,15 +202,25 @@ export function useLiveMatch(matchId: string | null, viewerId: string | null): L
           // redeliver, and our own write already advanced us.
           if (next.live_state && (!current || next.live_state.version > current.version)) {
             applyServer(next.live_state);
+          } else if (next.live_state && current && next.live_state.version < current.version) {
+            // Either an undo elsewhere or a late echo of our own earlier write.
+            // Only the database can say which, so ask it.
+            void resync();
           }
         },
       )
-      .subscribe();
+      .subscribe((status) => {
+        if (status !== "SUBSCRIBED") return;
+        // The first subscribe races the initial load; any later one is a
+        // reconnect after a gap in which updates may have been missed.
+        if (subscribedOnce) void resync();
+        subscribedOnce = true;
+      });
 
     return () => {
       void supabase.removeChannel(channel);
     };
-  }, [supabase, matchId, applyServer]);
+  }, [supabase, matchId, applyServer, resync]);
 
   /* ---- writes -------------------------------------------------------- */
 
@@ -299,7 +354,8 @@ export function useLiveMatch(matchId: string | null, viewerId: string | null): L
       p_match_id: matchId,
     });
     if (rpcError) setError(rpcError.message);
-  }, [supabase, matchId]);
+    else await resync();
+  }, [supabase, matchId, resync]);
 
   const state = serverState ? pending.reduce(reduce, serverState) : null;
 
@@ -313,10 +369,16 @@ export function useLiveMatch(matchId: string | null, viewerId: string | null): L
   // silently loses the result. The RPC is guarded by finalized_at under a row
   // lock, so every device racing to call it is harmless — exactly one does the
   // work.
+  //
+  // It waits a short grace period first. Settling is one-way — stats are
+  // banked and an undo can no longer reach them — so a mis-tapped final rack
+  // gets a window to be undone from the final panel before it is permanent.
+  // Tapping "Back to the table" settles immediately.
   useEffect(() => {
     if (!row || !canScore) return;
     if (row.status !== "complete" || row.finalized_at) return;
-    void finalize();
+    const timer = setTimeout(() => void finalize(), FINALIZE_GRACE_MS);
+    return () => clearTimeout(timer);
   }, [row, canScore, finalize]);
 
   return {

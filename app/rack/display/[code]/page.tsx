@@ -16,6 +16,6 @@ export default async function DisplayPage({
 }) {
   const { code } = await params;
   const clean = normalizeRoomCode(code);
-  if (!isValidRoomCode(clean) || !RACK_CONFIGURED) notFound();
+  if (!isValidRoomCode(clean) || clean !== code.trim().toUpperCase() || !RACK_CONFIGURED) notFound();
   return <TvDisplay code={clean} />;
 }

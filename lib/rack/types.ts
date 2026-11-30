@@ -178,14 +178,32 @@ export type HeadToHeadRow = {
   last_match_date: string | null;
 };
 
+/**
+ * Per-tournament options. Stored inside the `bracket` JSON (as `settings`)
+ * rather than in a column of their own, so they need no migration and old
+ * rows without them read as the defaults.
+ */
+export type TournamentSettings = {
+  /** Flat 8-ball race for every match; null plays the APA handicap chart. */
+  raceTo: number | null;
+};
+
+export const DEFAULT_TOURNAMENT_SETTINGS: TournamentSettings = { raceTo: null };
+
+export function tournamentSettings(
+  bracket: (Bracket & { settings?: Partial<TournamentSettings> }) | null,
+): TournamentSettings {
+  return { ...DEFAULT_TOURNAMENT_SETTINGS, ...(bracket?.settings ?? {}) };
+}
+
 export type TournamentRow = {
   id: string;
   room_id: string;
   name: string;
   game_type: GameType;
   bracket_type: BracketType;
-  /** The generated bracket graph. Null until the tournament is seeded. */
-  bracket: Bracket | null;
+  /** The generated bracket graph, plus `settings`. Null until seeded. */
+  bracket: (Bracket & { settings?: Partial<TournamentSettings> }) | null;
   /** Seed number -> user id, as a JSON object with numeric string keys. */
   seeds: Record<string, string> | null;
   status: "pending" | "in_progress" | "complete";

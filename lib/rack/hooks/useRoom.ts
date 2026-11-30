@@ -82,18 +82,34 @@ export function useRoom(code: string | null, viewerId: string | null): LiveRoom 
     void load();
   }, [load]);
 
+  // Realtime doesn't replay what it missed. After a phone sleeps or the wifi
+  // blips, re-read instead of showing yesterday's match on the TV.
   useEffect(() => {
-    if (!supabase || !room) return;
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void load();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("online", onVisible);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("online", onVisible);
+    };
+  }, [load]);
+
+  const roomId = room?.id ?? null;
+  useEffect(() => {
+    if (!supabase || !roomId) return;
+    let subscribedOnce = false;
 
     const channel = supabase
-      .channel(`rack_room_${room.id}`)
+      .channel(`rack_room_${roomId}`)
       .on(
         "postgres_changes",
         {
           event: "UPDATE",
           schema: "public",
           table: "rooms",
-          filter: `id=eq.${room.id}`,
+          filter: `id=eq.${roomId}`,
         },
         (payload) => setRoom(payload.new as RoomRow),
       )
@@ -103,18 +119,22 @@ export function useRoom(code: string | null, viewerId: string | null): LiveRoom 
           event: "*",
           schema: "public",
           table: "room_players",
-          filter: `room_id=eq.${room.id}`,
+          filter: `room_id=eq.${roomId}`,
         },
         // The payload only carries the join row, not the joined profile, so
         // re-read rather than trying to patch a half-populated member in.
-        () => void loadMembers(room.id),
+        () => void loadMembers(roomId),
       )
-      .subscribe();
+      .subscribe((status) => {
+        if (status !== "SUBSCRIBED") return;
+        if (subscribedOnce) void load();
+        subscribedOnce = true;
+      });
 
     return () => {
       void supabase.removeChannel(channel);
     };
-  }, [supabase, room, loadMembers]);
+  }, [supabase, roomId, loadMembers, load]);
 
   return {
     room,

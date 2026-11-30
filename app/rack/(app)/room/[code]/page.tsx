@@ -19,7 +19,8 @@ export default async function RoomPage({
 }) {
   const { code } = await params;
   const clean = normalizeRoomCode(code);
-  if (!isValidRoomCode(clean)) notFound();
+  // A link with a mistyped I/O/0/1 must not quietly open a different table.
+  if (!isValidRoomCode(clean) || clean !== code.trim().toUpperCase()) notFound();
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">

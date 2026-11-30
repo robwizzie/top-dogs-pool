@@ -112,6 +112,8 @@ export function timeoutsPerRack(
   game: GameType,
   skill: number | null | undefined,
 ): number {
+  // 0 is how a flat-race match records "no skill level" (see buildSetup).
+  if (typeof skill === "number" && skill <= 0) return 1;
   const sl = clampSkill(skill, game);
   if (sl === null) return 1;
   return sl <= 3 ? 2 : 1;

@@ -194,11 +194,18 @@ export function initialState(setup: MatchSetup): MatchState {
  * Build a setup from two players, refusing rather than guessing when a skill
  * level is missing. The old app fell back to SL4 mid-match, which silently
  * moved a player's race.
+ *
+ * `raceTo` (8-ball only) replaces the APA chart with a flat, unhandicapped
+ * race — both players need the same number of racks, and skill levels become
+ * optional. A player with no level is stored as skill 0, which the scoreboard
+ * reads as "no SL". 9-ball scoring is point-based off the chart, so there is
+ * no flat equivalent and `raceTo` is ignored there.
  */
 export function buildSetup(args: {
   game: GameType;
   isCasual: boolean;
   breaker: PlayerSide;
+  raceTo?: number | null;
   players: [
     { userId: string; name: string; skill: number | null | undefined },
     { userId: string; name: string; skill: number | null | undefined },
@@ -209,6 +216,28 @@ export function buildSetup(args: {
   const [a, b] = args.players;
   if (a.userId === b.userId) {
     return { ok: false, error: "A player can't be matched against themselves." };
+  }
+
+  const flatRace =
+    args.game === "8-ball" && typeof args.raceTo === "number" && args.raceTo >= 1
+      ? Math.round(args.raceTo)
+      : null;
+  if (flatRace !== null) {
+    const flat = (p: typeof a): MatchPlayerSetup => ({
+      userId: p.userId,
+      name: p.name,
+      skill: clampSkill(p.skill, args.game) ?? 0,
+      target: flatRace,
+    });
+    const pair: [MatchPlayerSetup, MatchPlayerSetup] = [flat(a), flat(b)];
+    return {
+      ok: true,
+      setup: {
+        game: args.game,
+        isCasual: args.isCasual,
+        players: args.breaker === 0 ? pair : [pair[1], pair[0]],
+      },
+    };
   }
 
   // Name the player who is actually missing a skill level. An 8-ball race
@@ -253,12 +282,17 @@ const other = (side: PlayerSide): PlayerSide => (side === 0 ? 1 : 0);
  * don't apply (scoring after the match is over, spending a timeout that isn't
  * there) are ignored rather than throwing, so a replayed log from an older
  * client version can never wedge the UI.
+ *
+ * An ignored event still advances `version`. The server stores every event
+ * it is sent and bumps `matches.version` for each; if the snapshot's version
+ * stood still, every later tap would compare-and-swap against a number the
+ * server had already moved past and fail until someone pressed undo.
  */
 export function reduce(state: MatchState, event: MatchEvent): MatchState {
-  if (state.status === "complete" && event.type !== "adjust") return state;
-
   const next = cloneState(state);
   next.version = state.version + 1;
+
+  if (state.status === "complete" && event.type !== "adjust") return next;
 
   switch (event.type) {
     case "turn_over": {
@@ -320,7 +354,7 @@ export function reduce(state: MatchState, event: MatchEvent): MatchState {
 
     case "timeout": {
       const p = next.players[event.side];
-      if (p.timeoutsRemaining <= 0) return state; // nothing to spend
+      if (p.timeoutsRemaining <= 0) break; // nothing to spend
       p.timeoutsRemaining -= 1;
       p.timeoutsUsed += 1;
       break;
@@ -328,7 +362,7 @@ export function reduce(state: MatchState, event: MatchEvent): MatchState {
 
     case "timeout_cancelled": {
       const p = next.players[event.side];
-      if (p.timeoutsUsed <= 0) return state;
+      if (p.timeoutsUsed <= 0) break;
       p.timeoutsRemaining += 1;
       p.timeoutsUsed -= 1;
       break;
@@ -346,11 +380,13 @@ export function reduce(state: MatchState, event: MatchEvent): MatchState {
       const field = event.field;
       p[field] = Math.max(0, p[field] + Math.round(event.delta));
       if (field === "score") {
-        // A correction can both finish and un-finish a match.
-        if (p.score >= p.target) settleIfWon(next);
-        else if (next.forfeitedBy === null) {
+        // A correction can both finish and un-finish a match — but only by
+        // re-deciding it from both scores. Nudging the *loser's* score down
+        // must not reopen a match the other side has already won.
+        if (next.forfeitedBy === null) {
           next.status = "in_progress";
           next.winner = null;
+          settleIfWon(next);
         }
       }
       break;
@@ -454,7 +490,7 @@ export function earnedPatches(state: MatchState): EarnedPatch[] {
       out.push({ kind: "9-on-snap", side, count: p.nineOnSnaps });
   }
 
-  if (state.status === "complete" && state.winner !== null && !state.forfeitedBy) {
+  if (state.status === "complete" && state.winner !== null && state.forfeitedBy === null) {
     const win = state.winner;
     const lose = other(win);
     const loser = state.players[lose];

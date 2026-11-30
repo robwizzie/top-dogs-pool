@@ -22,7 +22,8 @@ import {
 } from "@/lib/rack/rules/match";
 import { NINE_BALL_RACK_POINTS, raceLabel } from "@/lib/rack/rules/race";
 import type { LiveMatch } from "@/lib/rack/hooks/useLiveMatch";
-import { Button, Card, ErrorNote, Pill } from "./ui";
+import { useWakeLock } from "@/lib/rack/hooks/useWakeLock";
+import { Button, Card, ConfirmAction, ErrorNote, Pill } from "./ui";
 
 /**
  * The live scoreboard — the screen someone is holding while standing at the
@@ -35,13 +36,18 @@ import { Button, Card, ErrorNote, Pill } from "./ui";
 export function Scoreboard({
   live,
   onFinished,
+  onAbandon,
 }: {
   live: LiveMatch;
   onFinished?: () => void;
+  /** Host only: scrap a match started by mistake, with no result recorded. */
+  onAbandon?: () => Promise<void>;
 }) {
   const { state, dispatch, undo, canScore, saving, error } = live;
   const [confirmForfeit, setConfirmForfeit] = useState<PlayerSide | null>(null);
   const [rackWinner, setRackWinner] = useState<PlayerSide | null>(null);
+  // The scorer's phone lies on the rail between taps; don't let it lock.
+  useWakeLock(canScore && state?.status === "in_progress");
 
   if (!state) return null;
 
@@ -77,7 +83,14 @@ export function Scoreboard({
       <ErrorNote>{error}</ErrorNote>
 
       {done ? (
-        <FinalPanel state={state} onFinished={onFinished} />
+        <FinalPanel
+          state={state}
+          onFinished={onFinished}
+          // Until the result is banked an undo is still exact; afterwards the
+          // server refuses, so don't offer it.
+          onUndo={canScore && !live.row?.finalized_at ? undo : undefined}
+          saving={saving}
+        />
       ) : canScore ? (
         <>
           {state.game === "8-ball" ? (
@@ -100,6 +113,16 @@ export function Scoreboard({
             confirmForfeit={confirmForfeit}
             setConfirmForfeit={setConfirmForfeit}
           />
+
+          {onAbandon && (
+            <ConfirmAction
+              className="w-full"
+              label="Abandon match"
+              question="Scrap this match? Nothing is added to anyone's record — use this for a match started by mistake. To concede, use Forfeit instead."
+              confirmLabel="Abandon it"
+              onConfirm={onAbandon}
+            />
+          )}
         </>
       ) : (
         <Card className="text-center text-sm text-[hsl(var(--rack-fg-muted))]">
@@ -161,7 +184,7 @@ function PlayerPanel({
             {p.name}
           </p>
           <p className="text-xs text-[hsl(var(--rack-fg-muted))]">
-            SL {p.skill}
+            {p.skill > 0 ? `SL ${p.skill}` : "No SL"}
             {breaking && " · breaking"}
             {active && " · at the table"}
           </p>
@@ -437,9 +460,13 @@ function SharedControls({
 function FinalPanel({
   state,
   onFinished,
+  onUndo,
+  saving,
 }: {
   state: MatchState;
   onFinished?: () => void;
+  onUndo?: () => Promise<void>;
+  saving: boolean;
 }) {
   const winner = state.winner === null ? null : state.players[state.winner];
   const patches = earnedPatches(state);
@@ -479,6 +506,18 @@ function FinalPanel({
       {onFinished && (
         <Button variant="primary" size="lg" className="mt-5 w-full" onClick={onFinished}>
           Back to the table
+        </Button>
+      )}
+
+      {onUndo && (
+        <Button
+          variant="ghost"
+          size="md"
+          className="mt-2 w-full"
+          disabled={saving}
+          onClick={() => void onUndo()}
+        >
+          <Undo2 className="h-4 w-4" /> Wrong player? Undo the last score
         </Button>
       )}
     </Card>

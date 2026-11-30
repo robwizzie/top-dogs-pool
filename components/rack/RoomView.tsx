@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Monitor,
   Settings2,
@@ -15,6 +15,7 @@ import {
 import { getSupabaseBrowser } from "@/lib/rack/supabase/browser";
 import { useLiveMatch } from "@/lib/rack/hooks/useLiveMatch";
 import { useRoom } from "@/lib/rack/hooks/useRoom";
+import { errorMessage, setCurrentMatch, settleTournamentSlot } from "@/lib/rack/table";
 import {
   Avatar,
   Button,
@@ -62,8 +63,17 @@ export function RoomView({ code }: { code: string }) {
     if (err && err.code !== "23505") setError(err.message);
   }, [supabase, user, room.room]);
 
+  // Once per visit. Re-joining whenever you're not in the list meant a player
+  // the host removed was put straight back by their own open page.
+  const joinedRef = useRef(false);
   useEffect(() => {
-    if (user && room.room && !inRoom && !room.loading && !closed) void join();
+    if (joinedRef.current) return;
+    if (user && room.room && !inRoom && !room.loading && !closed) {
+      joinedRef.current = true;
+      void join();
+    } else if (inRoom) {
+      joinedRef.current = true;
+    }
   }, [user, room.room, room.loading, inRoom, closed, join]);
 
   /* ---- host actions ------------------------------------------------- */
@@ -111,6 +121,56 @@ export function RoomView({ code }: { code: string }) {
     await room.refresh();
   }
 
+  /* ---- match lifecycle ---------------------------------------------- */
+
+  async function finishMatch() {
+    if (!supabase || !room.room || !live.row || !live.state) return;
+    const row = live.row;
+    const state = live.state;
+    try {
+      await live.finalize();
+      // A bracket match settles its slot from here, so the host doesn't have
+      // to tap the result in a second time. The bracket also reconciles on
+      // load, which covers a match finished on someone else's phone.
+      if (row.tournament_match_id && room.isHost && state.winner !== null) {
+        await settleTournamentSlot(
+          supabase,
+          row.tournament_match_id,
+          state.players[state.winner].userId,
+        );
+      }
+      await setCurrentMatch(supabase, room.room.id, null);
+      setError(null);
+    } catch (err) {
+      setError(errorMessage(err, "Couldn't clear the table."));
+    }
+    setMode(row.tournament_match_id ? "tournament" : "lobby");
+  }
+
+  async function abandonMatch() {
+    if (!supabase || !room.room || !live.row) return;
+    const row = live.row;
+    const { error: err } = await supabase
+      .from("matches")
+      .update({ status: "abandoned", ended_at: new Date().toISOString() })
+      .eq("id", row.id);
+    if (err) return setError(err.message);
+    if (row.tournament_match_id) {
+      // Put the bracket slot back in the queue.
+      await supabase
+        .from("tournament_matches")
+        .update({ status: "pending", match_id: null, started_at: null })
+        .eq("id", row.tournament_match_id)
+        .is("winner_id", null);
+    }
+    try {
+      await setCurrentMatch(supabase, room.room.id, null);
+    } catch (e) {
+      setError(errorMessage(e, "Couldn't clear the table."));
+    }
+    setMode(row.tournament_match_id ? "tournament" : "lobby");
+  }
+
   /* ---- render -------------------------------------------------------- */
 
   if (room.loading || sessionLoading) {
@@ -131,7 +191,19 @@ export function RoomView({ code }: { code: string }) {
     );
   }
 
-  const activeMatch = live.state && live.row?.status === "in_progress" ? live : null;
+  // The table's match stays on screen until someone taps "Back to the table",
+  // including once it's over: that is where the result, the patches and the
+  // last-chance undo live. Gating on "in progress" flipped every phone back to
+  // the lobby the instant the final rack landed, so none of that was reachable
+  // and the table never let go of the finished match.
+  const activeMatch =
+    live.state &&
+    live.row &&
+    live.row.id === room.room?.current_match_id &&
+    live.row.status !== "abandoned"
+      ? live
+      : null;
+  const matchInPlay = activeMatch?.row?.status === "in_progress";
   const roomRow = room.room;
 
   return (
@@ -263,16 +335,8 @@ export function RoomView({ code }: { code: string }) {
       {activeMatch ? (
         <Scoreboard
           live={activeMatch}
-          onFinished={async () => {
-            await activeMatch.finalize();
-            if (supabase) {
-              await supabase
-                .from("rooms")
-                .update({ current_match_id: null })
-                .eq("id", roomRow.id);
-            }
-            setMode("lobby");
-          }}
+          onFinished={() => void finishMatch()}
+          onAbandon={room.isHost ? abandonMatch : undefined}
         />
       ) : mode === "new-match" ? (
         <MatchSetupForm
@@ -288,6 +352,9 @@ export function RoomView({ code }: { code: string }) {
           roomId={roomRow.id}
           members={room.members}
           isHost={room.isHost}
+          ownerId={user?.id ?? null}
+          onPlayersChanged={room.refresh}
+          tableBusy={matchInPlay}
           onClose={() => setMode("lobby")}
         />
       ) : mode === "practice" ? (
