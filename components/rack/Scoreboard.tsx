@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeftRight,
   Clock,
@@ -23,6 +23,8 @@ import {
 import { NINE_BALL_RACK_POINTS, raceLabel } from "@/lib/rack/rules/race";
 import type { LiveMatch } from "@/lib/rack/hooks/useLiveMatch";
 import { useWakeLock } from "@/lib/rack/hooks/useWakeLock";
+import { celebrate } from "@/lib/rack/celebrate";
+import { RackPatch } from "./RackPatch";
 import { Button, Card, ConfirmAction, ErrorNote, Pill } from "./ui";
 
 /**
@@ -191,11 +193,16 @@ function PlayerPanel({
         </div>
         <div className="text-right">
           <p className="font-[family-name:var(--rack-font-display)] text-5xl leading-none tracking-wide text-[hsl(var(--rack-accent))]">
-            {p.score}
+            {/* Re-keyed on the score so the bump replays on every point. */}
+            <span key={p.score} className={p.score > 0 ? "rack-score-bump" : undefined}>
+              {p.score}
+            </span>
           </p>
           <p className="text-xs text-[hsl(var(--rack-fg-muted))]">of {p.target}</p>
         </div>
       </div>
+
+      <RaceMeter game={state.game} score={p.score} target={p.target} />
 
       <div className="mt-3 flex flex-wrap gap-1.5">
         {hillHill && onHill ? (
@@ -457,6 +464,35 @@ function SharedControls({
   );
 }
 
+/**
+ * How close each player is to their race, at a glance from across the table:
+ * one pip per rack in 8-ball, a bar in 9-ball where races run to 75 points.
+ */
+function RaceMeter({ game, score, target }: { game: MatchState["game"]; score: number; target: number }) {
+  if (game === "8-ball" && target <= 12) {
+    return (
+      <div className="mt-3 flex gap-1.5" aria-label={`${score} of ${target} racks`}>
+        {Array.from({ length: target }, (_, i) => (
+          <span
+            key={i}
+            className={cn(
+              "h-2.5 flex-1 rounded-full transition-colors duration-500",
+              i < score ? "bg-[hsl(var(--rack-accent))]" : "bg-[hsl(var(--rack-border))]",
+              i === target - 1 && i >= score && "ring-1 ring-[hsl(var(--rack-secondary))]/60",
+            )}
+          />
+        ))}
+      </div>
+    );
+  }
+  const pct = Math.min(100, Math.round((score / Math.max(1, target)) * 100));
+  return (
+    <div className="rack-progress mt-3" aria-label={`${score} of ${target} points`}>
+      <span style={{ width: `${pct}%` }} />
+    </div>
+  );
+}
+
 function FinalPanel({
   state,
   onFinished,
@@ -471,31 +507,52 @@ function FinalPanel({
   const winner = state.winner === null ? null : state.players[state.winner];
   const patches = earnedPatches(state);
 
-  return (
-    <Card className="text-center">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[hsl(var(--rack-accent))]">
-        Final
-      </p>
-      <p className="mt-1 font-[family-name:var(--rack-font-display)] text-3xl tracking-wide">
-        {winner ? `${winner.name} takes it` : "Match over"}
-      </p>
-      <p className="mt-1 text-sm text-[hsl(var(--rack-fg-muted))]">
-        {state.players[0].score} — {state.players[1].score}
-        {state.forfeitedBy !== null &&
-          ` · ${state.players[state.forfeitedBy].name} forfeited`}
-      </p>
+  // Once per finished match on this screen, not on every re-render or resync.
+  const fired = useRef(false);
+  useEffect(() => {
+    if (fired.current || !winner) return;
+    fired.current = true;
+    void celebrate(patches.length > 0 ? "champion" : "match");
+  }, [winner, patches.length]);
 
-      {patches.length > 0 && (
-        <div className="mt-4 flex flex-wrap justify-center gap-2">
-          {patches.map((patch, i) => (
-            <Pill key={`${patch.kind}-${patch.side}-${i}`} tone="win">
-              {state.players[patch.side].name} ·{" "}
-              {patch.count > 1 ? `${patch.count}× ` : ""}
-              {patch.kind.replace(/-/g, " ")}
-            </Pill>
-          ))}
-        </div>
-      )}
+  return (
+    <Card className="rack-pop relative overflow-hidden text-center">
+      <div className="rack-champion pointer-events-none absolute inset-0 opacity-60" aria-hidden />
+      <div className="relative">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[hsl(var(--rack-accent))]">
+          Final
+        </p>
+        <p className="mt-1 font-[family-name:var(--rack-font-display)] text-4xl tracking-wide sm:text-5xl">
+          {winner ? `${winner.name} takes it!` : "Match over"}
+        </p>
+        <p className="mt-2 font-[family-name:var(--rack-font-display)] text-2xl tabular-nums">
+          {state.players[0].score} — {state.players[1].score}
+        </p>
+        {state.forfeitedBy !== null && (
+          <p className="text-sm text-[hsl(var(--rack-fg-muted))]">
+            {state.players[state.forfeitedBy].name} forfeited
+          </p>
+        )}
+
+        {patches.length > 0 && (
+          <div className="mt-5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[hsl(var(--rack-secondary))]">
+              {patches.length === 1 ? "Patch earned" : "Patches earned"}
+            </p>
+            <div className="mt-3 flex flex-wrap justify-center gap-5">
+              {patches.map((patch, i) => (
+                <RackPatch
+                  key={`${patch.kind}-${patch.side}-${i}`}
+                  kind={patch.kind}
+                  count={patch.count}
+                  who={state.players[patch.side].name}
+                  size={112}
+                  delay={250 + i * 180}
+                />
+              ))}
+            </div>
+          </div>
+        )}
 
       {state.isCasual && (
         <p className="mt-4 text-xs text-[hsl(var(--rack-fg-muted))]">
@@ -520,6 +577,7 @@ function FinalPanel({
           <Undo2 className="h-4 w-4" /> Wrong player? Undo the last score
         </Button>
       )}
+      </div>
     </Card>
   );
 }

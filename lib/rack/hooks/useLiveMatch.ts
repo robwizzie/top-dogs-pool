@@ -76,19 +76,21 @@ export function useLiveMatch(matchId: string | null, viewerId: string | null): L
 
   /* ---- initial load -------------------------------------------------- */
   useEffect(() => {
+    // A different match, or none: nothing from the previous one may leak in —
+    // its queued taps, its version (which realtime updates are compared
+    // against) or its scoreboard, which the TV would otherwise keep showing
+    // after the table moves on.
+    applyServer(null);
+    applyPending([]);
+    setRow(null);
+    setError(null);
+    setupRef.current = null;
     if (!supabase || !matchId) {
       setLoading(false);
       return;
     }
     let active = true;
     setLoading(true);
-    // A different match: nothing from the previous one may leak in — its
-    // queued taps or its version, which realtime updates are compared against.
-    applyServer(null);
-    applyPending([]);
-    setRow(null);
-    setError(null);
-    setupRef.current = null;
 
     void (async () => {
       const { data, error: err } = await supabase

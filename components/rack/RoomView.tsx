@@ -379,7 +379,10 @@ export function RoomView({ code }: { code: string }) {
           members={room.members}
           ownerId={user?.id ?? null}
           onPlayersChanged={room.refresh}
-          onStarted={() => setMode("lobby")}
+          onStarted={() => {
+            setMode("lobby");
+            void room.refresh();
+          }}
           onCancel={() => setMode("lobby")}
         />
       ) : mode === "tournament" ? (
@@ -390,6 +393,7 @@ export function RoomView({ code }: { code: string }) {
           ownerId={user?.id ?? null}
           onPlayersChanged={room.refresh}
           tableBusy={matchInPlay}
+          onTableChanged={room.refresh}
           onClose={() => setMode("lobby")}
         />
       ) : mode === "practice" ? (
@@ -491,6 +495,13 @@ export function RoomView({ code }: { code: string }) {
           </Card>
 
           {/* ---- what to do ------------------------------------------- */}
+          {/* Spectators can follow the bracket too; only players start things. */}
+          {!user && (
+            <Button size="lg" onClick={() => setMode("tournament")} className="min-h-14 w-full">
+              <Trophy className="h-4 w-4" /> View the bracket
+            </Button>
+          )}
+
           {user && !closed && (
             <div className="grid gap-2 sm:grid-cols-3">
               <Button

@@ -211,14 +211,94 @@
 }
 .rack-bounce { animation: rack-bounce 0.9s infinite; }
 
+/* A score that just changed: a quick punch so the whole room sees it move,
+ * on the phone and across the room on the TV. Re-keyed on the value, so it
+ * replays on every point. */
+@keyframes rack-score-bump {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.28); color: hsl(var(--rack-accent)); }
+  100% { transform: scale(1); }
+}
+.rack-score-bump { display: inline-block; animation: rack-score-bump 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+
+/* A patch being awarded: drops in with a little spin, like it's being slapped
+ * onto a jacket. */
+@keyframes rack-patch-in {
+  0% { transform: scale(0.2) rotate(-25deg); opacity: 0; }
+  60% { transform: scale(1.12) rotate(6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+.rack-patch-in { animation: rack-patch-in 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+
+/* The match currently on the table, in the bracket and the queue. */
+@keyframes rack-live-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(var(--rack-accent) / 0.55); }
+  50% { box-shadow: 0 0 0 6px hsl(var(--rack-accent) / 0); }
+}
+.rack-live { animation: rack-live-pulse 1.8s ease-in-out infinite; }
+.rack-live-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: hsl(var(--rack-secondary));
+  animation: rack-live-pulse 1.4s ease-in-out infinite;
+}
+
+/* Champion: a slow sheen across the gold. */
+@keyframes rack-shine {
+  0% { background-position: -150% 0; }
+  100% { background-position: 250% 0; }
+}
+.rack-champion {
+  background-image:
+    linear-gradient(110deg, transparent 30%, hsl(0 0% 100% / 0.35) 50%, transparent 70%),
+    linear-gradient(135deg, hsl(var(--rack-gold) / 0.28), hsl(var(--rack-red) / 0.14) 60%, hsl(var(--rack-primary) / 0.16));
+  background-size: 200% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  animation: rack-shine 3.5s ease-in-out infinite;
+}
+
+@keyframes rack-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.rack-float { animation: rack-float 3s ease-in-out infinite; }
+
+/* Staggered entrances: set --i on each child. */
+.rack-stagger > * { animation: rack-fade-in 0.4s ease-out both; animation-delay: calc(var(--i, 0) * 70ms); }
+
+/* Progress through the bracket. */
+.rack-progress {
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: hsl(var(--rack-border));
+}
+.rack-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, hsl(var(--rack-primary)), hsl(var(--rack-accent)));
+  transition: width 0.6s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
 /* Everything above is decoration. Anyone who has asked not to see motion
  * shouldn't have to. */
 @media (prefers-reduced-motion: reduce) {
   .rack-fade-in,
   .rack-pop,
-  .rack-bounce {
+  .rack-bounce,
+  .rack-score-bump,
+  .rack-patch-in,
+  .rack-live,
+  .rack-live-dot,
+  .rack-champion,
+  .rack-float,
+  .rack-stagger > * {
     animation: none;
   }
+  .rack-progress > span { transition: none; }
 }
 
 /* --- Focus ------------------------------------------------------------- */

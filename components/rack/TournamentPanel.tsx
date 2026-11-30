@@ -1,9 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowDownWideNarrow,
-  Crown,
   GripVertical,
   Pencil,
   Play,
@@ -38,6 +37,8 @@ import {
 import type { RoomMember } from "@/lib/rack/hooks/useRoom";
 import { errorMessage, setCurrentMatch, settleTournamentSlot } from "@/lib/rack/table";
 import { AddPlayerPanel } from "./AddPlayerPanel";
+import { RackPatch } from "./RackPatch";
+import { celebrate } from "@/lib/rack/celebrate";
 import {
   Avatar,
   Button,
@@ -73,11 +74,14 @@ export function TournamentPanel({
   ownerId,
   onPlayersChanged,
   tableBusy,
+  onTableChanged,
   onClose,
 }: {
   roomId: string;
   members: RoomMember[];
   isHost: boolean;
+  /** Re-read the table, so the scoreboard opens without waiting on realtime. */
+  onTableChanged?: () => Promise<void>;
   /** Signed-in account; owns any guest added from the setup screen. */
   ownerId: string | null;
   onPlayersChanged: () => Promise<void>;
@@ -297,6 +301,21 @@ export function TournamentPanel({
     }
   }, [supabase, tournament, resolved, isHost, endedEarly]);
 
+  // Crown the champion with confetti: when it happens on this screen, or on
+  // opening the tournament within a few minutes of it ending.
+  const wasComplete = useRef<boolean | null>(null);
+  useEffect(() => {
+    if (!resolved) return;
+    const done = resolved.complete && !endedEarly;
+    const fresh =
+      wasComplete.current === null &&
+      done &&
+      tournament?.completed_at &&
+      Date.now() - new Date(tournament.completed_at).getTime() < 5 * 60_000;
+    if ((wasComplete.current === false && done) || fresh) void celebrate("champion");
+    wasComplete.current = done;
+  }, [resolved, endedEarly, tournament?.completed_at]);
+
   /* ---- host actions -------------------------------------------------- */
 
   const run = useCallback(async (fn: () => Promise<void>, fallback: string) => {
@@ -445,8 +464,9 @@ export function TournamentPanel({
         setChoosingBreaker(null);
         // RoomView swaps to the scoreboard as soon as the table points here.
         await setCurrentMatch(supabase, roomId, match.id as string);
+        await onTableChanged?.();
       }, "Couldn't start that match."),
-    [supabase, tournament, profileOf, settings.raceTo, roomId, run],
+    [supabase, tournament, profileOf, settings.raceTo, roomId, run, onTableChanged],
   );
 
   const endTournament = useCallback(
@@ -534,26 +554,18 @@ export function TournamentPanel({
 
       <ErrorNote>{error}</ErrorNote>
 
+      {active && <ProgressCard resolved={resolved} losses={losses} />}
+
       {endedEarly && (
         <Note>This tournament was ended early. The bracket below is how it stood.</Note>
       )}
 
       {resolved.champion && (
-        <Card className="text-center">
-          <Crown className="mx-auto h-8 w-8 text-[hsl(var(--rack-accent))]" />
-          <p className="mt-2 font-[family-name:var(--rack-font-display)] text-3xl tracking-wide">
-            {nameOf(resolved.champion)} wins it
-          </p>
-          <div className="mt-3 flex flex-wrap justify-center gap-2">
-            {[...resolved.placements.entries()]
-              .sort((a, b) => a[1] - b[1])
-              .map(([id, place]) => (
-                <Pill key={id} tone={place === 1 ? "accent" : "neutral"}>
-                  {place === 1 ? "1st" : place === 2 ? "2nd" : "3rd"} · {nameOf(id)}
-                </Pill>
-              ))}
-          </div>
-        </Card>
+        <ChampionCard
+          placements={[...resolved.placements.entries()].sort((a, b) => a[1] - b[1])}
+          profileOf={profileOf}
+          nameOf={nameOf}
+        />
       )}
 
       {editingMatch && canEdit && (
@@ -586,23 +598,45 @@ export function TournamentPanel({
               </Button>
             )}
           </div>
-          <ul className="space-y-2">
-            {ready.map((m) => {
+          <ul className="rack-stagger space-y-2">
+            {ready.map((m, index) => {
               const live = onTable.has(m.id);
+              const hero = index === 0 || live;
               return (
                 <li
                   key={m.id}
-                  className="space-y-2 rounded-xl border border-[hsl(var(--rack-border))] px-3 py-2"
+                  style={{ ["--i" as string]: index }}
+                  className={[
+                    "space-y-3 rounded-xl border px-3 py-3",
+                    live
+                      ? "rack-live border-[hsl(var(--rack-accent))] bg-[hsl(var(--rack-accent))]/8"
+                      : hero
+                        ? "border-[hsl(var(--rack-primary))]/50 bg-[hsl(var(--rack-primary))]/5"
+                        : "border-[hsl(var(--rack-border))]",
+                  ].join(" ")}
                 >
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex items-center justify-between gap-2">
                     <Pill>{m.label}</Pill>
-                    <span className="min-w-0 flex-1 text-sm">
-                      {nameOf(m.aId)}{" "}
-                      <span className="text-[hsl(var(--rack-fg-muted))]">vs</span>{" "}
-                      {nameOf(m.bId)}
-                    </span>
-                    {live && <Pill tone="accent">On the table</Pill>}
+                    {live ? (
+                      <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[hsl(var(--rack-secondary))]">
+                        <span className="rack-live-dot" /> On the table
+                      </span>
+                    ) : index === 0 ? (
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[hsl(var(--rack-primary))]">
+                        On deck
+                      </span>
+                    ) : null}
                   </div>
+                  <Matchup
+                    a={profileOf(m.aId)}
+                    b={profileOf(m.bId)}
+                    aName={nameOf(m.aId) ?? "—"}
+                    bName={nameOf(m.bId) ?? "—"}
+                    aLosses={losses.get(m.aId!) ?? 0}
+                    bLosses={losses.get(m.bId!) ?? 0}
+                    lives={resolved.bracket.type === "double" ? 2 : 1}
+                    large={hero}
+                  />
 
                   {isHost && choosingBreaker === m.id ? (
                     <div className="flex flex-wrap items-center gap-2">
@@ -669,7 +703,6 @@ export function TournamentPanel({
       <BracketBoard
         resolved={resolved}
         nameOf={nameOf}
-        losses={losses}
         onTable={onTable}
         onSelect={canEdit ? (id) => setEditing(id) : undefined}
       />
@@ -744,20 +777,26 @@ function CorrectionCard({
 function BracketBoard({
   resolved,
   nameOf,
-  losses,
   onTable,
   onSelect,
 }: {
   resolved: NonNullable<ReturnType<typeof resolveBracket>>;
   nameOf: (id: string | null) => string | null;
-  losses: Map<string, number>;
   onTable: Set<string>;
   onSelect?: (matchId: string) => void;
 }) {
   // Bye-vs-bye slots in a padded double-elimination bracket are pure noise.
   const columns = (side: "winners" | "losers" | "final") =>
     bracketColumns(resolved, side)
-      .map((col) => ({ ...col, matches: col.matches.filter((m) => !isEmptySlot(m)) }))
+      .map((col) => ({
+        ...col,
+        // In the losers bracket a bye slot is bookkeeping, not a match anyone
+        // plays; in round one of the winners bracket it's worth seeing who
+        // got one.
+        matches: col.matches.filter(
+          (m) => !isEmptySlot(m) && !(side === "losers" && (m.aId === BYE || m.bId === BYE)),
+        ),
+      }))
       .filter((col) => col.matches.length > 0);
 
   const sides = (["winners", "losers", "final"] as const).filter(
@@ -788,7 +827,6 @@ function BracketBoard({
                     key={m.id}
                     match={m}
                     nameOf={nameOf}
-                    losses={losses}
                     live={onTable.has(m.id)}
                     onSelect={
                       onSelect && m.winnerId && !m.walkover ? () => onSelect(m.id) : undefined
@@ -807,13 +845,11 @@ function BracketBoard({
 function BracketCell({
   match,
   nameOf,
-  losses,
   live,
   onSelect,
 }: {
   match: ResolvedMatch;
   nameOf: (id: string | null) => string | null;
-  losses: Map<string, number>;
   live: boolean;
   onSelect?: () => void;
 }) {
@@ -830,19 +866,17 @@ function BracketCell({
           .filter(Boolean)
           .join(" ")}
       >
-        <span className="truncate">{nameOf(id) ?? "—"}</span>
-        {id && id !== BYE && (losses.get(id) ?? 0) > 0 && (
-          <span className="shrink-0 text-[10px] text-[hsl(var(--rack-fg-muted))]">
-            {losses.get(id)}L
-          </span>
-        )}
+        <span className="flex min-w-0 items-center gap-1.5">
+          {won && <span aria-hidden>✓</span>}
+          <span className="truncate">{nameOf(id) ?? "—"}</span>
+        </span>
       </div>
     );
   };
 
   const className = [
     "block w-full divide-y divide-[hsl(var(--rack-border))] overflow-hidden rounded-lg border bg-black/20 text-left",
-    live ? "border-[hsl(var(--rack-accent))]" : "border-[hsl(var(--rack-border))]",
+    live ? "rack-live border-[hsl(var(--rack-accent))]" : "border-[hsl(var(--rack-border))]",
     onSelect && "transition hover:border-[hsl(var(--rack-border-strong))]",
   ]
     .filter(Boolean)
@@ -1022,11 +1056,11 @@ function TournamentSetup({
         New tournament
       </h2>
 
-      <Field label="Name">
+      <Field label="1 · Name it">
         <Input value={name} onChange={(e) => setName(e.target.value)} />
       </Field>
 
-      <Field label="Game">
+      <Field label="2 · Game">
         <div className="flex gap-2">
           {GAME_TYPES.map((g) => (
             <Button
@@ -1042,7 +1076,7 @@ function TournamentSetup({
       </Field>
 
       <Field
-        label="Format"
+        label="3 · Format"
         hint={
           type === "double"
             ? "Everyone gets a second life. The winners-bracket player only has to win the grand final once."
@@ -1064,7 +1098,7 @@ function TournamentSetup({
       </Field>
 
       <Field
-        label="Race"
+        label="4 · Race"
         hint={
           game === "9-ball"
             ? "9-ball is scored on points off the APA chart, so every player needs a 9-ball skill level."
@@ -1096,7 +1130,7 @@ function TournamentSetup({
         )}
       </Field>
 
-      <Field label="Entrants" hint="Tap to add. Order sets the seeding — seed 1 at the top.">
+      <Field label="5 · Who’s playing" hint="Tap to add. Order sets the seeding — seed 1 at the top.">
         <div className="mb-2 flex flex-wrap gap-2">
           <Button
             size="sm"
@@ -1231,4 +1265,172 @@ function TournamentSetup({
       </div>
     </Card>
   );
+}
+
+/* ------------------------------------------------------------------------ */
+
+/** Two players facing off, with how many lives each has left. */
+export function Matchup({
+  a,
+  b,
+  aName,
+  bName,
+  aLosses,
+  bLosses,
+  lives,
+  large,
+}: {
+  a: ProfileRow | null;
+  b: ProfileRow | null;
+  aName: string;
+  bName: string;
+  aLosses: number;
+  bLosses: number;
+  lives: number;
+  large: boolean;
+}) {
+  const size = large ? 48 : 32;
+  const side = (p: ProfileRow | null, name: string, lost: number, align: "left" | "right") => (
+    <div
+      className={[
+        "flex min-w-0 flex-1 items-center gap-2",
+        align === "right" ? "flex-row-reverse text-right" : "",
+      ].join(" ")}
+    >
+      <Avatar name={name} url={p?.avatar_url} size={size} />
+      <div className="min-w-0">
+        <p
+          className={[
+            "truncate font-[family-name:var(--rack-font-display)] tracking-wide",
+            large ? "text-xl" : "text-base",
+          ].join(" ")}
+        >
+          {name}
+        </p>
+        {lives > 1 && (
+          <p className="text-[11px] text-[hsl(var(--rack-fg-muted))]">
+            {lost >= lives - 1 ? "Last life" : `${lives - lost} lives`}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+  return (
+    <div className="flex items-center gap-2">
+      {side(a, aName, aLosses, "left")}
+      <span
+        className={[
+          "shrink-0 font-[family-name:var(--rack-font-display)] text-[hsl(var(--rack-secondary))]",
+          large ? "text-2xl" : "text-base",
+        ].join(" ")}
+      >
+        VS
+      </span>
+      {side(b, bName, bLosses, "right")}
+    </div>
+  );
+}
+
+/** How far through the bracket the night is, and who's still standing. */
+export function ProgressCard({
+  resolved,
+  losses,
+}: {
+  resolved: NonNullable<ReturnType<typeof resolveBracket>>;
+  losses: Map<string, number>;
+}) {
+  const played = resolved.matches.filter((m) => !m.walkover && m.winnerId).length;
+  const total = totalMatches(resolved);
+  const lives = resolved.bracket.type === "double" ? 2 : 1;
+  const seeds = resolved.bracket.playerCount;
+  const out = [...losses.values()].filter((l) => l >= lives).length;
+  const alive = seeds - out;
+  const pct = total === 0 ? 0 : Math.round((played / total) * 100);
+  return (
+    <Card className="space-y-2">
+      <div className="flex items-baseline justify-between gap-2 text-sm">
+        <span className="font-semibold">
+          {played} of {total} matches played
+        </span>
+        <span className="text-[hsl(var(--rack-fg-muted))]">
+          {alive} {alive === 1 ? "player" : "players"} still alive
+        </span>
+      </div>
+      <div className="rack-progress" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+        <span style={{ width: `${pct}%` }} />
+      </div>
+    </Card>
+  );
+}
+
+/** The crowning moment: the champion patch, and the podium. */
+export function ChampionCard({
+  placements,
+  profileOf,
+  nameOf,
+}: {
+  placements: [string, number][];
+  profileOf: (id: string | null) => ProfileRow | null;
+  nameOf: (id: string | null) => string | null;
+}) {
+  const [champ] = placements.find(([, p]) => p === 1) ?? [null];
+  const order = [2, 1, 3]
+    .map((place) => placements.find(([, p]) => p === place))
+    .filter((x): x is [string, number] => Boolean(x));
+  return (
+    <Card className="rack-pop relative overflow-hidden text-center">
+      <div className="rack-champion pointer-events-none absolute inset-0" aria-hidden />
+      <div className="relative">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[hsl(var(--rack-accent))]">
+          Tournament champion
+        </p>
+        <div className="rack-float mx-auto mt-3 w-fit">
+          <RackPatch kind="champion" size={156} delay={200} showLabel={false} />
+        </div>
+        <p className="mt-2 font-[family-name:var(--rack-font-display)] text-4xl tracking-wide sm:text-5xl">
+          {nameOf(champ)}
+        </p>
+
+        <div className="mx-auto mt-6 flex max-w-md items-end justify-center gap-3">
+          {order.map(([id, place]) => (
+            <div key={id} className="flex flex-1 flex-col items-center gap-2">
+              <Avatar
+                name={nameOf(id) ?? "?"}
+                url={profileOf(id)?.avatar_url}
+                size={place === 1 ? 56 : 44}
+                ring={place === 1}
+              />
+              <p className="w-full truncate text-sm font-semibold">{nameOf(id)}</p>
+              <div
+                className={[
+                  "flex w-full items-start justify-center rounded-t-lg pt-2 font-[family-name:var(--rack-font-display)] text-2xl",
+                  place === 1
+                    ? "h-24 bg-[hsl(var(--rack-gold))] text-[hsl(var(--rack-accent-fg))]"
+                    : place === 2
+                      ? "h-16 bg-[hsl(var(--rack-border-strong))]"
+                      : "h-12 bg-[hsl(var(--rack-secondary))]/70",
+                ].join(" ")}
+              >
+                {place}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+/**
+ * Matches the bracket will actually play, known from the start so the
+ * progress bar doesn't jump as byes resolve. Every match eliminates or
+ * wounds exactly one player: single elimination needs n−1 losses, double
+ * needs 2n−2 before the grand final, plus one more if the grand final has to
+ * be reset.
+ */
+export function totalMatches(resolved: NonNullable<ReturnType<typeof resolveBracket>>): number {
+  const n = resolved.bracket.playerCount;
+  if (resolved.bracket.type === "single") return Math.max(0, n - 1);
+  const reset = resolved.byId.get("GF-RESET");
+  return Math.max(0, 2 * n - 2) + (reset && !reset.walkover ? 1 : 0);
 }

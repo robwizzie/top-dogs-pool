@@ -280,7 +280,9 @@ function GuestForm({
   // A match refuses to start without a skill level for the game being played,
   // and there is no honest default for a stranger's handicap — so ask for at
   // least one here rather than letting the setup screen dead-end later.
-  const ready = name.trim().length > 0 && Object.keys(skills).length > 0;
+  // A skill level is only needed for a handicapped (APA chart) match; a
+  // race-to-N tournament plays fine without one, so don't block on it.
+  const ready = name.trim().length > 0;
 
   async function submit() {
     if (!ready || busy) return;
@@ -338,11 +340,9 @@ function GuestForm({
         </div>
 
         <p className="text-xs text-[hsl(var(--rack-fg-muted))]">
-          {Object.keys(skills).length === 0 && name.trim().length > 0 && (
-            <strong className="text-[hsl(var(--rack-fg))]">Pick at least one. </strong>
-          )}
-          Set the level for whichever game you&apos;re playing — the race comes
-          straight off the APA chart, so a guess here changes the match.
+          Optional. Set it for APA-handicapped matches — the race comes straight
+          off the chart, so a guess here changes the match. Skip it for a flat
+          race-to-N game.
         </p>
 
         <div className="flex gap-2">

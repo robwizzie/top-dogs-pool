@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Tournament Champion patch">
+  <defs>
+    <radialGradient id="felt" cx="50%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#8a2620"/>
+      <stop offset="100%" stop-color="#2c0907"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3d68a"/>
+      <stop offset="55%" stop-color="#d1a644"/>
+      <stop offset="100%" stop-color="#8b6f2c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff3c2"/>
+      <stop offset="45%" stop-color="#f0c24a"/>
+      <stop offset="100%" stop-color="#a87b06"/>
+    </linearGradient>
+    <pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="rgba(0,0,0,0.2)"/>
+      <circle cx="4" cy="4" r="0.8" fill="rgba(255,255,255,0.06)"/>
+    </pattern>
+    <path id="shield" d="M300 14 L556 88 L556 286 C556 432 444 534 300 588 C156 534 44 432 44 286 L44 88 Z"/>
+    <path id="field"  d="M300 50 L522 114 L522 286 C522 412 424 502 300 550 C176 502 78 412 78 286 L78 114 Z"/>
+    <path id="arcTop" d="M 146 172 Q 300 92 454 172"/>
+  </defs>
+
+  <!-- Merrowed edge, black ground, felt field -->
+  <use href="#shield" fill="url(#brass)"/>
+  <use href="#shield" fill="url(#weave)"/>
+  <path d="M300 32 L540 101 L540 286 C540 422 434 518 300 569 C166 518 60 422 60 286 L60 101 Z" fill="#0b0b0b"/>
+  <use href="#field" fill="url(#felt)"/>
+  <use href="#field" fill="url(#weave)"/>
+  <use href="#field" fill="none" stroke="url(#brass)" stroke-width="4"/>
+  <path d="M300 41 L531 107 L531 286 C531 417 429 510 300 560 C171 510 69 417 69 286 L69 107 Z" fill="none" stroke="#d1a644" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>
+
+  <!-- TOP DAWGS on a gentle arc -->
+  <text font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="34" fill="#f3d68a">
+    <textPath href="#arcTop" startOffset="50%" text-anchor="middle" textLength="244" lengthAdjust="spacingAndGlyphs">TOP DAWGS</textPath>
+  </text>
+
+
+  <!-- Trophy: drawn around (300,276), placed centred in the field -->
+  <g transform="translate(300 288) scale(1.27) translate(-300 -276)">
+    <path d="M236 202 C210 202 200 232 214 254 C222 266 236 272 246 274" fill="none" stroke="#0b0b0b" stroke-width="16" stroke-linecap="round"/>
+    <path d="M364 202 C390 202 400 232 386 254 C378 266 364 272 354 274" fill="none" stroke="#0b0b0b" stroke-width="16" stroke-linecap="round"/>
+    <path d="M236 202 C210 202 200 232 214 254 C222 266 236 272 246 274" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M364 202 C390 202 400 232 386 254 C378 266 364 272 354 274" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M232 190 H368 V214 C368 270 340 304 300 312 C260 304 232 270 232 214 Z" fill="url(#gold)" stroke="#0b0b0b" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="288" y="310" width="24" height="30" fill="url(#gold)" stroke="#0b0b0b" stroke-width="4"/>
+    <path d="M256 340 H344 L352 362 H248 Z" fill="url(#gold)" stroke="#0b0b0b" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Eight-ball emblem -->
+    <circle cx="300" cy="244" r="28" fill="#141414" stroke="#0b0b0b" stroke-width="3"/>
+    <circle cx="300" cy="244" r="12" fill="#faf6ea"/>
+    <text x="300" y="251" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="19" fill="#141414">8</text>
+    <ellipse cx="289" cy="231" rx="7" ry="4" fill="#fff" opacity="0.5" transform="rotate(-28 289 231)"/>
+  </g>
+  <!-- Sparkles -->
+  <g fill="#f3d68a">
+    <path d="M138 250 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
+    <path d="M462 250 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
+    <path d="M158 330 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/>
+    <path d="M442 330 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/>
+  </g>
+
+  <!-- Banner -->
+  <path d="M60 426 L110 426 L110 490 L60 490 L78 458 Z" fill="#7d6328" stroke="#0b0b0b" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M540 426 L490 426 L490 490 L540 490 L522 458 Z" fill="#7d6328" stroke="#0b0b0b" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="96" y="412" width="408" height="68" rx="6" fill="#0b0b0b" stroke="url(#brass)" stroke-width="5"/>
+  <text x="300" y="460" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="40" fill="#f3d68a" textLength="300" lengthAdjust="spacingAndGlyphs">CHAMPION</text>
+
+  <!-- Stars in the point of the shield -->
+  <g fill="#f3d68a">
+    <path d="M300 494 l7 15 16 1 -12 10 4 16 -15 -9 -15 9 4 -16 -12 -10 16 -1z"/>
+    <path d="M262 498 l4 9 10 1 -8 6 3 10 -9 -5 -9 5 3 -10 -8 -6 10 -1z"/>
+    <path d="M338 498 l4 9 10 1 -8 6 3 10 -9 -5 -9 5 3 -10 -8 -6 10 -1z"/>
+  </g>
+</svg>
