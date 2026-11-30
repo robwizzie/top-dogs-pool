@@ -50,7 +50,7 @@ import {
  */
 export function ProfileView() {
   const supabase = getSupabaseBrowser();
-  const { user, profile, loading, refresh } = useSession();
+  const { user, profile, loading, refresh, signOut } = useSession();
 
   const [name, setName] = useState("");
   const [skills, setSkills] = useState<Partial<Record<GameType, string>>>({});
@@ -240,9 +240,20 @@ export function ProfileView() {
 
       <RosterLink onImported={refresh} />
 
-      <p className="text-center text-xs text-[hsl(var(--rack-fg-muted))]">
-        Signed in as {user.email}
-      </p>
+      <div className="flex flex-col items-center gap-2">
+        <Link
+          href={`/rack/player/${user.id}`}
+          className="text-sm font-semibold text-[hsl(var(--rack-primary))] underline-offset-4 hover:underline"
+        >
+          See your player page — record, patches, rivals
+        </Link>
+        <p className="text-center text-xs text-[hsl(var(--rack-fg-muted))]">
+          Signed in as {user.email}
+        </p>
+        <Button variant="ghost" size="sm" onClick={() => void signOut()}>
+          Sign out
+        </Button>
+      </div>
     </div>
   );
 }

@@ -84,7 +84,7 @@ export function RackShell({ children }: { children: ReactNode }) {
               <Wordmark size="md" className="hidden sm:inline" />
             </Link>
 
-            <nav className="ml-auto flex items-center gap-1">
+            <nav className="ml-auto flex items-center gap-0.5 sm:gap-1">
               {/* Admins get one extra destination. Nobody else is shown it —
                   the page refuses non-admins anyway, but an unreachable link
                   is just clutter. */}
@@ -101,7 +101,7 @@ export function RackShell({ children }: { children: ReactNode }) {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "rounded-[var(--rack-radius)] px-3 py-2 font-[family-name:var(--rack-font-heading)] text-sm font-semibold transition",
+                      "rounded-[var(--rack-radius)] px-2 py-2 font-[family-name:var(--rack-font-heading)] text-sm font-semibold transition sm:px-3",
                       active
                         ? "bg-[hsl(var(--rack-primary))] text-[hsl(var(--rack-primary-fg))]"
                         : "text-[hsl(var(--rack-fg-muted))] hover:bg-[hsl(var(--rack-fg)/0.06)] hover:text-[hsl(var(--rack-fg))]",
@@ -116,7 +116,7 @@ export function RackShell({ children }: { children: ReactNode }) {
               })}
             </nav>
 
-            <div className="flex items-center gap-1 border-l border-[hsl(var(--rack-border))] pl-2">
+            <div className="flex items-center gap-0.5 border-l border-[hsl(var(--rack-border))] pl-1 sm:gap-1 sm:pl-2">
               {/* The way out. Rack Up replaces the site's chrome entirely, so
                   without this the only route back is the browser's back
                   button. */}
@@ -161,6 +161,9 @@ export function RackShell({ children }: { children: ReactNode }) {
                 <Button
                   variant="ghost"
                   size="sm"
+                  // Phones: the header is full. Sign out lives on the profile
+                  // page (tap your avatar) there instead.
+                  className="hidden sm:inline-flex"
                   onClick={() => void session.signOut()}
                   aria-label="Sign out"
                   title="Sign out"

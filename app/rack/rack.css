@@ -273,6 +273,20 @@
 @keyframes rack-toast-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 .rack-toast-bar { transform-origin: left; animation: rack-toast-bar linear forwards; }
 
+/* A result landing in the bracket: the winner's row lights up once. */
+@keyframes rack-winner-row {
+  0% { background-color: hsl(var(--rack-accent) / 0.55); }
+  100% { background-color: hsl(var(--rack-accent) / 0.15); }
+}
+.rack-winner-row { animation: rack-winner-row 1.1s ease-out; }
+
+/* The random draw: names tumble while the shuffle runs. */
+@keyframes rack-tumble {
+  0% { transform: translateY(-40%) rotateX(70deg); opacity: 0; }
+  100% { transform: translateY(0) rotateX(0); opacity: 1; }
+}
+.rack-tumble { animation: rack-tumble 0.18s ease-out both; }
+
 /* Progress through the bracket. */
 .rack-progress {
   height: 0.5rem;
@@ -300,6 +314,8 @@
   .rack-live-dot,
   .rack-champion,
   .rack-float,
+  .rack-winner-row,
+  .rack-tumble,
   .rack-stagger > * {
     animation: none;
   }

@@ -13,6 +13,10 @@ import { readyMatches, lossesByPlayer, BYE } from "@/lib/rack/rules/bracket";
 import { totalMatches } from "./TournamentPanel";
 import { Avatar } from "./ui";
 import { RackPatch } from "./RackPatch";
+import { RackMomentOverlay, WalkUpIntro } from "./TvMoments";
+import { usePlayerCards } from "@/lib/rack/hooks/usePlayerCards";
+import { recapLines, useTournamentRecap } from "@/lib/rack/hooks/useTournamentRecap";
+import { detectMoment, streakCallout, upsetCallout, type Moment } from "@/lib/rack/rules/highlights";
 import { JoinQr } from "./JoinQr";
 import { describeHeadToHead, useHeadToHead } from "@/lib/rack/hooks/useHeadToHead";
 import { hillState, sweepWatch, type MatchState, type PlayerSide } from "@/lib/rack/rules/match";
@@ -47,6 +51,42 @@ export function TvDisplay({ code }: { code: string }) {
     void celebrate("match");
   }, [finishedId]);
 
+  // ---- walk-up intros: once per match, only one that's just started -----
+  const playerIds = live.state ? live.state.players.map((p) => p.userId) : [];
+  const cards = usePlayerCards(playerIds, live.state?.game ?? null);
+  const [introFor, setIntroFor] = useState<string | null>(null);
+  const introduced = useRef(new Set<string>());
+  useEffect(() => {
+    const row = live.row;
+    const st = live.state;
+    if (!row || !st || introduced.current.has(row.id)) return;
+    introduced.current.add(row.id);
+    const justStarted =
+      st.status === "in_progress" &&
+      (st.version === 0 || Date.now() - new Date(row.started_at).getTime() < 90_000);
+    // A TV switched on mid-match shouldn't replay the intro.
+    if (justStarted) setIntroFor(row.id);
+  }, [live.row, live.state]);
+
+  // ---- rack moments ------------------------------------------------------
+  const prevState = useRef<MatchState | null>(null);
+  const [moment, setMoment] = useState<{ m: Moment; name: string; key: number } | null>(null);
+  useEffect(() => {
+    const prev = prevState.current;
+    const next = live.state;
+    prevState.current = next;
+    if (!prev || !next || prev.players[0].userId !== next.players[0].userId) return;
+    const m = detectMoment(prev, next);
+    if (!m) return;
+    setMoment({ m, name: next.players[m.side].name, key: Date.now() });
+    if (m.kind === "patch") void celebrate("patch");
+  }, [live.state]);
+  useEffect(() => {
+    if (!moment) return;
+    const t = setTimeout(() => setMoment(null), moment.m.kind === "patch" ? 3200 : 1800);
+    return () => clearTimeout(t);
+  }, [moment]);
+
   if (room.loading) return <Splash title="Connecting…" />;
   if (room.error || !room.room) return <Splash title={`No table ${code}`} />;
 
@@ -67,9 +107,21 @@ export function TvDisplay({ code }: { code: string }) {
   const state = live.state;
   const hill = hillState(state);
   const watch = sweepWatch(state);
+  // Upsets beat streaks: one is happening now, the other is backstory.
+  const hottest = [0, 1]
+    .map((i) => ({ name: state.players[i].name, streak: cards.get(state.players[i].userId)?.streak ?? 0 }))
+    .sort((a, b) => b.streak - a.streak)[0];
+  const callout = upsetCallout(state) ?? streakCallout(hottest.name, hottest.streak);
 
   return (
     <main className={SCREEN}>
+      {introFor === live.row?.id && (
+        <WalkUpIntro
+          players={state.players.map((p) => ({ id: p.userId, name: p.name, skill: p.skill, card: cards.get(p.userId) }))}
+          onDone={() => setIntroFor(null)}
+        />
+      )}
+      {moment && !introFor && <RackMomentOverlay key={moment.key} moment={moment.m} name={moment.name} />}
       <header className="flex items-baseline justify-between text-[2.2vmin] uppercase tracking-[0.3em] text-[hsl(var(--rack-accent))]">
         <span>{room.room.name}</span>
         <span>
@@ -120,6 +172,10 @@ export function TvDisplay({ code }: { code: string }) {
           </span>
         ) : hill.hillHill ? (
           <span className="text-[hsl(var(--rack-secondary))]">Hill — hill</span>
+        ) : callout ? (
+          <span className="rack-pop normal-case tracking-wide text-[3vmin] text-[hsl(var(--rack-secondary))]">
+            {callout}
+          </span>
         ) : (
           <span className="text-[hsl(var(--rack-fg-muted))]">
             {state.players[state.turn].name} at the table
@@ -235,6 +291,7 @@ export function TvTournament({
 }) {
   const { tournament, resolved, profiles, onTable } = view;
   const champion = resolved?.champion ?? null;
+  const recap = useTournamentRecap(tournament?.id ?? null, resolved, tournament?.seeds ?? null);
 
   const celebrated = useRef(false);
   useEffect(() => {
@@ -269,6 +326,22 @@ export function TvTournament({
             </span>
           ))}
         </div>
+        {recap && recapLines(recap, name).length > 0 && (
+          <div className="rack-stagger mt-[4vmin] grid max-w-[90vw] grid-cols-1 gap-[2vmin] sm:grid-cols-3">
+            {recapLines(recap, name).map((r, i) => (
+              <div
+                key={r.title}
+                style={{ ["--i" as string]: i + 4 }}
+                className="rounded-[2vmin] border border-[hsl(var(--rack-border))] bg-[hsl(var(--rack-surface))]/70 px-[2.5vmin] py-[2vmin] text-left"
+              >
+                <p className="text-[1.8vmin] uppercase tracking-[0.25em] text-[hsl(var(--rack-accent))]">
+                  {r.icon} {r.title}
+                </p>
+                <p className="mt-[0.8vmin] text-[2.4vmin]">{r.body}</p>
+              </div>
+            ))}
+          </div>
+        )}
       </main>
     );
   }
