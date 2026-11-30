@@ -32,6 +32,11 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "website",
   },
+  // Its own install: "Add to Home Screen" from Rack Up lands on /rack, with
+  // the 8-ball badge, rather than on the team site.
+  manifest: "/rack-manifest.webmanifest",
+  appleWebApp: { capable: true, title: RACK_NAME, statusBarStyle: "black-translucent" },
+  icons: { apple: "/rack/icon-192.png" },
   twitter: {
     card: "summary_large_image",
     title: `${RACK_NAME} — live APA scoring`,

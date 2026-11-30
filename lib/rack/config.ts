@@ -11,6 +11,8 @@ export const RACK_TAGLINE = "Keeping score on a napkin is so last century";
 
 export const RACK_NAV = [
   { href: "/rack", label: "Tables" },
+  // Short on purpose: the phone header is already full.
+  { href: "/rack/leaderboard", label: "Ranks" },
   { href: "/rack/stats", label: "Stats" },
 ] as const;
 

@@ -28,7 +28,30 @@ export type LiveMatch = {
   dispatch: (event: MatchEvent) => void;
   undo: () => Promise<void>;
   finalize: () => Promise<void>;
+  /** No connection: taps are being kept on this phone and will sync. */
+  offline: boolean;
 };
+
+/** A tap, tagged so a retry can tell whether the server already has it. */
+type Tagged = MatchEvent & { eid?: string };
+
+const pendingKey = (matchId: string) => `rackup:pending:${matchId}`;
+
+function isNetworkError(err: { message?: string }): boolean {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return true;
+  return /failed to fetch|networkerror|network request failed|load failed|fetch failed/i.test(
+    err.message ?? "",
+  );
+}
+
+function readStored(matchId: string): Tagged[] {
+  try {
+    const raw = localStorage.getItem(pendingKey(matchId));
+    return raw ? (JSON.parse(raw) as Tagged[]) : [];
+  } catch {
+    return [];
+  }
+}
 
 /**
  * Live match state, shared across every device looking at it.
@@ -69,10 +92,51 @@ export function useLiveMatch(matchId: string | null, viewerId: string | null): L
     setServerState(next);
   }, []);
 
-  const applyPending = useCallback((next: MatchEvent[]) => {
+  // Unsent taps are mirrored to localStorage, so a phone that loses signal —
+  // or gets its tab reloaded while it has none — still has them to send.
+  const matchIdRef = useRef(matchId);
+  matchIdRef.current = matchId;
+  const applyPending = useCallback((next: MatchEvent[], persist = true) => {
     pendingRef.current = next;
     setPending(next);
+    const id = matchIdRef.current;
+    if (!persist || !id) return;
+    try {
+      if (next.length > 0) localStorage.setItem(pendingKey(id), JSON.stringify(next));
+      else localStorage.removeItem(pendingKey(id));
+    } catch {
+      // Private mode or full storage: the in-memory queue still works.
+    }
   }, []);
+
+  const [offline, setOffline] = useState(false);
+  const offlineRef = useRef(false);
+  const markOffline = useCallback((value: boolean) => {
+    offlineRef.current = value;
+    setOffline(value);
+  }, []);
+
+  /**
+   * Of these queued taps, the ones the server doesn't have yet. A request can
+   * land and its reply still be lost; resending that tap on top of the
+   * server's newer state would succeed — and count it twice.
+   */
+  const notYetApplied = useCallback(
+    async (id: string, events: MatchEvent[]): Promise<MatchEvent[] | null> => {
+      if (!supabase) return events;
+      const eids = (events as Tagged[]).map((e) => e.eid).filter((x): x is string => Boolean(x));
+      if (eids.length === 0) return events;
+      const { data, error: err } = await supabase
+        .from("match_events")
+        .select("event")
+        .eq("match_id", id)
+        .in("event->>eid", eids);
+      if (err) return null; // can't tell yet — e.g. still offline
+      const have = new Set(((data ?? []) as { event: Tagged }[]).map((r) => r.event.eid));
+      return events.filter((e) => !(e as Tagged).eid || !have.has((e as Tagged).eid!));
+    },
+    [supabase],
+  );
 
   /* ---- initial load -------------------------------------------------- */
   useEffect(() => {
@@ -81,7 +145,8 @@ export function useLiveMatch(matchId: string | null, viewerId: string | null): L
     // against) or its scoreboard, which the TV would otherwise keep showing
     // after the table moves on.
     applyServer(null);
-    applyPending([]);
+    applyPending([], false);
+    markOffline(false);
     setRow(null);
     setError(null);
     setupRef.current = null;
@@ -141,13 +206,25 @@ export function useLiveMatch(matchId: string | null, viewerId: string | null): L
         const log = (events ?? []).map((e) => e.event as MatchEvent);
         applyServer(replay(matchRow.setup, log));
       }
+
+      // Taps saved while offline last time. Drop any the server already has
+      // (the request landed but the reply never came back), then send the rest.
+      const stored = readStored(matchId);
+      if (stored.length > 0 && matchRow.status === "in_progress") {
+        const remaining = (await notYetApplied(matchId, stored)) ?? stored;
+        if (!active) return;
+        applyPending(remaining);
+        if (remaining.length > 0) markOffline(true); // the reconnect loop sends them
+      } else if (stored.length > 0) {
+        applyPending([]);
+      }
       setLoading(false);
     })();
 
     return () => {
       active = false;
     };
-  }, [supabase, matchId, applyServer, applyPending]);
+  }, [supabase, matchId, applyServer, applyPending, markOffline, notYetApplied]);
 
   /* ---- resync -------------------------------------------------------- */
   // Re-read the row and take it as the truth. Used when a realtime payload
@@ -240,6 +317,8 @@ export function useLiveMatch(matchId: string | null, viewerId: string | null): L
       const MAX_ATTEMPTS = 5;
 
       for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+        // Offline: leave it queued; the reconnect loop sends it in order.
+        if (offlineRef.current) return;
         const base = serverStateRef.current;
         if (!base) return;
 
@@ -261,6 +340,11 @@ export function useLiveMatch(matchId: string | null, viewerId: string | null): L
           },
         );
 
+        if (rpcError && isNetworkError(rpcError)) {
+          markOffline(true);
+          return;
+        }
+
         if (rpcError) {
           setError(rpcError.message);
           // Drop the optimistic event rather than leaving the scoreboard ahead
@@ -275,9 +359,25 @@ export function useLiveMatch(matchId: string | null, viewerId: string | null): L
         if (!result) return;
 
         if (result.conflict) {
-          // Someone else got there first. Take their state as the new base and
-          // try this event again on top of it.
+          // Someone else got there first — or we did, on an earlier attempt
+          // whose reply was lost. Replaying a tap the server already has
+          // would count it twice, so look for it before trying again.
           if (result.live_state) applyServer(result.live_state);
+          const eid = (event as Tagged).eid;
+          if (eid) {
+            const { data: seen } = await supabase
+              .from("match_events")
+              .select("seq")
+              .eq("match_id", matchId)
+              .gt("seq", projected.version)
+              .eq("event->>eid", eid)
+              .limit(1);
+            if (seen && seen.length > 0) {
+              applyPending(pendingRef.current.filter((e) => e !== event));
+              setError(null);
+              return;
+            }
+          }
           continue;
         }
 
@@ -290,30 +390,78 @@ export function useLiveMatch(matchId: string | null, viewerId: string | null): L
       setError("Couldn't save that — the scoreboard was being updated elsewhere. Try again.");
       applyPending(pendingRef.current.filter((e) => e !== event));
     },
-    [supabase, matchId, applyPending, applyServer],
+    [supabase, matchId, applyPending, applyServer, markOffline],
   );
 
   const dispatch = useCallback(
-    (event: MatchEvent) => {
+    (raw: MatchEvent) => {
       if (!serverStateRef.current) return;
+      const event: Tagged = { ...raw, eid: crypto.randomUUID() };
       applyPending([...pendingRef.current, event]);
-      setSaving(true);
+      // Offline, the tap is simply queued; the buttons must stay live so the
+      // match can carry on, so don't report it as "saving".
+      if (!offlineRef.current) setSaving(true);
       queueRef.current = queueRef.current
         .then(() => flush(event))
         .catch((err: unknown) => {
           setError(err instanceof Error ? err.message : String(err));
         })
         .finally(() => {
-          if (pendingRef.current.length === 0) setSaving(false);
+          if (pendingRef.current.length === 0 || offlineRef.current) setSaving(false);
         });
     },
     [flush, applyPending],
   );
 
+  /* ---- reconnect ----------------------------------------------------- */
+  // While offline, keep checking. Once a request gets through, take the
+  // server's state as the base and send the saved taps in order on top.
+  const reconnect = useCallback(async () => {
+    if (!supabase || !matchId || !offlineRef.current) return;
+    const { data, error: err } = await supabase
+      .from("matches")
+      .select("*")
+      .eq("id", matchId)
+      .maybeSingle();
+    if (err || !data) return; // still offline
+    const unsent = await notYetApplied(matchId, pendingRef.current);
+    if (unsent === null) return;
+    const fresh = data as MatchRow;
+    setRow(fresh);
+    if (fresh.live_state) applyServer(fresh.live_state);
+    applyPending(unsent);
+    markOffline(false);
+    setSaving(true);
+    for (const event of [...pendingRef.current]) {
+      queueRef.current = queueRef.current.then(() => flush(event));
+    }
+    queueRef.current = queueRef.current.finally(() => {
+      if (pendingRef.current.length === 0 || offlineRef.current) setSaving(false);
+    });
+  }, [supabase, matchId, applyServer, applyPending, markOffline, flush, notYetApplied]);
+
+  useEffect(() => {
+    if (!offline) return;
+    const tick = () => void reconnect();
+    const timer = setInterval(tick, 8000);
+    window.addEventListener("online", tick);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("online", tick);
+      document.removeEventListener("visibilitychange", tick);
+    };
+  }, [offline, reconnect]);
+
   /* ---- undo ---------------------------------------------------------- */
 
   const undo = useCallback(async () => {
     if (!supabase || !matchId) return;
+    // Offline, the last tap hasn't reached the server — just unqueue it.
+    if (offlineRef.current && pendingRef.current.length > 0) {
+      applyPending(pendingRef.current.slice(0, -1));
+      return;
+    }
     const setup = setupRef.current;
     const current = serverStateRef.current;
     if (!setup || !current || current.version === 0) return;
@@ -398,5 +546,6 @@ export function useLiveMatch(matchId: string | null, viewerId: string | null): L
     dispatch,
     undo,
     finalize,
+    offline,
   };
 }

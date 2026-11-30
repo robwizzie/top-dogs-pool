@@ -94,6 +94,20 @@ export function Scoreboard({
         </div>
       )}
 
+      {live.offline && (
+        <div
+          role="status"
+          className="flex items-center gap-2 rounded-[var(--rack-radius)] border border-[hsl(var(--rack-accent))]/50 bg-[hsl(var(--rack-accent))]/10 px-3 py-2 text-sm"
+        >
+          <span className="rack-live-dot shrink-0" />
+          <span>
+            No connection — keep scoring.{" "}
+            {live.pending.length > 0 &&
+              `${live.pending.length} ${live.pending.length === 1 ? "tap is" : "taps are"} saved on this phone and will sync when you're back online.`}
+          </span>
+        </div>
+      )}
+
       <ErrorNote>{error}</ErrorNote>
 
       {toast && !done && (

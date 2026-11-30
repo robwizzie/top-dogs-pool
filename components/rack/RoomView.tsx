@@ -34,6 +34,7 @@ import { Scoreboard } from "./Scoreboard";
 import { TournamentPanel } from "./TournamentPanel";
 import { PracticePanel } from "./PracticePanel";
 import { AuthPanel } from "./AuthPanel";
+import { OnDeckBanner } from "./OnDeckBanner";
 import { useSession } from "./RackShell";
 
 type Mode = "lobby" | "new-match" | "tournament" | "practice";
@@ -337,6 +338,10 @@ export function RoomView({ code }: { code: string }) {
 
       <ErrorNote>{error}</ErrorNote>
 
+      {user && !closed && (
+        <OnDeckBanner roomId={roomRow.id} roomCode={roomRow.code} viewerId={user.id} />
+      )}
+
       {closed && (
         <Note>
           This table is closed. Its history is still here, but nothing new can be
@@ -442,7 +447,9 @@ export function RoomView({ code }: { code: string }) {
                         size={32}
                       />
                       <span className="min-w-0 flex-1 truncate text-sm">
-                        {m.profile?.name ?? "Unknown"}
+                        <Link href={`/rack/player/${m.user_id}`} className="hover:underline">
+                          {m.profile?.name ?? "Unknown"}
+                        </Link>
                       </span>
                       {m.user_id === roomRow.created_by && <Pill>host</Pill>}
                       {(roomRow.cohost_ids ?? []).includes(m.user_id) && (
