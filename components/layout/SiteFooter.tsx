@@ -33,7 +33,7 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="relative mt-12 overflow-hidden border-t border-[var(--color-brass)]/15 pb-[max(2rem,calc(env(safe-area-inset-bottom)+6rem))] md:pb-10">
+    <footer className="relative mt-12 overflow-hidden border-t border-[var(--color-brass)]/15 pb-[max(2rem,calc(env(safe-area-inset-bottom)+6rem))] lg:pb-10">
       {/* felt glow rising from the bottom edge */}
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[420px] bg-[radial-gradient(60%_80%_at_50%_100%,rgba(46,139,87,0.22),transparent_70%)]"
