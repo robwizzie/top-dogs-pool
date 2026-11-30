@@ -1,4 +1,4 @@
-import { buildBracket, resolveBracket, readyMatches, seedOrder, downstreamOf, isEmptySlot, BYE, type MatchResults } from "@/lib/rack/rules/bracket";
+import { buildBracket, resolveBracket, readyMatches, seedOrder, downstreamOf, isEmptySlot, BYE, type MatchResults, type ResolvedMatch } from "@/lib/rack/rules/bracket";
 
 let failures = 0;
 const check = (name: string, cond: boolean, extra?: unknown) => {
@@ -53,13 +53,13 @@ for (const type of ["single", "double"] as const) {
   const results: MatchResults = {};
   let r = resolveBracket(b, seeds, results);
   // Play out so the WB champ loses the GF.
-  const step = (winnerFor: (m: any) => string) => {
+  const step = (winnerFor: (m: ResolvedMatch) => string) => {
     for (const m of readyMatches(r)) results[m.id] = { winner: winnerFor(m) };
     r = resolveBracket(b, seeds, results);
   };
-  step(m => m.aId);          // W1-1, W1-2
-  step(m => m.aId);          // W2-1 and L1-1
-  step(m => m.aId);          // L2-1
+  step(m => m.aId!);          // W1-1, W1-2
+  step(m => m.aId!);          // W2-1 and L1-1
+  step(m => m.aId!);          // L2-1
   // Now GF: make the LOSERS bracket player win.
   const gf = r.byId.get("GF")!;
   const wbChamp = r.byId.get("W2-1")!.winnerId;
