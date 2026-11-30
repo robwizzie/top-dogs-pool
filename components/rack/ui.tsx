@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { isValidElement, useState } from "react";
 import { cn } from "@/lib/utils";
 import type {
   ButtonHTMLAttributes,
@@ -181,16 +181,42 @@ export function Field({
   hint?: ReactNode;
   children: ReactNode;
 }) {
+  const caption =
+    "mb-1.5 block font-[family-name:var(--rack-font-heading)] text-xs font-bold uppercase tracking-wider text-[hsl(var(--rack-fg-muted))]";
+  const hintNode = hint && (
+    <span className="mt-1.5 block text-xs text-[hsl(var(--rack-fg-muted))]">{hint}</span>
+  );
+
+  // A <label> is only right around a single form control. Wrapped round a
+  // row of buttons it names the first button after the whole field, and —
+  // worse — forwards any tap on the label, its hint or the gaps between
+  // buttons to that first button, so brushing "Format" picked Single elim.
+  if (isSingleControl(children)) {
+    return (
+      <label className="block">
+        <span className={caption}>{label}</span>
+        {children}
+        {hintNode}
+      </label>
+    );
+  }
   return (
-    <label className="block">
-      <span className="mb-1.5 block font-[family-name:var(--rack-font-heading)] text-xs font-bold uppercase tracking-wider text-[hsl(var(--rack-fg-muted))]">
-        {label}
-      </span>
+    <fieldset className="m-0 block min-w-0 border-0 p-0">
+      <legend className={cn(caption, "p-0")}>{label}</legend>
       {children}
-      {hint && (
-        <span className="mt-1.5 block text-xs text-[hsl(var(--rack-fg-muted))]">{hint}</span>
-      )}
-    </label>
+      {hintNode}
+    </fieldset>
+  );
+}
+
+function isSingleControl(children: ReactNode): boolean {
+  if (!isValidElement(children)) return false;
+  return (
+    children.type === Input ||
+    children.type === Select ||
+    children.type === "input" ||
+    children.type === "select" ||
+    children.type === "textarea"
   );
 }
 

@@ -123,7 +123,8 @@ export function RackShell({ children }: { children: ReactNode }) {
               <Link
                 href="/"
                 title="Back to Poolmaxxing"
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-[var(--rack-radius)] px-2 text-sm font-semibold text-[hsl(var(--rack-fg-muted))] transition hover:bg-[hsl(var(--rack-fg)/0.06)] hover:text-[hsl(var(--rack-fg))]"
+                // On phones the header is full; the footer carries the same link.
+                className="hidden min-h-9 sm:inline-flex items-center gap-1.5 rounded-[var(--rack-radius)] px-2 text-sm font-semibold text-[hsl(var(--rack-fg-muted))] transition hover:bg-[hsl(var(--rack-fg)/0.06)] hover:text-[hsl(var(--rack-fg))]"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span className="hidden md:inline">Poolmaxxing</span>

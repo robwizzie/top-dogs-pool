@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeftRight,
   Clock,
@@ -17,12 +17,16 @@ import {
   earnedPatches,
   hillState,
   sweepWatch,
+  type MatchEvent,
   type MatchState,
   type PlayerSide,
 } from "@/lib/rack/rules/match";
 import { NINE_BALL_RACK_POINTS, raceLabel } from "@/lib/rack/rules/race";
 import type { LiveMatch } from "@/lib/rack/hooks/useLiveMatch";
-import { Button, Card, ErrorNote, Pill } from "./ui";
+import { useWakeLock } from "@/lib/rack/hooks/useWakeLock";
+import { celebrate } from "@/lib/rack/celebrate";
+import { RackPatch } from "./RackPatch";
+import { Button, Card, ConfirmAction, ErrorNote, Pill } from "./ui";
 
 /**
  * The live scoreboard — the screen someone is holding while standing at the
@@ -35,13 +39,29 @@ import { Button, Card, ErrorNote, Pill } from "./ui";
 export function Scoreboard({
   live,
   onFinished,
+  onAbandon,
 }: {
   live: LiveMatch;
   onFinished?: () => void;
+  /** Host only: scrap a match started by mistake, with no result recorded. */
+  onAbandon?: () => Promise<void>;
 }) {
-  const { state, dispatch, undo, canScore, saving, error } = live;
+  const { state, dispatch: rawDispatch, undo, canScore, saving, error } = live;
+  const [toast, setToast] = useState<{ id: number; label: string } | null>(null);
+
+  // Every tap from this phone gets a few seconds of one-touch undo, so a
+  // mis-tap at the table is fixed where your thumb already is instead of
+  // hunting for the undo button.
+  const dispatch = (event: MatchEvent) => {
+    rawDispatch(event);
+    if (state && event.type !== "forfeit") {
+      setToast({ id: Date.now(), label: describeEvent(event, state) });
+    }
+  };
   const [confirmForfeit, setConfirmForfeit] = useState<PlayerSide | null>(null);
   const [rackWinner, setRackWinner] = useState<PlayerSide | null>(null);
+  // The scorer's phone lies on the rail between taps; don't let it lock.
+  useWakeLock(canScore && state?.status === "in_progress");
 
   if (!state) return null;
 
@@ -74,10 +94,44 @@ export function Scoreboard({
         </div>
       )}
 
+      {live.offline && (
+        <div
+          role="status"
+          className="flex items-center gap-2 rounded-[var(--rack-radius)] border border-[hsl(var(--rack-accent))]/50 bg-[hsl(var(--rack-accent))]/10 px-3 py-2 text-sm"
+        >
+          <span className="rack-live-dot shrink-0" />
+          <span>
+            No connection — keep scoring.{" "}
+            {live.pending.length > 0 &&
+              `${live.pending.length} ${live.pending.length === 1 ? "tap is" : "taps are"} saved on this phone and will sync when you're back online.`}
+          </span>
+        </div>
+      )}
+
       <ErrorNote>{error}</ErrorNote>
 
+      {toast && !done && (
+        <UndoToast
+          key={toast.id}
+          label={toast.label}
+          disabled={saving}
+          onUndo={() => {
+            setToast(null);
+            void undo();
+          }}
+          onDone={() => setToast(null)}
+        />
+      )}
+
       {done ? (
-        <FinalPanel state={state} onFinished={onFinished} />
+        <FinalPanel
+          state={state}
+          onFinished={onFinished}
+          // Until the result is banked an undo is still exact; afterwards the
+          // server refuses, so don't offer it.
+          onUndo={canScore && !live.row?.finalized_at ? undo : undefined}
+          saving={saving}
+        />
       ) : canScore ? (
         <>
           {state.game === "8-ball" ? (
@@ -100,6 +154,16 @@ export function Scoreboard({
             confirmForfeit={confirmForfeit}
             setConfirmForfeit={setConfirmForfeit}
           />
+
+          {onAbandon && (
+            <ConfirmAction
+              className="w-full"
+              label="Abandon match"
+              question="Scrap this match? Nothing is added to anyone's record — use this for a match started by mistake. To concede, use Forfeit instead."
+              confirmLabel="Abandon it"
+              onConfirm={onAbandon}
+            />
+          )}
         </>
       ) : (
         <Card className="text-center text-sm text-[hsl(var(--rack-fg-muted))]">
@@ -161,18 +225,23 @@ function PlayerPanel({
             {p.name}
           </p>
           <p className="text-xs text-[hsl(var(--rack-fg-muted))]">
-            SL {p.skill}
+            {p.skill > 0 ? `SL ${p.skill}` : "No SL"}
             {breaking && " · breaking"}
             {active && " · at the table"}
           </p>
         </div>
         <div className="text-right">
           <p className="font-[family-name:var(--rack-font-display)] text-5xl leading-none tracking-wide text-[hsl(var(--rack-accent))]">
-            {p.score}
+            {/* Re-keyed on the score so the bump replays on every point. */}
+            <span key={p.score} className={p.score > 0 ? "rack-score-bump" : undefined}>
+              {p.score}
+            </span>
           </p>
           <p className="text-xs text-[hsl(var(--rack-fg-muted))]">of {p.target}</p>
         </div>
       </div>
+
+      <RaceMeter game={state.game} score={p.score} target={p.target} />
 
       <div className="mt-3 flex flex-wrap gap-1.5">
         {hillHill && onHill ? (
@@ -434,41 +503,95 @@ function SharedControls({
   );
 }
 
+/**
+ * How close each player is to their race, at a glance from across the table:
+ * one pip per rack in 8-ball, a bar in 9-ball where races run to 75 points.
+ */
+function RaceMeter({ game, score, target }: { game: MatchState["game"]; score: number; target: number }) {
+  if (game === "8-ball" && target <= 12) {
+    return (
+      <div className="mt-3 flex gap-1.5" aria-label={`${score} of ${target} racks`}>
+        {Array.from({ length: target }, (_, i) => (
+          <span
+            key={i}
+            className={cn(
+              "h-2.5 flex-1 rounded-full transition-colors duration-500",
+              i < score ? "bg-[hsl(var(--rack-accent))]" : "bg-[hsl(var(--rack-border))]",
+              i === target - 1 && i >= score && "ring-1 ring-[hsl(var(--rack-secondary))]/60",
+            )}
+          />
+        ))}
+      </div>
+    );
+  }
+  const pct = Math.min(100, Math.round((score / Math.max(1, target)) * 100));
+  return (
+    <div className="rack-progress mt-3" aria-label={`${score} of ${target} points`}>
+      <span style={{ width: `${pct}%` }} />
+    </div>
+  );
+}
+
 function FinalPanel({
   state,
   onFinished,
+  onUndo,
+  saving,
 }: {
   state: MatchState;
   onFinished?: () => void;
+  onUndo?: () => Promise<void>;
+  saving: boolean;
 }) {
   const winner = state.winner === null ? null : state.players[state.winner];
   const patches = earnedPatches(state);
 
-  return (
-    <Card className="text-center">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[hsl(var(--rack-accent))]">
-        Final
-      </p>
-      <p className="mt-1 font-[family-name:var(--rack-font-display)] text-3xl tracking-wide">
-        {winner ? `${winner.name} takes it` : "Match over"}
-      </p>
-      <p className="mt-1 text-sm text-[hsl(var(--rack-fg-muted))]">
-        {state.players[0].score} — {state.players[1].score}
-        {state.forfeitedBy !== null &&
-          ` · ${state.players[state.forfeitedBy].name} forfeited`}
-      </p>
+  // Once per finished match on this screen, not on every re-render or resync.
+  const fired = useRef(false);
+  useEffect(() => {
+    if (fired.current || !winner) return;
+    fired.current = true;
+    void celebrate(patches.length > 0 ? "champion" : "match");
+  }, [winner, patches.length]);
 
-      {patches.length > 0 && (
-        <div className="mt-4 flex flex-wrap justify-center gap-2">
-          {patches.map((patch, i) => (
-            <Pill key={`${patch.kind}-${patch.side}-${i}`} tone="win">
-              {state.players[patch.side].name} ·{" "}
-              {patch.count > 1 ? `${patch.count}× ` : ""}
-              {patch.kind.replace(/-/g, " ")}
-            </Pill>
-          ))}
-        </div>
-      )}
+  return (
+    <Card className="rack-pop relative overflow-hidden text-center">
+      <div className="rack-champion pointer-events-none absolute inset-0 opacity-60" aria-hidden />
+      <div className="relative">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[hsl(var(--rack-accent))]">
+          Final
+        </p>
+        <p className="mt-1 font-[family-name:var(--rack-font-display)] text-4xl tracking-wide sm:text-5xl">
+          {winner ? `${winner.name} takes it!` : "Match over"}
+        </p>
+        <p className="mt-2 font-[family-name:var(--rack-font-display)] text-2xl tabular-nums">
+          {state.players[0].score} — {state.players[1].score}
+        </p>
+        {state.forfeitedBy !== null && (
+          <p className="text-sm text-[hsl(var(--rack-fg-muted))]">
+            {state.players[state.forfeitedBy].name} forfeited
+          </p>
+        )}
+
+        {patches.length > 0 && (
+          <div className="mt-5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[hsl(var(--rack-secondary))]">
+              {patches.length === 1 ? "Patch earned" : "Patches earned"}
+            </p>
+            <div className="mt-3 flex flex-wrap justify-center gap-5">
+              {patches.map((patch, i) => (
+                <RackPatch
+                  key={`${patch.kind}-${patch.side}-${i}`}
+                  kind={patch.kind}
+                  count={patch.count}
+                  who={state.players[patch.side].name}
+                  size={112}
+                  delay={250 + i * 180}
+                />
+              ))}
+            </div>
+          </div>
+        )}
 
       {state.isCasual && (
         <p className="mt-4 text-xs text-[hsl(var(--rack-fg-muted))]">
@@ -481,6 +604,92 @@ function FinalPanel({
           Back to the table
         </Button>
       )}
+
+      {onUndo && (
+        <Button
+          variant="ghost"
+          size="md"
+          className="mt-2 w-full"
+          disabled={saving}
+          onClick={() => void onUndo()}
+        >
+          <Undo2 className="h-4 w-4" /> Wrong player? Undo the last score
+        </Button>
+      )}
+      </div>
     </Card>
+  );
+}
+
+/* ------------------------------------------------------------------------ */
+
+const UNDO_WINDOW_MS = 6000;
+
+function describeEvent(event: MatchEvent, state: MatchState): string {
+  const name = (side: PlayerSide) => state.players[side].name;
+  switch (event.type) {
+    case "rack_won":
+      return event.kind === "break_and_run"
+        ? `Break & run · ${name(event.side)}`
+        : event.kind === "eight_on_break"
+          ? `8 on the break · ${name(event.side)}`
+          : `Rack to ${name(event.side)}`;
+    case "points":
+      return `+${event.points} · ${name(event.side)}`;
+    case "dead_balls":
+      return `Dead ball · ${event.points}`;
+    case "rack_end":
+      return "Rack over";
+    case "turn_over":
+      return "Turn over";
+    case "safety":
+      return `Safety · ${name(event.side)}`;
+    case "defensive_shot":
+      return `Defensive shot · ${name(event.side)}`;
+    case "timeout":
+      return `Timeout · ${name(event.side)}`;
+    case "timeout_cancelled":
+      return `Timeout cancelled · ${name(event.side)}`;
+    default:
+      return "Scored";
+  }
+}
+
+/** "Rack to Dave · Undo", with a bar running down the undo window. */
+function UndoToast({
+  label,
+  disabled,
+  onUndo,
+  onDone,
+}: {
+  label: string;
+  disabled: boolean;
+  onUndo: () => void;
+  onDone: () => void;
+}) {
+  // The parent re-renders on every realtime update; keyed on the toast, the
+  // timer must not restart with it.
+  const done = useRef(onDone);
+  done.current = onDone;
+  useEffect(() => {
+    const t = setTimeout(() => done.current(), UNDO_WINDOW_MS);
+    return () => clearTimeout(t);
+  }, []);
+  return (
+    <div
+      role="status"
+      className="rack-pop fixed inset-x-3 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 mx-auto max-w-md overflow-hidden rounded-[var(--rack-radius-lg)] border border-[hsl(var(--rack-border-strong))] bg-[hsl(var(--rack-surface-raised))] shadow-[var(--rack-shadow-lg)]"
+    >
+      <div className="flex items-center gap-3 px-4 py-3">
+        <span className="min-w-0 flex-1 truncate text-sm font-semibold">{label}</span>
+        <Button size="sm" variant="secondary" disabled={disabled} onClick={onUndo}>
+          <Undo2 className="h-4 w-4" /> Undo
+        </Button>
+      </div>
+      <div
+        className="rack-toast-bar h-1 bg-[hsl(var(--rack-accent))]"
+        style={{ animationDuration: `${UNDO_WINDOW_MS}ms` }}
+      />
+    </div>
   );
 }

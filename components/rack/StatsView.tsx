@@ -173,12 +173,12 @@ export function StatsView() {
           <div className="grid gap-2 sm:grid-cols-2">
             {h2h.map((row) => (
               <Card key={row.id} className="flex items-center justify-between gap-3">
-                <span className="truncate text-sm">{nameOf(row.player1_id)}</span>
+                <Link href={`/rack/player/${row.player1_id}`} className="truncate text-sm hover:underline">{nameOf(row.player1_id)}</Link>
                 <span className="shrink-0 font-[family-name:var(--rack-font-display)] text-xl tracking-wide text-[hsl(var(--rack-accent))]">
                   {row.player1_wins ?? 0} — {row.player2_wins ?? 0}
                 </span>
                 <span className="truncate text-right text-sm">
-                  {nameOf(row.player2_id)}
+                  <Link href={`/rack/player/${row.player2_id}`} className="hover:underline">{nameOf(row.player2_id)}</Link>
                 </span>
               </Card>
             ))}
@@ -211,7 +211,7 @@ export function StatsView() {
                   <ul className="space-y-1 text-sm">
                     {rows.map((row) => (
                       <li key={row.id} className="flex justify-between gap-2">
-                        <span className="truncate">{nameOf(row.user_id)}</span>
+                        <Link href={`/rack/player/${row.user_id}`} className="truncate hover:underline">{nameOf(row.user_id)}</Link>
                         <span className="text-[hsl(var(--rack-accent))]">
                           best {row.best_score ?? 0}
                           <span className="ml-2 text-xs text-[hsl(var(--rack-fg-muted))]">

@@ -151,8 +151,11 @@ No Cloudflare Images quota is used. Vercel/Docker keep Next's optimizer.
 
 ## Free-plan limits to watch
 
-- **Worker size**: 3 MiB gzipped. Currently ~2.6 MiB (`npx wrangler deploy
-  --dry-run --outdir /tmp/cf` prints it after a build). The biggest pieces are
+- **Worker size**: 3 MiB gzipped. Currently ~2.8 MiB on Next 16 (`npx wrangler
+  deploy --dry-run --outdir /tmp/cf` prints it after a build). `npm run build`
+  uses `next build --webpack` on purpose: Next 16's default Turbopack build
+  bundles `data/apa.json` into two separate server chunks and pushes the
+  Worker to ~3.2 MiB, over the limit. The biggest pieces are
   Next.js itself, `data/apa.json` (~270 KiB gzipped) and the OG image renderer
   (`resvg.wasm`, ~520 KiB). If `apa.json` keeps growing, this is the number to
   check.

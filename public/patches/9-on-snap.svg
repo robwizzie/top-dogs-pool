@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="9 on the Snap patch">
+  <defs>
+    <radialGradient id="felt" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#1d6343"/>
+      <stop offset="100%" stop-color="#0a2a20"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ecd08a"/>
+      <stop offset="55%" stop-color="#c9a24a"/>
+      <stop offset="100%" stop-color="#8b6f2c"/>
+    </linearGradient>
+    <radialGradient id="ivory" cx="36%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#efe7d2"/>
+      <stop offset="100%" stop-color="#b9ad8e"/>
+    </radialGradient>
+    <linearGradient id="stripe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd84a"/>
+      <stop offset="100%" stop-color="#d49b05"/>
+    </linearGradient>
+    <pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="rgba(0,0,0,0.18)"/>
+      <circle cx="4" cy="4" r="0.8" fill="rgba(255,255,255,0.06)"/>
+    </pattern>
+    <clipPath id="ball"><circle cx="300" cy="268" r="96"/></clipPath>
+    <!-- Lettering runs along this arc, clockwise over the top. -->
+    <path id="arcTop" d="M 106 300 A 194 194 0 0 1 494 300"/>
+  </defs>
+
+  <!-- Merrowed edge, black ground, felt field -->
+  <circle cx="300" cy="300" r="290" fill="url(#brass)"/>
+  <circle cx="300" cy="300" r="290" fill="url(#weave)"/>
+  <circle cx="300" cy="300" r="272" fill="#0b0b0b"/>
+  <circle cx="300" cy="300" r="250" fill="url(#felt)"/>
+  <circle cx="300" cy="300" r="250" fill="url(#weave)"/>
+  <circle cx="300" cy="300" r="261" fill="none" stroke="#c9a24a" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>
+  <circle cx="300" cy="300" r="250" fill="none" stroke="url(#brass)" stroke-width="4"/>
+
+  <!-- TOP DAWGS on the arc -->
+  <text font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="40" fill="#ecd08a">
+    <textPath href="#arcTop" startOffset="50%" text-anchor="middle" textLength="270" lengthAdjust="spacingAndGlyphs">TOP DAWGS</textPath>
+  </text>
+  <g fill="#ecd08a">
+    <circle cx="128" cy="236" r="5"/>
+    <circle cx="472" cy="236" r="5"/>
+  </g>
+
+  <!-- Snap lines: the break that sank it -->
+  <g stroke="#ecd08a" stroke-width="6" stroke-linecap="round">
+    <line x1="150" y1="240" x2="186" y2="246"/>
+    <line x1="140" y1="272" x2="186" y2="272"/>
+    <line x1="150" y1="304" x2="186" y2="298"/>
+    <line x1="414" y1="246" x2="450" y2="240"/>
+    <line x1="414" y1="272" x2="460" y2="272"/>
+    <line x1="414" y1="298" x2="450" y2="304"/>
+  </g>
+
+  <!-- The nine -->
+  <ellipse cx="300" cy="372" rx="78" ry="10" fill="rgba(0,0,0,0.35)"/>
+  <g clip-path="url(#ball)">
+    <circle cx="300" cy="268" r="96" fill="url(#ivory)"/>
+    <rect x="200" y="222" width="200" height="92" fill="url(#stripe)"/>
+    <rect x="200" y="222" width="200" height="92" fill="url(#weave)"/>
+  </g>
+  <circle cx="300" cy="268" r="96" fill="none" stroke="#0b0b0b" stroke-width="5"/>
+  <circle cx="300" cy="268" r="38" fill="#faf6ea" stroke="#0b0b0b" stroke-width="3"/>
+  <text x="300" y="287" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="54" fill="#0b0b0b">9</text>
+  <ellipse cx="266" cy="214" rx="24" ry="11" fill="#fff" opacity="0.6" transform="rotate(-28 266 214)"/>
+
+  <!-- Banner: folded tails behind, face in front, inside the edge -->
+  <path d="M 70 412 L 118 412 L 118 476 L 70 476 L 88 444 Z" fill="#7d6328" stroke="#0b0b0b" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 530 412 L 482 412 L 482 476 L 530 476 L 512 444 Z" fill="#7d6328" stroke="#0b0b0b" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="104" y="398" width="392" height="68" rx="6" fill="#0b0b0b" stroke="url(#brass)" stroke-width="5"/>
+  <text x="300" y="446" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="36" fill="#ecd08a" textLength="300" lengthAdjust="spacingAndGlyphs">ON THE SNAP</text>
+
+  <!-- Stitch stars under the banner -->
+  <g fill="#ecd08a">
+    <path d="M300 494 l6 13 14 1 -11 9 4 14 -13 -8 -13 8 4 -14 -11 -9 14 -1z"/>
+    <path d="M250 492 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z"/>
+    <path d="M350 492 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z"/>
+  </g>
+</svg>

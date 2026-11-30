@@ -449,6 +449,42 @@ export function isEliminated(
   return (lossesByPlayer(resolved).get(playerId) ?? 0) >= limit;
 }
 
+/**
+ * Every match whose participants depend, directly or transitively, on the
+ * result of `matchId`.
+ *
+ * Changing or clearing a result has to clear these too. Leaving them alone is
+ * not safe even when the recorded winner is still in the slot: if W1-1 is
+ * corrected from A to B and W2-1 had C beating A, the stored "C won" would
+ * still validate against the new pairing and hand C a win over B that was
+ * never played.
+ */
+export function downstreamOf(bracket: Bracket, matchId: string): string[] {
+  const feeds = new Map<string, string[]>();
+  for (const m of bracket.matches) {
+    for (const slot of [m.a, m.b]) {
+      if (slot.from === "seed") continue;
+      const list = feeds.get(slot.match) ?? [];
+      list.push(m.id);
+      feeds.set(slot.match, list);
+    }
+  }
+  const out = new Set<string>();
+  const stack = [...(feeds.get(matchId) ?? [])];
+  while (stack.length > 0) {
+    const id = stack.pop()!;
+    if (out.has(id)) continue;
+    out.add(id);
+    stack.push(...(feeds.get(id) ?? []));
+  }
+  return [...out];
+}
+
+/** A slot both of whose entrants are byes. Nothing to show or play. */
+export function isEmptySlot(m: ResolvedMatch): boolean {
+  return m.aId === BYE && m.bId === BYE;
+}
+
 /** Group matches into columns for drawing, per bracket side. */
 export function bracketColumns(
   resolved: ResolvedBracket,

@@ -47,7 +47,9 @@ export function AuthPanel({ onSignedIn }: { onSignedIn?: () => void }) {
 
         // Projects with email confirmation on return a user but no session.
         if (!data.session) {
-          setNotice("Check your email to confirm the account, then sign in.");
+          setNotice(
+            "Almost there — tap the link we just emailed you, then sign in here. Can't get to your email right now? Ask the host to add you as a guest: no account needed to play.",
+          );
           return;
         }
         onSignedIn?.();
@@ -58,7 +60,15 @@ export function AuthPanel({ onSignedIn }: { onSignedIn?: () => void }) {
         email: email.trim(),
         password,
       });
-      if (signInError) throw signInError;
+      if (signInError) {
+        if (/email not confirmed/i.test(signInError.message)) {
+          setError(
+            "That account hasn't been confirmed yet — tap the link in your email first. Or ask the host to add you as a guest for tonight.",
+          );
+          return;
+        }
+        throw signInError;
+      }
       onSignedIn?.();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Check, Pencil, Trash2, UserPlus, X } from "lucide-react";
 import { getSupabaseBrowser } from "@/lib/rack/supabase/browser";
 import { GUEST_SCHEMA_MISSING, useGuests, type GuestDraft } from "@/lib/rack/hooks/useGuests";
@@ -26,18 +26,47 @@ export function AddPlayerPanel({
   roomId,
   /** Ids already seated, so the list can show who's here rather than offering them twice. */
   seatedIds,
+  isHost = false,
   onSeated,
   onClose,
 }: {
   ownerId: string;
   roomId: string;
   seatedIds: string[];
+  /** The table's host or a co-host, who may also seat guests other players entered. */
+  isHost?: boolean;
   /** Called after anyone is seated or edited; `guest` is set when someone was just seated. */
   onSeated: (guest?: ProfileRow) => void | Promise<void>;
   onClose: () => void;
 }) {
   const supabase = getSupabaseBrowser();
   const book = useGuests(ownerId);
+  const [tableGuests, setTableGuests] = useState<ProfileRow[]>([]);
+
+  // A host can bring back a guest that a friend at the table entered — the
+  // database allows it while that friend is seated here. List them so the
+  // host's phone can run the whole table.
+  const seatedKey = seatedIds.join(",");
+  useEffect(() => {
+    if (!supabase || !isHost) return;
+    const owners = seatedIds.filter((id) => id !== ownerId);
+    if (owners.length === 0) return;
+    let active = true;
+    void supabase
+      .from("profiles")
+      .select("*")
+      .eq("is_guest", true)
+      .in("guest_owner", owners)
+      .order("name")
+      .then(({ data }) => {
+        if (active) setTableGuests((data ?? []) as ProfileRow[]);
+      });
+    return () => {
+      active = false;
+    };
+    // seatedKey stands in for seatedIds, whose identity changes every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [supabase, isHost, ownerId, seatedKey]);
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<ProfileRow | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -55,7 +84,7 @@ export function AddPlayerPanel({
     if (err && err.code !== "23505") {
       setError(
         err.code === "42501"
-          ? `Couldn't seat ${guest.name} — only the account that added a guest can bring them to a table.`
+          ? `Couldn't seat ${guest.name}. A guest can be seated by whoever added them, or by the host while that person is at the table.`
           : err.message,
       );
       return;
@@ -104,6 +133,8 @@ export function AddPlayerPanel({
             }
           }}
           footer={
+            <>
+            <InviteToClaim guest={editing} />
             <ConfirmAction
               variant="ghost"
               label="Delete this guest"
@@ -123,6 +154,7 @@ export function AddPlayerPanel({
                 }
               }}
             />
+            </>
           }
         />
       ) : adding ? (
@@ -177,6 +209,41 @@ export function AddPlayerPanel({
             </p>
           )}
 
+          {tableGuests.some((g) => !seatedIds.includes(g.id)) && (
+            <div className="space-y-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--rack-fg-muted))]">
+                Guests other players added
+              </p>
+              <ul className="space-y-2">
+                {tableGuests
+                  .filter((g) => !seatedIds.includes(g.id))
+                  .map((g) => (
+                    <li
+                      key={g.id}
+                      className="flex items-center gap-2 rounded-[var(--rack-radius)] border border-[hsl(var(--rack-border))] bg-[hsl(var(--rack-surface))] px-3 py-2"
+                    >
+                      <Avatar name={g.name} url={g.avatar_url} size={32} />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold">{g.name}</span>
+                        <span className="block truncate text-xs text-[hsl(var(--rack-fg-muted))]">
+                          {describeSkills(g)}
+                        </span>
+                      </span>
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        className="shrink-0"
+                        disabled={busyId === g.id}
+                        onClick={() => void seat(g)}
+                      >
+                        {busyId === g.id ? "…" : "Seat"}
+                      </Button>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          )}
+
           <Button variant="accent" className="w-full" onClick={() => setAdding(true)}>
             <UserPlus className="h-4 w-4" />
             {book.guests.length > 0 ? "New guest" : "Add a guest"}
@@ -216,7 +283,9 @@ function GuestForm({
   // A match refuses to start without a skill level for the game being played,
   // and there is no honest default for a stranger's handicap — so ask for at
   // least one here rather than letting the setup screen dead-end later.
-  const ready = name.trim().length > 0 && Object.keys(skills).length > 0;
+  // A skill level is only needed for a handicapped (APA chart) match; a
+  // race-to-N tournament plays fine without one, so don't block on it.
+  const ready = name.trim().length > 0;
 
   async function submit() {
     if (!ready || busy) return;
@@ -274,11 +343,9 @@ function GuestForm({
         </div>
 
         <p className="text-xs text-[hsl(var(--rack-fg-muted))]">
-          {Object.keys(skills).length === 0 && name.trim().length > 0 && (
-            <strong className="text-[hsl(var(--rack-fg))]">Pick at least one. </strong>
-          )}
-          Set the level for whichever game you&apos;re playing — the race comes
-          straight off the APA chart, so a guess here changes the match.
+          Optional. Set it for APA-handicapped matches — the race comes straight
+          off the chart, so a guess here changes the match. Skip it for a flat
+          race-to-N game.
         </p>
 
         <div className="flex gap-2">
@@ -315,4 +382,64 @@ function describeSkills(p: ProfileRow): string {
     return typeof s === "number" ? `${g} SL${s}` : null;
   }).filter(Boolean);
   return parts.length > 0 ? parts.join(" · ") : "No skill level set";
+}
+
+/* ------------------------------------------------------- Claim invite */
+
+/**
+ * Send a guest a link that moves their record onto an account they sign up
+ * with. The code is made by the database and reused while it's live.
+ */
+function InviteToClaim({ guest }: { guest: ProfileRow }) {
+  const supabase = getSupabaseBrowser();
+  const [link, setLink] = useState<string | null>(null);
+  const [state, setState] = useState<"idle" | "busy" | "copied">("idle");
+  const [error, setError] = useState<string | null>(null);
+
+  async function make() {
+    if (!supabase) return;
+    setState("busy");
+    setError(null);
+    const { data, error: err } = await supabase.rpc("rack_create_guest_invite", { p_guest_id: guest.id });
+    if (err) {
+      setState("idle");
+      setError(
+        /could not find the function/i.test(err.message)
+          ? "Claiming needs the latest database update (supabase/migrations/20261201000000_rack_guest_claims.sql)."
+          : err.message,
+      );
+      return;
+    }
+    const url = `${window.location.origin}/rack/claim/${data as string}`;
+    setLink(url);
+    const text = `Claim your Rack Up record, ${guest.name}: ${url}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "Claim your Rack Up record", text, url });
+        setState("idle");
+        return;
+      } catch {
+        // Cancelled or unsupported: fall back to copying.
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setState("copied");
+    } catch {
+      setState("idle");
+    }
+  }
+
+  return (
+    <div className="space-y-2 border-t border-[hsl(var(--rack-border))] pt-3">
+      <p className="text-xs text-[hsl(var(--rack-fg-muted))]">
+        Is {guest.name} signing up? Send them a link to move this record onto their own account.
+      </p>
+      <Button variant="secondary" size="sm" disabled={state === "busy"} onClick={() => void make()}>
+        {state === "busy" ? "Making link…" : state === "copied" ? "Link copied" : `Invite ${guest.name} to claim`}
+      </Button>
+      {link && <p className="break-all text-xs text-[hsl(var(--rack-fg-muted))]">{link}</p>}
+      <ErrorNote>{error}</ErrorNote>
+    </div>
+  );
 }
