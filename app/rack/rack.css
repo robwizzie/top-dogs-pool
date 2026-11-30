@@ -268,6 +268,11 @@
 /* Staggered entrances: set --i on each child. */
 .rack-stagger > * { animation: rack-fade-in 0.4s ease-out both; animation-delay: calc(var(--i, 0) * 70ms); }
 
+/* The undo window running out. Kept even with reduced motion: it carries
+ * information (how long you have), not decoration. */
+@keyframes rack-toast-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.rack-toast-bar { transform-origin: left; animation: rack-toast-bar linear forwards; }
+
 /* Progress through the bracket. */
 .rack-progress {
   height: 0.5rem;

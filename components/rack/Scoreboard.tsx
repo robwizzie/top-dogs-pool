@@ -17,6 +17,7 @@ import {
   earnedPatches,
   hillState,
   sweepWatch,
+  type MatchEvent,
   type MatchState,
   type PlayerSide,
 } from "@/lib/rack/rules/match";
@@ -45,7 +46,18 @@ export function Scoreboard({
   /** Host only: scrap a match started by mistake, with no result recorded. */
   onAbandon?: () => Promise<void>;
 }) {
-  const { state, dispatch, undo, canScore, saving, error } = live;
+  const { state, dispatch: rawDispatch, undo, canScore, saving, error } = live;
+  const [toast, setToast] = useState<{ id: number; label: string } | null>(null);
+
+  // Every tap from this phone gets a few seconds of one-touch undo, so a
+  // mis-tap at the table is fixed where your thumb already is instead of
+  // hunting for the undo button.
+  const dispatch = (event: MatchEvent) => {
+    rawDispatch(event);
+    if (state && event.type !== "forfeit") {
+      setToast({ id: Date.now(), label: describeEvent(event, state) });
+    }
+  };
   const [confirmForfeit, setConfirmForfeit] = useState<PlayerSide | null>(null);
   const [rackWinner, setRackWinner] = useState<PlayerSide | null>(null);
   // The scorer's phone lies on the rail between taps; don't let it lock.
@@ -83,6 +95,19 @@ export function Scoreboard({
       )}
 
       <ErrorNote>{error}</ErrorNote>
+
+      {toast && !done && (
+        <UndoToast
+          key={toast.id}
+          label={toast.label}
+          disabled={saving}
+          onUndo={() => {
+            setToast(null);
+            void undo();
+          }}
+          onDone={() => setToast(null)}
+        />
+      )}
 
       {done ? (
         <FinalPanel
@@ -579,5 +604,78 @@ function FinalPanel({
       )}
       </div>
     </Card>
+  );
+}
+
+/* ------------------------------------------------------------------------ */
+
+const UNDO_WINDOW_MS = 6000;
+
+function describeEvent(event: MatchEvent, state: MatchState): string {
+  const name = (side: PlayerSide) => state.players[side].name;
+  switch (event.type) {
+    case "rack_won":
+      return event.kind === "break_and_run"
+        ? `Break & run · ${name(event.side)}`
+        : event.kind === "eight_on_break"
+          ? `8 on the break · ${name(event.side)}`
+          : `Rack to ${name(event.side)}`;
+    case "points":
+      return `+${event.points} · ${name(event.side)}`;
+    case "dead_balls":
+      return `Dead ball · ${event.points}`;
+    case "rack_end":
+      return "Rack over";
+    case "turn_over":
+      return "Turn over";
+    case "safety":
+      return `Safety · ${name(event.side)}`;
+    case "defensive_shot":
+      return `Defensive shot · ${name(event.side)}`;
+    case "timeout":
+      return `Timeout · ${name(event.side)}`;
+    case "timeout_cancelled":
+      return `Timeout cancelled · ${name(event.side)}`;
+    default:
+      return "Scored";
+  }
+}
+
+/** "Rack to Dave · Undo", with a bar running down the undo window. */
+function UndoToast({
+  label,
+  disabled,
+  onUndo,
+  onDone,
+}: {
+  label: string;
+  disabled: boolean;
+  onUndo: () => void;
+  onDone: () => void;
+}) {
+  // The parent re-renders on every realtime update; keyed on the toast, the
+  // timer must not restart with it.
+  const done = useRef(onDone);
+  done.current = onDone;
+  useEffect(() => {
+    const t = setTimeout(() => done.current(), UNDO_WINDOW_MS);
+    return () => clearTimeout(t);
+  }, []);
+  return (
+    <div
+      role="status"
+      className="rack-pop fixed inset-x-3 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 mx-auto max-w-md overflow-hidden rounded-[var(--rack-radius-lg)] border border-[hsl(var(--rack-border-strong))] bg-[hsl(var(--rack-surface-raised))] shadow-[var(--rack-shadow-lg)]"
+    >
+      <div className="flex items-center gap-3 px-4 py-3">
+        <span className="min-w-0 flex-1 truncate text-sm font-semibold">{label}</span>
+        <Button size="sm" variant="secondary" disabled={disabled} onClick={onUndo}>
+          <Undo2 className="h-4 w-4" /> Undo
+        </Button>
+      </div>
+      <div
+        className="rack-toast-bar h-1 bg-[hsl(var(--rack-accent))]"
+        style={{ animationDuration: `${UNDO_WINDOW_MS}ms` }}
+      />
+    </div>
   );
 }

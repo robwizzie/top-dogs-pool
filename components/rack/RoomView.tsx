@@ -394,6 +394,7 @@ export function RoomView({ code }: { code: string }) {
           onPlayersChanged={room.refresh}
           tableBusy={matchInPlay}
           onTableChanged={room.refresh}
+          tableName={roomRow.name}
           onClose={() => setMode("lobby")}
         />
       ) : mode === "practice" ? (

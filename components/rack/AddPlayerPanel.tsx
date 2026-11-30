@@ -133,6 +133,8 @@ export function AddPlayerPanel({
             }
           }}
           footer={
+            <>
+            <InviteToClaim guest={editing} />
             <ConfirmAction
               variant="ghost"
               label="Delete this guest"
@@ -152,6 +154,7 @@ export function AddPlayerPanel({
                 }
               }}
             />
+            </>
           }
         />
       ) : adding ? (
@@ -379,4 +382,64 @@ function describeSkills(p: ProfileRow): string {
     return typeof s === "number" ? `${g} SL${s}` : null;
   }).filter(Boolean);
   return parts.length > 0 ? parts.join(" · ") : "No skill level set";
+}
+
+/* ------------------------------------------------------- Claim invite */
+
+/**
+ * Send a guest a link that moves their record onto an account they sign up
+ * with. The code is made by the database and reused while it's live.
+ */
+function InviteToClaim({ guest }: { guest: ProfileRow }) {
+  const supabase = getSupabaseBrowser();
+  const [link, setLink] = useState<string | null>(null);
+  const [state, setState] = useState<"idle" | "busy" | "copied">("idle");
+  const [error, setError] = useState<string | null>(null);
+
+  async function make() {
+    if (!supabase) return;
+    setState("busy");
+    setError(null);
+    const { data, error: err } = await supabase.rpc("rack_create_guest_invite", { p_guest_id: guest.id });
+    if (err) {
+      setState("idle");
+      setError(
+        /could not find the function/i.test(err.message)
+          ? "Claiming needs the latest database update (supabase/migrations/20261201000000_rack_guest_claims.sql)."
+          : err.message,
+      );
+      return;
+    }
+    const url = `${window.location.origin}/rack/claim/${data as string}`;
+    setLink(url);
+    const text = `Claim your Rack Up record, ${guest.name}: ${url}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "Claim your Rack Up record", text, url });
+        setState("idle");
+        return;
+      } catch {
+        // Cancelled or unsupported: fall back to copying.
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setState("copied");
+    } catch {
+      setState("idle");
+    }
+  }
+
+  return (
+    <div className="space-y-2 border-t border-[hsl(var(--rack-border))] pt-3">
+      <p className="text-xs text-[hsl(var(--rack-fg-muted))]">
+        Is {guest.name} signing up? Send them a link to move this record onto their own account.
+      </p>
+      <Button variant="secondary" size="sm" disabled={state === "busy"} onClick={() => void make()}>
+        {state === "busy" ? "Making link…" : state === "copied" ? "Link copied" : `Invite ${guest.name} to claim`}
+      </Button>
+      {link && <p className="break-all text-xs text-[hsl(var(--rack-fg-muted))]">{link}</p>}
+      <ErrorNote>{error}</ErrorNote>
+    </div>
+  );
 }

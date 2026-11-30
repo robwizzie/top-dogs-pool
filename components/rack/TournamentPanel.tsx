@@ -6,6 +6,7 @@ import {
   GripVertical,
   Pencil,
   Play,
+  Share2,
   Shuffle,
   Undo2,
   UserPlus,
@@ -38,7 +39,9 @@ import type { RoomMember } from "@/lib/rack/hooks/useRoom";
 import { errorMessage, setCurrentMatch, settleTournamentSlot } from "@/lib/rack/table";
 import { AddPlayerPanel } from "./AddPlayerPanel";
 import { RackPatch } from "./RackPatch";
+import { describeHeadToHead, useHeadToHead } from "@/lib/rack/hooks/useHeadToHead";
 import { celebrate } from "@/lib/rack/celebrate";
+import { shareResultsCard } from "@/lib/rack/shareImage";
 import {
   Avatar,
   Button,
@@ -75,6 +78,7 @@ export function TournamentPanel({
   onPlayersChanged,
   tableBusy,
   onTableChanged,
+  tableName,
   onClose,
 }: {
   roomId: string;
@@ -82,6 +86,8 @@ export function TournamentPanel({
   isHost: boolean;
   /** Re-read the table, so the scoreboard opens without waiting on realtime. */
   onTableChanged?: () => Promise<void>;
+  /** Shown on the shareable results card. */
+  tableName?: string;
   /** Signed-in account; owns any guest added from the setup screen. */
   ownerId: string | null;
   onPlayersChanged: () => Promise<void>;
@@ -565,6 +571,13 @@ export function TournamentPanel({
           placements={[...resolved.placements.entries()].sort((a, b) => a[1] - b[1])}
           profileOf={profileOf}
           nameOf={nameOf}
+          share={{
+            tournamentName: tournament.name,
+            tableName: tableName ?? "Rack Up",
+            subtitle: `${tournament.game_type} · ${
+              tournament.bracket_type === "double" ? "double elimination" : "single elimination"
+            } · ${resolved.bracket.playerCount} players`,
+          }}
         />
       )}
 
@@ -637,6 +650,14 @@ export function TournamentPanel({
                     lives={resolved.bracket.type === "double" ? 2 : 1}
                     large={hero}
                   />
+                  {hero && (
+                    <HeadToHeadLine
+                      a={m.aId}
+                      b={m.bId}
+                      aName={nameOf(m.aId) ?? ""}
+                      bName={nameOf(m.bId) ?? ""}
+                    />
+                  )}
 
                   {isHost && choosingBreaker === m.id ? (
                     <div className="flex flex-wrap items-center gap-2">
@@ -1368,11 +1389,30 @@ export function ChampionCard({
   placements,
   profileOf,
   nameOf,
+  share,
 }: {
   placements: [string, number][];
   profileOf: (id: string | null) => ProfileRow | null;
   nameOf: (id: string | null) => string | null;
+  share?: { tournamentName: string; tableName: string; subtitle: string };
 }) {
+  const [sharing, setSharing] = useState<"idle" | "busy" | "downloaded">("idle");
+  const place = (n: number) => nameOf(placements.find(([, p]) => p === n)?.[0] ?? null);
+  async function onShare() {
+    if (!share) return;
+    setSharing("busy");
+    try {
+      const result = await shareResultsCard({
+        ...share,
+        champion: place(1) ?? "Champion",
+        runnerUp: place(2),
+        third: place(3),
+      });
+      setSharing(result === "downloaded" ? "downloaded" : "idle");
+    } catch {
+      setSharing("idle");
+    }
+  }
   const [champ] = placements.find(([, p]) => p === 1) ?? [null];
   const order = [2, 1, 3]
     .map((place) => placements.find(([, p]) => p === place))
@@ -1416,6 +1456,22 @@ export function ChampionCard({
             </div>
           ))}
         </div>
+        {share && (
+          <Button
+            variant="primary"
+            size="lg"
+            className="mt-6 w-full sm:w-auto"
+            disabled={sharing === "busy"}
+            onClick={() => void onShare()}
+          >
+            <Share2 className="h-4 w-4" />
+            {sharing === "busy"
+              ? "Making the card…"
+              : sharing === "downloaded"
+                ? "Saved — share it anywhere"
+                : "Share results"}
+          </Button>
+        )}
       </div>
     </Card>
   );
@@ -1433,4 +1489,25 @@ export function totalMatches(resolved: NonNullable<ReturnType<typeof resolveBrac
   if (resolved.bracket.type === "single") return Math.max(0, n - 1);
   const reset = resolved.byId.get("GF-RESET");
   return Math.max(0, 2 * n - 2) + (reset && !reset.walkover ? 1 : 0);
+}
+
+/** Lifetime record between the two players on deck, if they've met. */
+function HeadToHeadLine({
+  a,
+  b,
+  aName,
+  bName,
+}: {
+  a: string | null;
+  b: string | null;
+  aName: string;
+  bName: string;
+}) {
+  const h2h = useHeadToHead(a, b);
+  if (!h2h) return null;
+  return (
+    <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-[hsl(var(--rack-fg-muted))]">
+      {describeHeadToHead(h2h, aName, bName)}
+    </p>
+  );
 }

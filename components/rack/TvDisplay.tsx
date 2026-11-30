@@ -13,6 +13,8 @@ import { readyMatches, lossesByPlayer, BYE } from "@/lib/rack/rules/bracket";
 import { totalMatches } from "./TournamentPanel";
 import { Avatar } from "./ui";
 import { RackPatch } from "./RackPatch";
+import { JoinQr } from "./JoinQr";
+import { describeHeadToHead, useHeadToHead } from "@/lib/rack/hooks/useHeadToHead";
 import { hillState, sweepWatch, type MatchState, type PlayerSide } from "@/lib/rack/rules/match";
 import { raceLabel } from "@/lib/rack/rules/race";
 
@@ -194,15 +196,7 @@ function TvSide({
   );
 }
 
-/** Read after mount: the server render has no host, and a mismatch would break hydration. */
-function useJoinUrl(code: string): string {
-  const [host, setHost] = useState("");
-  useEffect(() => setHost(window.location.host), []);
-  return `${host}/rack/room/${code}`;
-}
-
 function Splash({ title, subtitle, code }: { title: string; subtitle?: string; code?: string }) {
-  const join = useJoinUrl(code ?? "");
   return (
     <main className={cn(SCREEN, "items-center justify-center text-center")}>
       <p className="font-[family-name:var(--rack-font-display)] text-[8vmin] tracking-wide">
@@ -213,12 +207,7 @@ function Splash({ title, subtitle, code }: { title: string; subtitle?: string; c
           {subtitle}
         </p>
       )}
-      {code && (
-        <p className="mt-[5vmin] text-[2.4vmin] text-[hsl(var(--rack-fg-muted))]">
-          Join on your phone:{" "}
-          <span className="font-semibold text-[hsl(var(--rack-fg))]">{join}</span>
-        </p>
-      )}
+      {code && <JoinQr code={code} size={220} className="mt-[5vmin] text-[2vmin]" />}
     </main>
   );
 }
@@ -246,7 +235,6 @@ export function TvTournament({
 }) {
   const { tournament, resolved, profiles, onTable } = view;
   const champion = resolved?.champion ?? null;
-  const join = useJoinUrl(code);
 
   const celebrated = useRef(false);
   useEffect(() => {
@@ -330,6 +318,9 @@ export function TvTournament({
               >
                 <span className="w-[28vmin] shrink-0 text-[2vmin] uppercase tracking-[0.2em] text-[hsl(var(--rack-fg-muted))]">
                   {live ? "On the table" : i === 0 ? "On deck" : m.label}
+                  {(live || i === 0) && (
+                    <TvHeadToHead a={m.aId} b={m.bId} aName={name(m.aId)} bName={name(m.bId)} />
+                  )}
                 </span>
                 <span className="flex flex-1 items-center justify-end gap-[2vmin] font-[family-name:var(--rack-font-display)] text-[5vmin] tracking-wide">
                   {name(m.aId)}
@@ -348,7 +339,8 @@ export function TvTournament({
         </ul>
       </section>
 
-      <footer className="mt-[3vmin]">
+      <footer className="mt-[3vmin] flex items-end gap-[3vmin]">
+        <div className="min-w-0 flex-1">
         <p className="text-[2vmin] uppercase tracking-[0.35em] text-[hsl(var(--rack-fg-muted))]">
           Still alive · {alive.length}
         </p>
@@ -366,11 +358,20 @@ export function TvTournament({
             </span>
           ))}
         </div>
-        <p className="mt-[2vmin] text-right text-[1.8vmin] text-[hsl(var(--rack-fg-muted))]">
-          Join: {join}
-        </p>
+        </div>
+        <JoinQr code={code} size={150} className="shrink-0 text-[1.6vmin]" />
       </footer>
     </main>
   );
 }
 
+
+function TvHeadToHead({ a, b, aName, bName }: { a: string | null; b: string | null; aName: string; bName: string }) {
+  const h2h = useHeadToHead(a, b);
+  if (!h2h) return null;
+  return (
+    <span className="mt-[0.8vmin] block normal-case tracking-normal text-[2.2vmin] text-[hsl(var(--rack-accent))]">
+      {describeHeadToHead(h2h, aName, bName)}
+    </span>
+  );
+}
