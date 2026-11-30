@@ -1138,6 +1138,7 @@ function TournamentSetup({
             {addingPlayer ? (
               <AddPlayerPanel
                 ownerId={ownerId}
+                isHost={isHost}
                 roomId={roomId}
                 seatedIds={members.map((m) => m.user_id)}
                 onSeated={async (guest) => {

@@ -50,7 +50,7 @@ export function useLiveMatch(matchId: string | null, viewerId: string | null): L
   const supabase = getSupabaseBrowser();
 
   const [row, setRow] = useState<MatchRow | null>(null);
-  const [hostId, setHostId] = useState<string | null>(null);
+  const [hostIds, setHostIds] = useState<string[]>([]);
   const [serverState, setServerState] = useState<MatchState | null>(null);
   const [pending, setPending] = useState<MatchEvent[]>([]);
   const [loading, setLoading] = useState(true);
@@ -118,10 +118,13 @@ export function useLiveMatch(matchId: string | null, viewerId: string | null): L
       // the buttons from being offered to someone the server will refuse.
       const { data: roomRow } = await supabase
         .from("rooms")
-        .select("created_by")
+        .select("*")
         .eq("id", matchRow.room_id)
         .maybeSingle();
-      if (active) setHostId((roomRow?.created_by as string | undefined) ?? null);
+      if (active && roomRow) {
+        const r = roomRow as { created_by: string; cohost_ids?: string[] | null };
+        setHostIds([r.created_by, ...(r.cohost_ids ?? [])]);
+      }
 
       // Prefer the stored snapshot. Fall back to replaying the log, which
       // covers a row written by an older client that didn't snapshot.
@@ -360,7 +363,7 @@ export function useLiveMatch(matchId: string | null, viewerId: string | null): L
   const state = serverState ? pending.reduce(reduce, serverState) : null;
 
   const canScore = Boolean(
-    viewerId && row && (row.player_ids.includes(viewerId) || viewerId === hostId),
+    viewerId && row && (row.player_ids.includes(viewerId) || hostIds.includes(viewerId)),
   );
 
   /* ---- settle automatically ------------------------------------------ */

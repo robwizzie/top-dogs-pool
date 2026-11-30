@@ -92,6 +92,8 @@ export type RoomRow = {
   code: string;
   name: string;
   created_by: string;
+  /** Accounts with the host's powers over play. Missing before the 2026-11-30 migration. */
+  cohost_ids?: string[] | null;
   current_match_id: string | null;
   is_active: boolean | null;
   /** Set when the host closed the table. The matches it hosted are kept. */

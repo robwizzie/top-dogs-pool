@@ -11,7 +11,10 @@ export type LiveRoom = {
   members: RoomMember[];
   loading: boolean;
   error: string | null;
+  /** Owner or co-host: runs matches, tournaments and seating. */
   isHost: boolean;
+  /** The table's owner: also closes, deletes and picks co-hosts. */
+  isOwner: boolean;
   refresh: () => Promise<void>;
 };
 
@@ -141,7 +144,12 @@ export function useRoom(code: string | null, viewerId: string | null): LiveRoom 
     members,
     loading,
     error,
-    isHost: Boolean(viewerId && room && room.created_by === viewerId),
+    isHost: Boolean(
+      viewerId &&
+        room &&
+        (room.created_by === viewerId || (room.cohost_ids ?? []).includes(viewerId)),
+    ),
+    isOwner: Boolean(viewerId && room && room.created_by === viewerId),
     refresh: load,
   };
 }

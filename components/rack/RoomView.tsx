@@ -33,6 +33,7 @@ import { MatchSetupForm } from "./MatchSetupForm";
 import { Scoreboard } from "./Scoreboard";
 import { TournamentPanel } from "./TournamentPanel";
 import { PracticePanel } from "./PracticePanel";
+import { AuthPanel } from "./AuthPanel";
 import { useSession } from "./RackShell";
 
 type Mode = "lobby" | "new-match" | "tournament" | "practice";
@@ -112,6 +113,32 @@ export function RoomView({ code }: { code: string }) {
     setBusy(false);
     if (err) return setError(err.message);
     router.push("/rack");
+  }
+
+  async function setCohost(userId: string, enabled: boolean) {
+    if (!supabase || !room.room) return;
+    setBusy(true);
+    const { error: err } = await supabase.rpc("rack_set_cohost", {
+      p_room_id: room.room.id,
+      p_user_id: userId,
+      p_enabled: enabled,
+    });
+    setBusy(false);
+    if (err) return setError(friendlyRpcError(err));
+    await room.refresh();
+  }
+
+  async function handOver(userId: string) {
+    if (!supabase || !room.room) return;
+    setBusy(true);
+    const { error: err } = await supabase.rpc("rack_transfer_host", {
+      p_room_id: room.room.id,
+      p_user_id: userId,
+    });
+    setBusy(false);
+    if (err) return setError(friendlyRpcError(err));
+    setManaging(false);
+    await room.refresh();
   }
 
   async function removeMember(rowId: string) {
@@ -239,7 +266,7 @@ export function RoomView({ code }: { code: string }) {
               <span className="hidden sm:inline">TV display</span>
             </Button>
           </Link>
-          {room.isHost && (
+          {room.isOwner && (
             <Button
               variant="ghost"
               onClick={() => setManaging((v) => !v)}
@@ -251,7 +278,18 @@ export function RoomView({ code }: { code: string }) {
           )}
         </div>
 
-        {managing && room.isHost && (
+        {managing && room.isOwner && (
+          <CohostManager
+            members={room.members}
+            ownerId={roomRow.created_by}
+            cohostIds={roomRow.cohost_ids ?? []}
+            busy={busy}
+            onToggle={setCohost}
+            onHandOver={handOver}
+          />
+        )}
+
+        {managing && room.isOwner && (
           <div className="mt-4 grid gap-2 border-t border-[hsl(var(--rack-border))] pt-4 sm:grid-cols-2">
             {closed ? (
               <Button
@@ -313,19 +351,16 @@ export function RoomView({ code }: { code: string }) {
         </Note>
       )}
 
+      {/* Sign in right here: sending people to /rack lost the table, and
+          they had to find the code again mid-party. */}
       {!user && (
-        <Card className="text-center">
-          <p className="text-sm text-[hsl(var(--rack-fg-muted))]">
-            You&apos;re watching as a spectator.{" "}
-            <Link
-              href="/rack"
-              className="text-[hsl(var(--rack-accent))] underline underline-offset-4"
-            >
-              Sign in
-            </Link>{" "}
-            to join the table and score.
+        <div className="space-y-2">
+          <p className="text-center text-sm text-[hsl(var(--rack-fg-muted))]">
+            You&apos;re watching as a spectator. Sign in to join the table and score
+            — or just ask the host to add you as a guest.
           </p>
-        </Card>
+          <AuthPanel />
+        </div>
       )}
 
       {live.loading && roomRow.current_match_id && (
@@ -405,6 +440,9 @@ export function RoomView({ code }: { code: string }) {
                         {m.profile?.name ?? "Unknown"}
                       </span>
                       {m.user_id === roomRow.created_by && <Pill>host</Pill>}
+                      {(roomRow.cohost_ids ?? []).includes(m.user_id) && (
+                        <Pill>co-host</Pill>
+                      )}
                       {isGuest && <Pill tone="accent">guest</Pill>}
                       {canRemove && !closed && (
                         <Button
@@ -428,6 +466,7 @@ export function RoomView({ code }: { code: string }) {
               <div className="mt-3">
                 <AddPlayerPanel
                   ownerId={user.id}
+                  isHost={room.isHost}
                   roomId={roomRow.id}
                   seatedIds={room.members.map((m) => m.user_id)}
                   onSeated={room.refresh}
@@ -481,6 +520,89 @@ export function RoomView({ code }: { code: string }) {
             </Note>
           )}
         </>
+      )}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------------ */
+
+function friendlyRpcError(err: { code?: string; message: string }): string {
+  if (err.code === "PGRST202" || /could not find the function/i.test(err.message)) {
+    return "Co-hosts need the latest database update (supabase/migrations/20261130000000_rack_party_fixes.sql).";
+  }
+  return err.message;
+}
+
+/**
+ * Who else can run this table. A co-host can start and abandon matches, run
+ * the tournament and seat players — so if the host's phone dies mid-bracket
+ * the night carries on. Closing and deleting the table stay with the owner.
+ */
+function CohostManager({
+  members,
+  ownerId,
+  cohostIds,
+  busy,
+  onToggle,
+  onHandOver,
+}: {
+  members: ReturnType<typeof useRoom>["members"];
+  ownerId: string;
+  cohostIds: string[];
+  busy: boolean;
+  onToggle: (userId: string, enabled: boolean) => Promise<void>;
+  onHandOver: (userId: string) => Promise<void>;
+}) {
+  const candidates = members.filter(
+    (m) => m.user_id !== ownerId && m.profile && !m.profile.is_guest,
+  );
+  return (
+    <div className="mt-4 space-y-2 border-t border-[hsl(var(--rack-border))] pt-4">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--rack-accent))]">
+        Co-hosts
+      </p>
+      <p className="text-xs text-[hsl(var(--rack-fg-muted))]">
+        A co-host can run matches and the tournament from their own phone — your
+        backup if your battery dies.
+      </p>
+      {candidates.length === 0 ? (
+        <p className="text-sm text-[hsl(var(--rack-fg-muted))]">
+          Nobody signed in at the table yet. Guests can&apos;t co-host because they
+          have no login.
+        </p>
+      ) : (
+        <ul className="space-y-1.5">
+          {candidates.map((m) => {
+            const on = cohostIds.includes(m.user_id);
+            return (
+              <li key={m.id} className="flex flex-wrap items-center gap-2">
+                <Avatar name={m.profile!.name} url={m.profile!.avatar_url} size={28} />
+                <span className="min-w-0 flex-1 truncate text-sm">{m.profile!.name}</span>
+                <Button
+                  size="sm"
+                  variant={on ? "primary" : "secondary"}
+                  disabled={busy}
+                  onClick={() => void onToggle(m.user_id, !on)}
+                >
+                  {on ? "Co-host ✓" : "Make co-host"}
+                </Button>
+                <ConfirmAction
+                  label="Hand over"
+                  question={
+                    <>
+                      Make <strong>{m.profile!.name}</strong> the host? You stay on as a
+                      co-host.
+                    </>
+                  }
+                  confirmLabel="Hand it over"
+                  busy={busy}
+                  onConfirm={() => onHandOver(m.user_id)}
+                />
+              </li>
+            );
+          })}
+        </ul>
       )}
     </div>
   );

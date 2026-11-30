@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Check, Pencil, Trash2, UserPlus, X } from "lucide-react";
 import { getSupabaseBrowser } from "@/lib/rack/supabase/browser";
 import { GUEST_SCHEMA_MISSING, useGuests, type GuestDraft } from "@/lib/rack/hooks/useGuests";
@@ -26,18 +26,47 @@ export function AddPlayerPanel({
   roomId,
   /** Ids already seated, so the list can show who's here rather than offering them twice. */
   seatedIds,
+  isHost = false,
   onSeated,
   onClose,
 }: {
   ownerId: string;
   roomId: string;
   seatedIds: string[];
+  /** The table's host or a co-host, who may also seat guests other players entered. */
+  isHost?: boolean;
   /** Called after anyone is seated or edited; `guest` is set when someone was just seated. */
   onSeated: (guest?: ProfileRow) => void | Promise<void>;
   onClose: () => void;
 }) {
   const supabase = getSupabaseBrowser();
   const book = useGuests(ownerId);
+  const [tableGuests, setTableGuests] = useState<ProfileRow[]>([]);
+
+  // A host can bring back a guest that a friend at the table entered — the
+  // database allows it while that friend is seated here. List them so the
+  // host's phone can run the whole table.
+  const seatedKey = seatedIds.join(",");
+  useEffect(() => {
+    if (!supabase || !isHost) return;
+    const owners = seatedIds.filter((id) => id !== ownerId);
+    if (owners.length === 0) return;
+    let active = true;
+    void supabase
+      .from("profiles")
+      .select("*")
+      .eq("is_guest", true)
+      .in("guest_owner", owners)
+      .order("name")
+      .then(({ data }) => {
+        if (active) setTableGuests((data ?? []) as ProfileRow[]);
+      });
+    return () => {
+      active = false;
+    };
+    // seatedKey stands in for seatedIds, whose identity changes every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [supabase, isHost, ownerId, seatedKey]);
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<ProfileRow | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -55,7 +84,7 @@ export function AddPlayerPanel({
     if (err && err.code !== "23505") {
       setError(
         err.code === "42501"
-          ? `Couldn't seat ${guest.name} — only the account that added a guest can bring them to a table.`
+          ? `Couldn't seat ${guest.name}. A guest can be seated by whoever added them, or by the host while that person is at the table.`
           : err.message,
       );
       return;
@@ -175,6 +204,41 @@ export function AddPlayerPanel({
             <p className="text-xs text-[hsl(var(--rack-fg-muted))]">
               Already at the table: {seated.map((g) => g.name).join(", ")}.
             </p>
+          )}
+
+          {tableGuests.some((g) => !seatedIds.includes(g.id)) && (
+            <div className="space-y-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--rack-fg-muted))]">
+                Guests other players added
+              </p>
+              <ul className="space-y-2">
+                {tableGuests
+                  .filter((g) => !seatedIds.includes(g.id))
+                  .map((g) => (
+                    <li
+                      key={g.id}
+                      className="flex items-center gap-2 rounded-[var(--rack-radius)] border border-[hsl(var(--rack-border))] bg-[hsl(var(--rack-surface))] px-3 py-2"
+                    >
+                      <Avatar name={g.name} url={g.avatar_url} size={32} />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold">{g.name}</span>
+                        <span className="block truncate text-xs text-[hsl(var(--rack-fg-muted))]">
+                          {describeSkills(g)}
+                        </span>
+                      </span>
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        className="shrink-0"
+                        disabled={busyId === g.id}
+                        onClick={() => void seat(g)}
+                      >
+                        {busyId === g.id ? "…" : "Seat"}
+                      </Button>
+                    </li>
+                  ))}
+              </ul>
+            </div>
           )}
 
           <Button variant="accent" className="w-full" onClick={() => setAdding(true)}>
