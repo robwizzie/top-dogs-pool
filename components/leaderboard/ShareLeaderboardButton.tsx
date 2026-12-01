@@ -12,6 +12,9 @@ type Props = {
    *  so the rendered card matches the leaderboard the user is currently
    *  viewing (single session, multi-select, or "all"). */
   sessionParam?: string;
+  /** Raw `?tourneys=` value, so the card matches the league/tournament mix
+   *  on screen. */
+  tourneysParam?: string;
   previousRanks?: Record<string, number>;
 };
 
@@ -69,15 +72,22 @@ function buildShareText(
   return lines.join("\n");
 }
 
-function imageUrlFor(sessionParam: string | undefined): string {
-  const base = "/leaderboard/share-image";
-  return sessionParam ? `${base}?session=${encodeURIComponent(sessionParam)}` : base;
+function imageUrlFor(
+  sessionParam: string | undefined,
+  tourneysParam: string | undefined,
+): string {
+  const qs = new URLSearchParams();
+  if (sessionParam) qs.set("session", sessionParam);
+  if (tourneysParam) qs.set("tourneys", tourneysParam);
+  const q = qs.toString();
+  return `/leaderboard/share-image${q ? `?${q}` : ""}`;
 }
 
 export function ShareLeaderboardButton({
   rows,
   scopeLabel,
   sessionParam,
+  tourneysParam,
   previousRanks,
 }: Props) {
   const [open, setOpen] = useState(false);
@@ -86,32 +96,75 @@ export function ShareLeaderboardButton({
   const [imageStatus, setImageStatus] = useState<"loading" | "ready" | "error">(
     "loading",
   );
-  const blobCache = useRef<Blob | null>(null);
+  const blobCache = useRef<{ url: string; blob: Blob } | null>(null);
+  const inflight = useRef<{ url: string; promise: Promise<Blob | null> } | null>(
+    null,
+  );
+  const [previewSrc, setPreviewSrc] = useState<string | null>(null);
 
   const text = useMemo(
     () => buildShareText(rows, scopeLabel, previousRanks),
     [rows, scopeLabel, previousRanks],
   );
-  const imageUrl = useMemo(() => imageUrlFor(sessionParam), [sessionParam]);
+  const imageUrl = useMemo(
+    () => imageUrlFor(sessionParam, tourneysParam),
+    [sessionParam, tourneysParam],
+  );
 
-  // Reset image status when scope changes so the loader shows again.
+  /**
+   * One request per card. The preview, Copy, Save and Share all use the same
+   * blob — previously the <img> rendered the card and then every action
+   * re-requested it with `no-store`, so the server drew it twice or more.
+   */
+  function fetchBlob(): Promise<Blob | null> {
+    if (blobCache.current?.url === imageUrl) {
+      return Promise.resolve(blobCache.current.blob);
+    }
+    if (inflight.current?.url === imageUrl) return inflight.current.promise;
+    const url = imageUrl;
+    const promise = fetch(url)
+      .then((res) => {
+        if (!res.ok) throw new Error(`status ${res.status}`);
+        return res.blob();
+      })
+      .then((blob) => {
+        blobCache.current = { url, blob };
+        return blob;
+      })
+      .catch(() => null)
+      .finally(() => {
+        if (inflight.current?.url === url) inflight.current = null;
+      });
+    inflight.current = { url, promise };
+    return promise;
+  }
+
+  // Load the card when the dialog opens (or the scope changes under it).
   useEffect(() => {
     if (!open) return;
-    setImageStatus("loading");
-    blobCache.current = null;
+    let cancelled = false;
+    let objectUrl: string | null = null;
+    fetchBlob().then((blob) => {
+      if (cancelled) return;
+      if (!blob) {
+        setImageStatus("error");
+        return;
+      }
+      objectUrl = URL.createObjectURL(blob);
+      setPreviewSrc(objectUrl);
+    });
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      setPreviewSrc(null);
+    };
+    // fetchBlob reads imageUrl; listing it here is what re-runs the effect.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, imageUrl]);
 
-  async function fetchBlob(): Promise<Blob | null> {
-    if (blobCache.current) return blobCache.current;
-    try {
-      const res = await fetch(imageUrl, { cache: "no-store" });
-      if (!res.ok) throw new Error(`status ${res.status}`);
-      const b = await res.blob();
-      blobCache.current = b;
-      return b;
-    } catch {
-      return null;
-    }
+  /** Warm the request on hover/focus so the card is usually ready on open. */
+  function prefetch() {
+    void fetchBlob();
   }
 
   async function copyImage() {
@@ -135,7 +188,7 @@ export function ShareLeaderboardButton({
   }
 
   function downloadImage(blob?: Blob | null) {
-    const b = blob ?? blobCache.current;
+    const b = blob ?? blobCache.current?.blob;
     if (!b) return;
     const href = URL.createObjectURL(b);
     const a = document.createElement("a");
@@ -198,7 +251,12 @@ export function ShareLeaderboardButton({
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setImageStatus("loading");
+          setOpen(true);
+        }}
+        onPointerEnter={prefetch}
+        onFocus={prefetch}
         className="inline-flex h-9 items-center gap-2 rounded-full border border-[var(--color-brass)]/40 bg-black/30 px-4 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-brass-bright)] transition-colors hover:bg-[var(--color-brass)]/10"
         aria-label="Open shareable leaderboard card"
       >
@@ -291,16 +349,16 @@ export function ShareLeaderboardButton({
                       <div className="p-8 text-center text-sm text-[var(--fg-dim)]">
                         Couldn&apos;t render the card. Try the Text view.
                       </div>
-                    ) : (
+                    ) : previewSrc ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
-                        src={imageUrl}
+                        src={previewSrc}
                         alt="Top Dawgs Patch Watch leaderboard card"
                         className="block w-full"
                         onLoad={() => setImageStatus("ready")}
                         onError={() => setImageStatus("error")}
                       />
-                    )}
+                    ) : null}
                   </div>
                 </div>
               ) : (
