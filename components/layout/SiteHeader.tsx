@@ -35,7 +35,7 @@ export function SiteHeader() {
           <LogoMark priority />
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {NAV_GROUPS.map((entry) =>
             isNavGroup(entry) ? (
               <NavGroupMenu
@@ -72,7 +72,7 @@ export function SiteHeader() {
               window.dispatchEvent(new Event("topdogs:open-cmdk"))
             }
             aria-label="Search"
-            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04]"
+            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04]"
           >
             <Search size={16} />
           </button>
@@ -81,7 +81,7 @@ export function SiteHeader() {
             onClick={() => setOpen((o) => !o)}
             aria-label="Open menu"
             aria-expanded={open}
-            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04]"
+            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04]"
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -89,7 +89,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div className="md:hidden">
+        <div className="lg:hidden">
           <nav className="mx-auto mt-2 grid max-w-7xl grid-cols-2 gap-2 rounded-3xl border border-[var(--color-brass)]/20 bg-[color-mix(in_oklab,#0b0d0b_88%,transparent)] p-3 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl">
             {NAV_LINKS.map((link) => {
               const active = pathname === link.href;

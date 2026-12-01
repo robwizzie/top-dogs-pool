@@ -16,10 +16,12 @@ export type ResultsCard = {
   runnerUp?: string | null;
   third?: string | null;
   tableName: string;
+  /** Night highlights, one line each (biggest upset, longest match…). */
+  highlights?: string[];
 };
 
 const W = 1080;
-const H = 1350;
+const BASE_H = 1350;
 
 function cssFont(variable: string, fallback: string): string {
   if (typeof document === "undefined") return fallback;
@@ -54,6 +56,9 @@ export async function renderResultsCard(card: ResultsCard): Promise<Blob> {
   const display = cssFont("--font-rack-display", "'Lilita One', system-ui, sans-serif");
   const body = cssFont("--font-rack-heading", "Poppins, system-ui, sans-serif");
 
+  const lines = (card.highlights ?? []).slice(0, 3);
+  // The card grows to fit the highlights rather than cramming them.
+  const H = BASE_H + (lines.length ? 60 + lines.length * 70 : 0);
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;
@@ -117,6 +122,27 @@ export async function renderResultsCard(card: ResultsCard): Promise<Blob> {
     fitText(ctx, who, display, 60, W - 200);
     ctx.fillText(who, W / 2, y + 62);
     y += 118;
+  }
+
+  // Highlights.
+  if (lines.length) {
+    y += 20;
+    ctx.strokeStyle = "rgba(240, 194, 74, 0.35)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(220, y - 40);
+    ctx.lineTo(W - 220, y - 40);
+    ctx.stroke();
+    for (const line of lines) {
+      const [title, ...rest] = line.split(": ");
+      ctx.fillStyle = "#f0a52b";
+      ctx.font = `700 26px ${body}`;
+      ctx.fillText(title.toUpperCase(), W / 2, y);
+      ctx.fillStyle = "#f6f1e6";
+      fitText(ctx, rest.join(": "), body, 34, W - 200);
+      ctx.fillText(rest.join(": "), W / 2, y + 40);
+      y += 70;
+    }
   }
 
   // Footer.

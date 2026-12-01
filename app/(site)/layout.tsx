@@ -25,7 +25,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
 			</Suspense>
 			<SiteHeader />
 			<SeasonBanner />
-			<main className='pb-20 md:pb-0'>{children}</main>
+			<main className='pb-20 lg:pb-0'>{children}</main>
 			<SiteFooter />
 			<MobileTabBar />
 			<CartDrawer />

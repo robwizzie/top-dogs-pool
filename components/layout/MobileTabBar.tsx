@@ -21,7 +21,7 @@ export function MobileTabBar() {
   const pathname = usePathname();
   return (
     <nav
-      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 rounded-full border border-[var(--color-brass)]/20 bg-[color-mix(in_oklab,#0b0d0b_78%,transparent)] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl backdrop-saturate-150 md:hidden"
+      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 rounded-full border border-[var(--color-brass)]/20 bg-[color-mix(in_oklab,#0b0d0b_78%,transparent)] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl backdrop-saturate-150 lg:hidden"
       aria-label="Primary"
     >
       <ul className="mx-auto grid max-w-lg grid-cols-5 px-1.5 py-1.5">
