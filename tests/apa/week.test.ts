@@ -176,5 +176,24 @@ const instancesOf = (
   );
 }
 
+{
+  // Match results carry the opponent's side too. Their sweep shares our match
+  // id, but it isn't ours to report.
+  const recap = recapOf(["greg"]);
+  attachWeekPatches(
+    recap,
+    instancesOf([
+      ["greg", "sweep", "m-week"],
+      ["08207249", "first-win", "m-week"],
+    ]),
+    (id) => (id === "greg" ? "Greg" : null),
+  );
+  check(
+    "opponents' patches stay off the team's week",
+    recap.patches.length === 1 && recap.patches[0].playerId === "greg",
+    recap.patches,
+  );
+}
+
 console.log(fail === 0 ? "ALL WEEK TESTS PASSED" : `${fail} FAILURES`);
 process.exit(fail === 0 ? 0 : 1);

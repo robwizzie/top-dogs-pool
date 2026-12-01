@@ -78,7 +78,7 @@ export async function LeaderboardView({ query }: Props) {
   // first: the ranks need to know what was gained.
   if (recap) {
     const nameOf = (playerId: string) =>
-      rows.find((r) => r.playerId === playerId)?.playerName ?? playerId;
+      rows.find((r) => r.playerId === playerId)?.playerName ?? null;
     attachWeekPatches(recap, patchInstances, nameOf);
     attachCurrentRanks(recap, rows);
   }
@@ -200,6 +200,7 @@ export async function LeaderboardView({ query }: Props) {
                 rows={rows}
                 scopeLabel={headerLabel}
                 sessionParam={session}
+                tourneysParam={tourneys}
                 previousRanks={previousRanks}
               />
             </div>

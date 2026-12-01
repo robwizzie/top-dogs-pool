@@ -167,11 +167,16 @@ export async function getWeekRecap(
  *
  * `instances` must be scoped to the same session the recap covers, which is
  * the only scope the page shows a recap for.
+ *
+ * `nameOf` returns null for anyone who isn't on the board. The snapshot's
+ * match results include the other side of the table, so an opponent's sweep
+ * or first win sits in the same match id as ours — those are skipped rather
+ * than credited to the team under a bare member number.
  */
 export function attachWeekPatches(
   recap: WeekRecap,
   instances: Map<string, PlayerPatchInstances>,
-  nameOf: (playerId: string) => string,
+  nameOf: (playerId: string) => string | null | undefined,
 ): WeekRecap {
   const byPlayer = new Map(recap.movers.map((m) => [m.playerId, m]));
   const patches: WeekPatch[] = [];
@@ -183,7 +188,9 @@ export function attachWeekPatches(
     ][]) {
       for (const instance of list ?? []) {
         if (!instance.matchId || !recap.matchIds.has(instance.matchId)) continue;
-        patches.push({ playerId, playerName: nameOf(playerId), kind, instance });
+        const playerName = nameOf(playerId);
+        if (!playerName) continue;
+        patches.push({ playerId, playerName, kind, instance });
 
         const mover = byPlayer.get(playerId);
         if (mover) mover.gained += PATCH_POINTS[kind] ?? 0;
