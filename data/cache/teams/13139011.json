@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-04T21:20:11.956Z",
+  "fetchedAt": "2026-12-12T06:17:57.879Z",
   "data": {
     "teamPage": {
       "team": {
         "id": 13139011,
         "name": "Boys From The Basement",
         "number": "06809",
-        "isTied": false,
+        "isTied": true,
         "standing": 1,
         "division": {
           "id": 441441,
@@ -124,9 +124,9 @@
               "__typename": "Alias"
             },
             "matchesWon": 1,
-            "matchesPlayed": 3,
-            "pa": 0.3333333333333333,
-            "ppm": 1,
+            "matchesPlayed": 4,
+            "pa": 0.25,
+            "ppm": 0.75,
             "skillLevel": 5,
             "__typename": "EightBallPlayer",
             "member": {
@@ -148,10 +148,10 @@
               },
               "__typename": "Alias"
             },
-            "matchesWon": 1,
-            "matchesPlayed": 4,
-            "pa": 0.3333333333333333,
-            "ppm": 1,
+            "matchesWon": 2,
+            "matchesPlayed": 5,
+            "pa": 0.39999999999999997,
+            "ppm": 1.2,
             "skillLevel": 6,
             "__typename": "EightBallPlayer",
             "member": {
@@ -173,10 +173,10 @@
               },
               "__typename": "Alias"
             },
-            "matchesWon": 5,
-            "matchesPlayed": 10,
-            "pa": 0.39999999999999997,
-            "ppm": 1.2,
+            "matchesWon": 7,
+            "matchesPlayed": 12,
+            "pa": 0.47222222222222227,
+            "ppm": 1.4166666666666667,
             "skillLevel": 3,
             "__typename": "EightBallPlayer",
             "member": {
@@ -249,9 +249,9 @@
               "__typename": "Alias"
             },
             "matchesWon": 2,
-            "matchesPlayed": 3,
-            "pa": 0.4444444444444444,
-            "ppm": 1.3333333333333333,
+            "matchesPlayed": 4,
+            "pa": 0.3333333333333333,
+            "ppm": 1,
             "skillLevel": 4,
             "__typename": "EightBallPlayer",
             "member": {
@@ -267,8 +267,8 @@
       "team": {
         "id": 13139011,
         "sessionBonusPoints": 0,
-        "sessionPoints": 151,
-        "sessionTotalPoints": 151,
+        "sessionPoints": 162,
+        "sessionTotalPoints": 162,
         "division": {
           "id": 441441,
           "isTournament": false,
@@ -1312,18 +1312,35 @@
             "type": "EIGHT",
             "id": 51767565,
             "isBye": false,
-            "status": "UNPLAYED",
+            "status": "COMPLETED",
             "scoresheet": null,
             "startTime": "2026-12-08T19:30:00-05:00",
             "isMine": false,
             "isPaid": null,
             "isTournament": false,
-            "isScored": false,
-            "isFinalized": false,
+            "isScored": true,
+            "isFinalized": true,
             "isPlayoff": false,
             "description": null,
             "tableNumber": null,
-            "results": [],
+            "results": [
+              {
+                "homeAway": "HOME",
+                "points": {
+                  "total": 11,
+                  "__typename": "MatchResultPoints"
+                },
+                "__typename": "MatchResult"
+              },
+              {
+                "homeAway": "AWAY",
+                "points": {
+                  "total": 10,
+                  "__typename": "MatchResultPoints"
+                },
+                "__typename": "MatchResult"
+              }
+            ],
             "timeZone": {
               "id": "169",
               "name": "America/New_York",
@@ -1371,20 +1388,20 @@
             "__typename": "Match"
           },
           {
-            "week": null,
-            "type": null,
-            "id": null,
+            "week": 15,
+            "type": "EIGHT",
+            "id": 52662983,
             "isBye": false,
             "status": "UNPLAYED",
             "scoresheet": null,
             "startTime": "2026-12-15T19:30:00-05:00",
-            "isMine": true,
+            "isMine": false,
             "isPaid": null,
             "isTournament": false,
             "isScored": false,
             "isFinalized": false,
-            "isPlayoff": true,
-            "description": "Position Week",
+            "isPlayoff": false,
+            "description": "",
             "tableNumber": null,
             "results": [],
             "timeZone": {
@@ -1392,9 +1409,30 @@
               "name": "America/New_York",
               "__typename": "TimeZone"
             },
-            "location": null,
-            "home": null,
-            "away": null,
+            "location": {
+              "id": 116612,
+              "name": "The Bank Bar",
+              "address": {
+                "id": 82140,
+                "name": "The Bank Bar",
+                "__typename": "Address"
+              },
+              "__typename": "HostLocation"
+            },
+            "home": {
+              "id": 13139007,
+              "name": "Keep It Simple Stupid",
+              "number": "06808",
+              "isMine": false,
+              "__typename": "Team"
+            },
+            "away": {
+              "id": 13139011,
+              "name": "Boys From The Basement",
+              "number": "06809",
+              "isMine": false,
+              "__typename": "Team"
+            },
             "league": {
               "id": 890,
               "isMine": true,

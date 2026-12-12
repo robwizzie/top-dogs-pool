@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-27T21:52:05.887Z",
+  "fetchedAt": "2026-12-12T06:18:38.824Z",
   "data": {
     "aliasSessionStats": {
       "alias": {
@@ -680,26 +680,6 @@
         "league": {
           "news": [
             {
-              "id": 58957,
-              "title": "15% Off APA Tumblers",
-              "__typename": "News"
-            },
-            {
-              "id": 58958,
-              "title": "15% Off APA T-Shirts",
-              "__typename": "News"
-            },
-            {
-              "id": 58853,
-              "title": "15% Off APA Jerseys",
-              "__typename": "News"
-            },
-            {
-              "id": 58750,
-              "title": "15% Off APA Hats",
-              "__typename": "News"
-            },
-            {
               "id": 57704,
               "title": "Scorekeeper Tablet Mode Is Available Now",
               "__typename": "News"
@@ -826,6 +806,12 @@
             "name": "scorekeeperOfflineOrchestrator",
             "active": false,
             "__typename": "Feature"
+          },
+          {
+            "id": 15,
+            "name": "ReportIssueUpload",
+            "active": false,
+            "__typename": "Feature"
           }
         ]
       },
@@ -871,28 +857,17 @@
       "notificationBell": {
         "viewer": {
           "id": 3175746,
-          "notificationBellCount": 2,
+          "notificationBellCount": 1,
           "notifications": [
             {
-              "id": 329652416,
+              "id": 332326089,
               "type": "scoreSheetsReady",
               "title": "Scoresheets and Stats have been updated!",
               "body": "Scoresheets have been released and Stats for Division 068 have been updated",
               "isRead": false,
-              "createdDate": "2026-11-26T12:27:44+00:00",
+              "createdDate": "2026-12-11T16:27:55+00:00",
               "typeId": null,
-              "metaData": "{\"reportId\":14322918,\"leagueDivisionSessionScheduleMatchId\":51767557,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
-              "__typename": "Notification"
-            },
-            {
-              "id": 328801231,
-              "type": "scoreSheetsReady",
-              "title": "Scoresheets and Stats have been updated!",
-              "body": "Scoresheets have been released and Stats for Division 068 have been updated",
-              "isRead": false,
-              "createdDate": "2026-11-20T22:12:50+00:00",
-              "typeId": null,
-              "metaData": "{\"reportId\":14291698,\"leagueDivisionSessionScheduleMatchId\":51767552,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "metaData": "{\"reportId\":14422574,\"leagueDivisionSessionScheduleMatchId\":52662985,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
               "__typename": "Notification"
             }
           ],

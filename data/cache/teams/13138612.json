@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T21:20:59.520Z",
+  "fetchedAt": "2026-12-12T06:18:19.721Z",
   "data": {
     "teamPage": {
       "team": {
@@ -148,8 +148,8 @@
               },
               "__typename": "Alias"
             },
-            "matchesWon": 7,
-            "matchesPlayed": 9,
+            "matchesWon": 8,
+            "matchesPlayed": 10,
             "pa": 0.6666666666666666,
             "ppm": 2,
             "skillLevel": 4,
@@ -173,10 +173,10 @@
               },
               "__typename": "Alias"
             },
-            "matchesWon": 4,
-            "matchesPlayed": 7,
-            "pa": 0.4285714285714286,
-            "ppm": 1.2857142857142858,
+            "matchesWon": 5,
+            "matchesPlayed": 8,
+            "pa": 0.4583333333333333,
+            "ppm": 1.375,
             "skillLevel": 6,
             "__typename": "EightBallPlayer",
             "member": {
@@ -199,9 +199,9 @@
               "__typename": "Alias"
             },
             "matchesWon": 4,
-            "matchesPlayed": 10,
-            "pa": 0.4666666666666666,
-            "ppm": 1.4,
+            "matchesPlayed": 12,
+            "pa": 0.4444444444444444,
+            "ppm": 1.3333333333333333,
             "skillLevel": 3,
             "__typename": "EightBallPlayer",
             "member": {
@@ -223,10 +223,10 @@
               },
               "__typename": "Alias"
             },
-            "matchesWon": 2,
-            "matchesPlayed": 9,
-            "pa": 0.2222222222222222,
-            "ppm": 0.6666666666666666,
+            "matchesWon": 3,
+            "matchesPlayed": 10,
+            "pa": 0.3,
+            "ppm": 0.9,
             "skillLevel": 4,
             "__typename": "EightBallPlayer",
             "member": {
@@ -267,8 +267,8 @@
       "team": {
         "id": 13138612,
         "sessionBonusPoints": 0,
-        "sessionPoints": 143,
-        "sessionTotalPoints": 143,
+        "sessionPoints": 156,
+        "sessionTotalPoints": 156,
         "division": {
           "id": 441441,
           "isTournament": false,
@@ -1320,18 +1320,35 @@
             "type": "EIGHT",
             "id": 51767563,
             "isBye": false,
-            "status": "UNPLAYED",
+            "status": "COMPLETED",
             "scoresheet": null,
             "startTime": "2026-12-08T19:30:00-05:00",
             "isMine": false,
             "isPaid": null,
             "isTournament": false,
-            "isScored": false,
-            "isFinalized": false,
+            "isScored": true,
+            "isFinalized": true,
             "isPlayoff": false,
             "description": null,
             "tableNumber": null,
-            "results": [],
+            "results": [
+              {
+                "homeAway": "HOME",
+                "points": {
+                  "total": 13,
+                  "__typename": "MatchResultPoints"
+                },
+                "__typename": "MatchResult"
+              },
+              {
+                "homeAway": "AWAY",
+                "points": {
+                  "total": 10,
+                  "__typename": "MatchResultPoints"
+                },
+                "__typename": "MatchResult"
+              }
+            ],
             "timeZone": {
               "id": "169",
               "name": "America/New_York",
@@ -1379,20 +1396,20 @@
             "__typename": "Match"
           },
           {
-            "week": null,
-            "type": null,
-            "id": null,
+            "week": 15,
+            "type": "EIGHT",
+            "id": 52662984,
             "isBye": false,
             "status": "UNPLAYED",
             "scoresheet": null,
             "startTime": "2026-12-15T19:30:00-05:00",
-            "isMine": true,
+            "isMine": false,
             "isPaid": null,
             "isTournament": false,
             "isScored": false,
             "isFinalized": false,
-            "isPlayoff": true,
-            "description": "Position Week",
+            "isPlayoff": false,
+            "description": "",
             "tableNumber": null,
             "results": [],
             "timeZone": {
@@ -1400,9 +1417,30 @@
               "name": "America/New_York",
               "__typename": "TimeZone"
             },
-            "location": null,
-            "home": null,
-            "away": null,
+            "location": {
+              "id": 39644,
+              "name": "Highland Tavern",
+              "address": {
+                "id": 41405,
+                "name": "Highland Tavern",
+                "__typename": "Address"
+              },
+              "__typename": "HostLocation"
+            },
+            "home": {
+              "id": 13138887,
+              "name": "Nailed It!!",
+              "number": "06807",
+              "isMine": false,
+              "__typename": "Team"
+            },
+            "away": {
+              "id": 13138612,
+              "name": "8 Balls for Sale",
+              "number": "06804",
+              "isMine": false,
+              "__typename": "Team"
+            },
             "league": {
               "id": 890,
               "isMine": true,

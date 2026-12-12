@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-27T21:45:41.567Z",
+  "fetchedAt": "2026-12-12T06:14:41.357Z",
   "data": {
     "aliasSessionStats": {
       "alias": {
@@ -20,11 +20,11 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.6190476190476191,
-            "ppm": 1.8571428571428572,
-            "eightBallMatchPointsEarned": 13,
-            "matchesWon": 5,
-            "matchesPlayed": 7,
+            "pa": 0.625,
+            "ppm": 1.875,
+            "eightBallMatchPointsEarned": 15,
+            "matchesWon": 6,
+            "matchesPlayed": 8,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
@@ -545,12 +545,12 @@
         "EightBallStats": [
           {
             "id": 803037680,
-            "matchesWon": 87,
-            "matchesPlayed": 171,
+            "matchesWon": 88,
+            "matchesPlayed": 172,
             "CLA": 0,
-            "defensiveShotAvg": 1.62,
+            "defensiveShotAvg": 1.64,
             "matchCountForLastTwoYrs": 86,
-            "lastPlayed": "2026-11-24T00:00:00+00:00",
+            "lastPlayed": "2026-12-08T00:00:00+00:00",
             "__typename": "EightBallLifetimeStatistics"
           }
         ],
@@ -638,6 +638,15 @@
       }
     },
     "memberTeams": {
+      "RaygunUserTracking": {
+        "viewer": {
+          "id": 3175746,
+          "firstName": "Robert",
+          "lastName": "Wiscount",
+          "emailAddress": "robertwiscount@gmail.com",
+          "__typename": "Member"
+        }
+      },
       "viewerLeagues": {
         "viewer": {
           "id": 3175746,
@@ -672,26 +681,6 @@
         "feature": false,
         "league": {
           "news": [
-            {
-              "id": 58957,
-              "title": "15% Off APA Tumblers",
-              "__typename": "News"
-            },
-            {
-              "id": 58958,
-              "title": "15% Off APA T-Shirts",
-              "__typename": "News"
-            },
-            {
-              "id": 58853,
-              "title": "15% Off APA Jerseys",
-              "__typename": "News"
-            },
-            {
-              "id": 58750,
-              "title": "15% Off APA Hats",
-              "__typename": "News"
-            },
             {
               "id": 57704,
               "title": "Scorekeeper Tablet Mode Is Available Now",
@@ -819,6 +808,12 @@
             "name": "scorekeeperOfflineOrchestrator",
             "active": false,
             "__typename": "Feature"
+          },
+          {
+            "id": 15,
+            "name": "ReportIssueUpload",
+            "active": false,
+            "__typename": "Feature"
           }
         ]
       },
@@ -832,15 +827,6 @@
               "__typename": "League"
             }
           ],
-          "__typename": "Member"
-        }
-      },
-      "RaygunUserTracking": {
-        "viewer": {
-          "id": 3175746,
-          "firstName": "Robert",
-          "lastName": "Wiscount",
-          "emailAddress": "robertwiscount@gmail.com",
           "__typename": "Member"
         }
       },
@@ -864,28 +850,17 @@
       "notificationBell": {
         "viewer": {
           "id": 3175746,
-          "notificationBellCount": 2,
+          "notificationBellCount": 1,
           "notifications": [
             {
-              "id": 329652416,
+              "id": 332326089,
               "type": "scoreSheetsReady",
               "title": "Scoresheets and Stats have been updated!",
               "body": "Scoresheets have been released and Stats for Division 068 have been updated",
               "isRead": false,
-              "createdDate": "2026-11-26T12:27:44+00:00",
+              "createdDate": "2026-12-11T16:27:55+00:00",
               "typeId": null,
-              "metaData": "{\"reportId\":14322918,\"leagueDivisionSessionScheduleMatchId\":51767557,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
-              "__typename": "Notification"
-            },
-            {
-              "id": 328801231,
-              "type": "scoreSheetsReady",
-              "title": "Scoresheets and Stats have been updated!",
-              "body": "Scoresheets have been released and Stats for Division 068 have been updated",
-              "isRead": false,
-              "createdDate": "2026-11-20T22:12:50+00:00",
-              "typeId": null,
-              "metaData": "{\"reportId\":14291698,\"leagueDivisionSessionScheduleMatchId\":51767552,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "metaData": "{\"reportId\":14422574,\"leagueDivisionSessionScheduleMatchId\":52662985,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
               "__typename": "Notification"
             }
           ],
@@ -1246,15 +1221,15 @@
               "role": "CAPTAIN",
               "rosterPosition": 1,
               "nickName": null,
-              "matchesPlayed": 7,
-              "matchesWon": 5,
+              "matchesPlayed": 8,
+              "matchesWon": 6,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
                 "__typename": "Session"
               },
               "skillLevel": 4,
-              "rank": 6,
+              "rank": 5,
               "team": {
                 "id": 13139030,
                 "name": "Top Dawgs",

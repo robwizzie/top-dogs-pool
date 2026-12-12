@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T21:20:04.184Z",
+  "fetchedAt": "2026-12-12T06:17:30.999Z",
   "data": {
     "teamPage": {
       "team": {
@@ -1087,18 +1087,35 @@
             "type": "EIGHT",
             "id": 51767564,
             "isBye": true,
-            "status": "UNPLAYED",
+            "status": "COMPLETED",
             "scoresheet": null,
             "startTime": "2026-12-08T19:30:00-05:00",
             "isMine": false,
             "isPaid": null,
             "isTournament": false,
-            "isScored": false,
-            "isFinalized": false,
+            "isScored": true,
+            "isFinalized": true,
             "isPlayoff": false,
             "description": null,
             "tableNumber": null,
-            "results": [],
+            "results": [
+              {
+                "homeAway": "HOME",
+                "points": {
+                  "total": 12,
+                  "__typename": "MatchResultPoints"
+                },
+                "__typename": "MatchResult"
+              },
+              {
+                "homeAway": "AWAY",
+                "points": {
+                  "total": 0,
+                  "__typename": "MatchResultPoints"
+                },
+                "__typename": "MatchResult"
+              }
+            ],
             "timeZone": {
               "id": "169",
               "name": "America/New_York",
@@ -1146,20 +1163,20 @@
             "__typename": "Match"
           },
           {
-            "week": null,
-            "type": null,
-            "id": null,
-            "isBye": false,
+            "week": 15,
+            "type": "EIGHT",
+            "id": 52662987,
+            "isBye": true,
             "status": "UNPLAYED",
             "scoresheet": null,
             "startTime": "2026-12-15T19:30:00-05:00",
-            "isMine": true,
+            "isMine": false,
             "isPaid": null,
             "isTournament": false,
             "isScored": false,
             "isFinalized": false,
-            "isPlayoff": true,
-            "description": "Position Week",
+            "isPlayoff": false,
+            "description": "",
             "tableNumber": null,
             "results": [],
             "timeZone": {
@@ -1167,9 +1184,30 @@
               "name": "America/New_York",
               "__typename": "TimeZone"
             },
-            "location": null,
-            "home": null,
-            "away": null,
+            "location": {
+              "id": 90042,
+              "name": "Wilson's Pub",
+              "address": {
+                "id": 40206,
+                "name": "Wilson's Pub",
+                "__typename": "Address"
+              },
+              "__typename": "HostLocation"
+            },
+            "home": {
+              "id": 13139029,
+              "name": "Lights Out",
+              "number": "06805",
+              "isMine": false,
+              "__typename": "Team"
+            },
+            "away": {
+              "id": 13139273,
+              "name": "Bye",
+              "number": "06810",
+              "isMine": false,
+              "__typename": "Team"
+            },
             "league": {
               "id": 890,
               "isMine": true,

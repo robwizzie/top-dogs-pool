@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-30T19:05:32.209Z",
+  "fetchedAt": "2026-12-12T06:19:19.461Z",
   "data": {
     "aliasSessionStats": {
       "alias": {
@@ -20,11 +20,11 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.2962962962962963,
-            "ppm": 0.8888888888888888,
+            "pa": 0.26666666666666666,
+            "ppm": 0.8,
             "eightBallMatchPointsEarned": 8,
             "matchesWon": 3,
-            "matchesPlayed": 9,
+            "matchesPlayed": 10,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
@@ -40,11 +40,11 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.3333333333333333,
-            "ppm": 1,
-            "eightBallMatchPointsEarned": 7,
-            "matchesWon": 3,
-            "matchesPlayed": 7,
+            "pa": 0.375,
+            "ppm": 1.125,
+            "eightBallMatchPointsEarned": 9,
+            "matchesWon": 4,
+            "matchesPlayed": 8,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 1,
             "miniSlams": 0,
@@ -3189,24 +3189,24 @@
         "EightBallStats": [
           {
             "id": 801040693,
-            "matchesWon": 376,
-            "matchesPlayed": 717,
+            "matchesWon": 377,
+            "matchesPlayed": 719,
             "CLA": 5,
             "defensiveShotAvg": 1.52,
-            "matchCountForLastTwoYrs": 96,
-            "lastPlayed": "2026-11-24T00:00:00+00:00",
+            "matchCountForLastTwoYrs": 97,
+            "lastPlayed": "2026-12-03T00:00:00+00:00",
             "__typename": "EightBallLifetimeStatistics"
           }
         ],
         "NineBallStats": [
           {
             "id": 901040693,
-            "matchesWon": 497,
-            "matchesPlayed": 936,
+            "matchesWon": 498,
+            "matchesPlayed": 938,
             "CLA": 0,
             "defensiveShotAvg": 1.82,
-            "matchCountForLastTwoYrs": 173,
-            "lastPlayed": "2026-11-09T00:00:00+00:00",
+            "matchCountForLastTwoYrs": 175,
+            "lastPlayed": "2026-12-07T00:00:00+00:00",
             "__typename": "NineBallLifetimeStatistics"
           }
         ],
@@ -3515,36 +3515,6 @@
         "league": {
           "news": [
             {
-              "id": 58960,
-              "title": "15% Off APA Jackets",
-              "__typename": "News"
-            },
-            {
-              "id": 58959,
-              "title": "15% Off APA Pullovers and Hoodies",
-              "__typename": "News"
-            },
-            {
-              "id": 58957,
-              "title": "15% Off APA Tumblers",
-              "__typename": "News"
-            },
-            {
-              "id": 58958,
-              "title": "15% Off APA T-Shirts",
-              "__typename": "News"
-            },
-            {
-              "id": 58853,
-              "title": "15% Off APA Jerseys",
-              "__typename": "News"
-            },
-            {
-              "id": 58750,
-              "title": "15% Off APA Hats",
-              "__typename": "News"
-            },
-            {
               "id": 57704,
               "title": "Scorekeeper Tablet Mode Is Available Now",
               "__typename": "News"
@@ -3671,6 +3641,12 @@
             "name": "scorekeeperOfflineOrchestrator",
             "active": false,
             "__typename": "Feature"
+          },
+          {
+            "id": 15,
+            "name": "ReportIssueUpload",
+            "active": false,
+            "__typename": "Feature"
           }
         ]
       },
@@ -3719,14 +3695,14 @@
           "notificationBellCount": 1,
           "notifications": [
             {
-              "id": 329652416,
+              "id": 332326089,
               "type": "scoreSheetsReady",
               "title": "Scoresheets and Stats have been updated!",
               "body": "Scoresheets have been released and Stats for Division 068 have been updated",
               "isRead": false,
-              "createdDate": "2026-11-26T12:27:44+00:00",
+              "createdDate": "2026-12-11T16:27:55+00:00",
               "typeId": null,
-              "metaData": "{\"reportId\":14322918,\"leagueDivisionSessionScheduleMatchId\":51767557,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "metaData": "{\"reportId\":14422574,\"leagueDivisionSessionScheduleMatchId\":52662985,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
               "__typename": "Notification"
             }
           ],
@@ -4142,15 +4118,15 @@
               "role": "MEMBER",
               "rosterPosition": 8,
               "nickName": null,
-              "matchesPlayed": 6,
-              "matchesWon": 3,
+              "matchesPlayed": 8,
+              "matchesWon": 4,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
                 "__typename": "Session"
               },
               "skillLevel": 5,
-              "rank": 5,
+              "rank": 6,
               "team": {
                 "id": 13139216,
                 "name": "Let's Go Brandon",
@@ -4169,7 +4145,7 @@
               "role": "MEMBER",
               "rosterPosition": 6,
               "nickName": null,
-              "matchesPlayed": 9,
+              "matchesPlayed": 10,
               "matchesWon": 3,
               "session": {
                 "id": 140,
@@ -4177,7 +4153,7 @@
                 "__typename": "Session"
               },
               "skillLevel": 5,
-              "rank": 4,
+              "rank": 9,
               "team": {
                 "id": 13138981,
                 "name": "Poolin’ & Boolin’",
@@ -4196,15 +4172,15 @@
               "role": "CO_CAPTAIN",
               "rosterPosition": 2,
               "nickName": null,
-              "matchesPlayed": 7,
-              "matchesWon": 3,
+              "matchesPlayed": 8,
+              "matchesWon": 4,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
                 "__typename": "Session"
               },
               "skillLevel": 5,
-              "rank": 16,
+              "rank": 13,
               "team": {
                 "id": 13139118,
                 "name": "The Bald & The Beautiful",

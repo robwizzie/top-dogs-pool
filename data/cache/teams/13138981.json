@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T21:19:50.559Z",
+  "fetchedAt": "2026-12-12T06:17:01.027Z",
   "data": {
     "teamPage": {
       "team": {
@@ -7,7 +7,7 @@
         "name": "Poolin’ & Boolin’",
         "number": "06801",
         "isTied": false,
-        "standing": 7,
+        "standing": 6,
         "division": {
           "id": 441441,
           "name": "Gl-68",
@@ -102,7 +102,7 @@
             "matchesPlayed": 8,
             "pa": 0.625,
             "ppm": 1.875,
-            "skillLevel": 4,
+            "skillLevel": 3,
             "__typename": "EightBallPlayer",
             "member": {
               "id": 3447747,
@@ -267,8 +267,8 @@
       "team": {
         "id": 13138981,
         "sessionBonusPoints": 0,
-        "sessionPoints": 135,
-        "sessionTotalPoints": 135,
+        "sessionPoints": 147,
+        "sessionTotalPoints": 147,
         "division": {
           "id": 441441,
           "isTournament": false,
@@ -1316,18 +1316,35 @@
             "type": "EIGHT",
             "id": 51767564,
             "isBye": true,
-            "status": "UNPLAYED",
+            "status": "COMPLETED",
             "scoresheet": null,
             "startTime": "2026-12-08T19:30:00-05:00",
             "isMine": false,
             "isPaid": null,
             "isTournament": false,
-            "isScored": false,
-            "isFinalized": false,
+            "isScored": true,
+            "isFinalized": true,
             "isPlayoff": false,
             "description": null,
             "tableNumber": null,
-            "results": [],
+            "results": [
+              {
+                "homeAway": "HOME",
+                "points": {
+                  "total": 12,
+                  "__typename": "MatchResultPoints"
+                },
+                "__typename": "MatchResult"
+              },
+              {
+                "homeAway": "AWAY",
+                "points": {
+                  "total": 0,
+                  "__typename": "MatchResultPoints"
+                },
+                "__typename": "MatchResult"
+              }
+            ],
             "timeZone": {
               "id": "169",
               "name": "America/New_York",
@@ -1375,20 +1392,20 @@
             "__typename": "Match"
           },
           {
-            "week": null,
-            "type": null,
-            "id": null,
+            "week": 15,
+            "type": "EIGHT",
+            "id": 52662985,
             "isBye": false,
             "status": "UNPLAYED",
-            "scoresheet": null,
+            "scoresheet": "https://api.poolplayers.com/scoresheets/PrintOMSScoresheet/52662985/3175746/3",
             "startTime": "2026-12-15T19:30:00-05:00",
             "isMine": true,
-            "isPaid": null,
+            "isPaid": false,
             "isTournament": false,
             "isScored": false,
             "isFinalized": false,
-            "isPlayoff": true,
-            "description": "Position Week",
+            "isPlayoff": false,
+            "description": "",
             "tableNumber": null,
             "results": [],
             "timeZone": {
@@ -1396,9 +1413,30 @@
               "name": "America/New_York",
               "__typename": "TimeZone"
             },
-            "location": null,
-            "home": null,
-            "away": null,
+            "location": {
+              "id": 90042,
+              "name": "Wilson's Pub",
+              "address": {
+                "id": 40206,
+                "name": "Wilson's Pub",
+                "__typename": "Address"
+              },
+              "__typename": "HostLocation"
+            },
+            "home": {
+              "id": 13139030,
+              "name": "Top Dawgs",
+              "number": "06806",
+              "isMine": true,
+              "__typename": "Team"
+            },
+            "away": {
+              "id": 13138981,
+              "name": "Poolin’ & Boolin’",
+              "number": "06801",
+              "isMine": false,
+              "__typename": "Team"
+            },
             "league": {
               "id": 890,
               "isMine": true,
@@ -1406,7 +1444,7 @@
               "isElectronicPaymentsEnabled": false,
               "__typename": "League"
             },
-            "orderItems": null,
+            "orderItems": [],
             "division": {
               "id": 441441,
               "isMine": true,

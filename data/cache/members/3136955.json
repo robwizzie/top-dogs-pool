@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-27T21:50:48.891Z",
+  "fetchedAt": "2026-12-12T06:19:49.548Z",
   "data": {
     "aliasSessionStats": {
       "alias": {
@@ -20,11 +20,11 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.611111111111111,
-            "ppm": 1.8333333333333333,
-            "eightBallMatchPointsEarned": 11,
-            "matchesWon": 5,
-            "matchesPlayed": 6,
+            "pa": 0.6190476190476191,
+            "ppm": 1.8571428571428572,
+            "eightBallMatchPointsEarned": 13,
+            "matchesWon": 6,
+            "matchesPlayed": 7,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
@@ -40,11 +40,11 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0,
-            "ppm": 0,
-            "eightBallMatchPointsEarned": 0,
-            "matchesWon": 0,
-            "matchesPlayed": 7,
+            "pa": 0.1111111111111111,
+            "ppm": 0.3333333333333333,
+            "eightBallMatchPointsEarned": 3,
+            "matchesWon": 1,
+            "matchesPlayed": 9,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
@@ -1259,12 +1259,12 @@
         "EightBallStats": [
           {
             "id": 802869326,
-            "matchesWon": 170,
-            "matchesPlayed": 347,
+            "matchesWon": 172,
+            "matchesPlayed": 351,
             "CLA": 0,
             "defensiveShotAvg": 1.33,
-            "matchCountForLastTwoYrs": 141,
-            "lastPlayed": "2026-11-19T00:00:00+00:00",
+            "matchCountForLastTwoYrs": 143,
+            "lastPlayed": "2026-12-10T00:00:00+00:00",
             "__typename": "EightBallLifetimeStatistics"
           }
         ],
@@ -1275,7 +1275,7 @@
             "matchesPlayed": 169,
             "CLA": 0,
             "defensiveShotAvg": 0.86,
-            "matchCountForLastTwoYrs": 62,
+            "matchCountForLastTwoYrs": 61,
             "lastPlayed": "2026-11-23T00:00:00+00:00",
             "__typename": "NineBallLifetimeStatistics"
           }
@@ -1409,26 +1409,6 @@
         "league": {
           "news": [
             {
-              "id": 58957,
-              "title": "15% Off APA Tumblers",
-              "__typename": "News"
-            },
-            {
-              "id": 58958,
-              "title": "15% Off APA T-Shirts",
-              "__typename": "News"
-            },
-            {
-              "id": 58853,
-              "title": "15% Off APA Jerseys",
-              "__typename": "News"
-            },
-            {
-              "id": 58750,
-              "title": "15% Off APA Hats",
-              "__typename": "News"
-            },
-            {
               "id": 57704,
               "title": "Scorekeeper Tablet Mode Is Available Now",
               "__typename": "News"
@@ -1555,6 +1535,12 @@
             "name": "scorekeeperOfflineOrchestrator",
             "active": false,
             "__typename": "Feature"
+          },
+          {
+            "id": 15,
+            "name": "ReportIssueUpload",
+            "active": false,
+            "__typename": "Feature"
           }
         ]
       },
@@ -1600,28 +1586,17 @@
       "notificationBell": {
         "viewer": {
           "id": 3175746,
-          "notificationBellCount": 2,
+          "notificationBellCount": 1,
           "notifications": [
             {
-              "id": 329652416,
+              "id": 332326089,
               "type": "scoreSheetsReady",
               "title": "Scoresheets and Stats have been updated!",
               "body": "Scoresheets have been released and Stats for Division 068 have been updated",
               "isRead": false,
-              "createdDate": "2026-11-26T12:27:44+00:00",
+              "createdDate": "2026-12-11T16:27:55+00:00",
               "typeId": null,
-              "metaData": "{\"reportId\":14322918,\"leagueDivisionSessionScheduleMatchId\":51767557,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
-              "__typename": "Notification"
-            },
-            {
-              "id": 328801231,
-              "type": "scoreSheetsReady",
-              "title": "Scoresheets and Stats have been updated!",
-              "body": "Scoresheets have been released and Stats for Division 068 have been updated",
-              "isRead": false,
-              "createdDate": "2026-11-20T22:12:50+00:00",
-              "typeId": null,
-              "metaData": "{\"reportId\":14291698,\"leagueDivisionSessionScheduleMatchId\":51767552,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "metaData": "{\"reportId\":14422574,\"leagueDivisionSessionScheduleMatchId\":52662985,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
               "__typename": "Notification"
             }
           ],
@@ -1983,8 +1958,8 @@
               "role": "MEMBER",
               "rosterPosition": 5,
               "nickName": null,
-              "matchesPlayed": 6,
-              "matchesWon": 5,
+              "matchesPlayed": 7,
+              "matchesWon": 6,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
@@ -2018,7 +1993,7 @@
                 "__typename": "Session"
               },
               "skillLevel": 4,
-              "rank": 7,
+              "rank": 9,
               "team": {
                 "id": 13139216,
                 "name": "Let's Go Brandon",
@@ -2037,15 +2012,15 @@
               "role": "CO_CAPTAIN",
               "rosterPosition": 2,
               "nickName": null,
-              "matchesPlayed": 7,
-              "matchesWon": 0,
+              "matchesPlayed": 9,
+              "matchesWon": 1,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
                 "__typename": "Session"
               },
               "skillLevel": 4,
-              "rank": 6,
+              "rank": 19,
               "team": {
                 "id": 13139029,
                 "name": "Lights Out",
