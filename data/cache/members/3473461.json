@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-30T16:42:12.506Z",
+  "fetchedAt": "2026-12-18T18:06:38.800Z",
   "data": {
     "aliasSessionStats": {
       "alias": {
@@ -20,11 +20,11 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.4761904761904762,
-            "ppm": 1.4285714285714286,
-            "eightBallMatchPointsEarned": 10,
+            "pa": 0.4444444444444444,
+            "ppm": 1.3333333333333333,
+            "eightBallMatchPointsEarned": 12,
             "matchesWon": 4,
-            "matchesPlayed": 7,
+            "matchesPlayed": 9,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
@@ -107,11 +107,11 @@
           {
             "id": 803371964,
             "matchesWon": 7,
-            "matchesPlayed": 14,
+            "matchesPlayed": 16,
             "CLA": 0,
             "defensiveShotAvg": 1,
-            "matchCountForLastTwoYrs": 14,
-            "lastPlayed": "2026-11-17T00:00:00+00:00",
+            "matchCountForLastTwoYrs": 16,
+            "lastPlayed": "2026-12-08T00:00:00+00:00",
             "__typename": "EightBallLifetimeStatistics"
           }
         ],
@@ -189,36 +189,6 @@
         "feature": false,
         "league": {
           "news": [
-            {
-              "id": 58960,
-              "title": "15% Off APA Jackets",
-              "__typename": "News"
-            },
-            {
-              "id": 58959,
-              "title": "15% Off APA Pullovers and Hoodies",
-              "__typename": "News"
-            },
-            {
-              "id": 58957,
-              "title": "15% Off APA Tumblers",
-              "__typename": "News"
-            },
-            {
-              "id": 58958,
-              "title": "15% Off APA T-Shirts",
-              "__typename": "News"
-            },
-            {
-              "id": 58853,
-              "title": "15% Off APA Jerseys",
-              "__typename": "News"
-            },
-            {
-              "id": 58750,
-              "title": "15% Off APA Hats",
-              "__typename": "News"
-            },
             {
               "id": 57704,
               "title": "Scorekeeper Tablet Mode Is Available Now",
@@ -346,6 +316,12 @@
             "name": "scorekeeperOfflineOrchestrator",
             "active": false,
             "__typename": "Feature"
+          },
+          {
+            "id": 15,
+            "name": "ReportIssueUpload",
+            "active": false,
+            "__typename": "Feature"
           }
         ]
       },
@@ -391,17 +367,39 @@
       "notificationBell": {
         "viewer": {
           "id": 3175746,
-          "notificationBellCount": 1,
+          "notificationBellCount": 3,
           "notifications": [
             {
-              "id": 329652416,
+              "id": 333439549,
               "type": "scoreSheetsReady",
               "title": "Scoresheets and Stats have been updated!",
               "body": "Scoresheets have been released and Stats for Division 068 have been updated",
               "isRead": false,
-              "createdDate": "2026-11-26T12:27:44+00:00",
+              "createdDate": "2026-12-18T00:59:55+00:00",
               "typeId": null,
-              "metaData": "{\"reportId\":14322918,\"leagueDivisionSessionScheduleMatchId\":51767557,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "metaData": "{\"reportId\":14464373,\"leagueDivisionSessionScheduleMatchId\":52778442,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "__typename": "Notification"
+            },
+            {
+              "id": 333434350,
+              "type": "ScheduleChanged",
+              "title": "Your division schedule has changed",
+              "body": "The schedule for Gl-68 has changed",
+              "isRead": false,
+              "createdDate": "2026-12-17T23:59:49+00:00",
+              "typeId": null,
+              "metaData": "{\"id\":441441,\"slug\":\"southjersey\"}",
+              "__typename": "Notification"
+            },
+            {
+              "id": 332326089,
+              "type": "scoreSheetsReady",
+              "title": "Scoresheets and Stats have been updated!",
+              "body": "Scoresheets have been released and Stats for Division 068 have been updated",
+              "isRead": false,
+              "createdDate": "2026-12-11T16:27:55+00:00",
+              "typeId": null,
+              "metaData": "{\"reportId\":14422574,\"leagueDivisionSessionScheduleMatchId\":52662985,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
               "__typename": "Notification"
             }
           ],
@@ -491,7 +489,7 @@
               "role": "MEMBER",
               "rosterPosition": 7,
               "nickName": null,
-              "matchesPlayed": 7,
+              "matchesPlayed": 9,
               "matchesWon": 4,
               "session": {
                 "id": 140,
@@ -499,7 +497,7 @@
                 "__typename": "Session"
               },
               "skillLevel": 3,
-              "rank": 6,
+              "rank": 10,
               "team": {
                 "id": 13139007,
                 "name": "Keep It Simple Stupid",

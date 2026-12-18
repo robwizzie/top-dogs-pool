@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T06:17:20.887Z",
+  "fetchedAt": "2026-12-18T17:57:52.414Z",
   "data": {
     "teamPage": {
       "team": {
@@ -73,10 +73,10 @@
               },
               "__typename": "Alias"
             },
-            "matchesWon": 4,
-            "matchesPlayed": 10,
-            "pa": 0.3,
-            "ppm": 0.9,
+            "matchesWon": 5,
+            "matchesPlayed": 11,
+            "pa": 0.3333333333333333,
+            "ppm": 1,
             "skillLevel": 6,
             "__typename": "EightBallPlayer",
             "member": {
@@ -98,10 +98,10 @@
               },
               "__typename": "Alias"
             },
-            "matchesWon": 9,
-            "matchesPlayed": 11,
-            "pa": 0.6969696969696969,
-            "ppm": 2.090909090909091,
+            "matchesWon": 10,
+            "matchesPlayed": 12,
+            "pa": 0.6944444444444445,
+            "ppm": 2.0833333333333335,
             "skillLevel": 5,
             "__typename": "EightBallPlayer",
             "member": {
@@ -124,9 +124,9 @@
               "__typename": "Alias"
             },
             "matchesWon": 3,
-            "matchesPlayed": 10,
-            "pa": 0.3,
-            "ppm": 0.9,
+            "matchesPlayed": 11,
+            "pa": 0.30303030303030304,
+            "ppm": 0.9090909090909091,
             "skillLevel": 3,
             "__typename": "EightBallPlayer",
             "member": {
@@ -149,9 +149,9 @@
               "__typename": "Alias"
             },
             "matchesWon": 2,
-            "matchesPlayed": 6,
-            "pa": 0.3333333333333333,
-            "ppm": 1,
+            "matchesPlayed": 7,
+            "pa": 0.2857142857142857,
+            "ppm": 0.8571428571428571,
             "skillLevel": 3,
             "__typename": "EightBallPlayer",
             "member": {
@@ -248,10 +248,10 @@
               },
               "__typename": "Alias"
             },
-            "matchesWon": 4,
-            "matchesPlayed": 6,
-            "pa": 0.5555555555555556,
-            "ppm": 1.6666666666666667,
+            "matchesWon": 5,
+            "matchesPlayed": 7,
+            "pa": 0.5714285714285714,
+            "ppm": 1.7142857142857142,
             "skillLevel": 4,
             "__typename": "EightBallPlayer",
             "member": {
@@ -267,8 +267,8 @@
       "team": {
         "id": 13138608,
         "sessionBonusPoints": 0,
-        "sessionPoints": 146,
-        "sessionTotalPoints": 146,
+        "sessionPoints": 157,
+        "sessionTotalPoints": 157,
         "division": {
           "id": 441441,
           "isTournament": false,
@@ -1396,18 +1396,35 @@
             "type": "EIGHT",
             "id": 52662986,
             "isBye": false,
-            "status": "UNPLAYED",
+            "status": "COMPLETED",
             "scoresheet": null,
             "startTime": "2026-12-15T19:30:00-05:00",
             "isMine": false,
             "isPaid": null,
             "isTournament": false,
-            "isScored": false,
-            "isFinalized": false,
+            "isScored": true,
+            "isFinalized": true,
             "isPlayoff": false,
             "description": "",
             "tableNumber": null,
-            "results": [],
+            "results": [
+              {
+                "homeAway": "HOME",
+                "points": {
+                  "total": 11,
+                  "__typename": "MatchResultPoints"
+                },
+                "__typename": "MatchResult"
+              },
+              {
+                "homeAway": "AWAY",
+                "points": {
+                  "total": 12,
+                  "__typename": "MatchResultPoints"
+                },
+                "__typename": "MatchResult"
+              }
+            ],
             "timeZone": {
               "id": "169",
               "name": "America/New_York",
@@ -1455,20 +1472,20 @@
             "__typename": "Match"
           },
           {
-            "week": null,
-            "type": null,
-            "id": null,
+            "week": 16,
+            "type": "EIGHT",
+            "id": 52778442,
             "isBye": false,
             "status": "UNPLAYED",
-            "scoresheet": null,
+            "scoresheet": "https://api.poolplayers.com/scoresheets/PrintOMSScoresheet/52778442/3175746/3",
             "startTime": "2026-12-22T19:30:00-05:00",
             "isMine": true,
-            "isPaid": null,
+            "isPaid": false,
             "isTournament": false,
             "isScored": false,
             "isFinalized": false,
             "isPlayoff": true,
-            "description": "Playoff Week",
+            "description": "",
             "tableNumber": null,
             "results": [],
             "timeZone": {
@@ -1476,9 +1493,93 @@
               "name": "America/New_York",
               "__typename": "TimeZone"
             },
-            "location": null,
-            "home": null,
-            "away": null,
+            "location": {
+              "id": 90042,
+              "name": "Wilson's Pub",
+              "address": {
+                "id": 40206,
+                "name": "Wilson's Pub",
+                "__typename": "Address"
+              },
+              "__typename": "HostLocation"
+            },
+            "home": {
+              "id": 13139030,
+              "name": "Top Dawgs",
+              "number": "06806",
+              "isMine": true,
+              "__typename": "Team"
+            },
+            "away": {
+              "id": 13138981,
+              "name": "Poolin’ & Boolin’",
+              "number": "06801",
+              "isMine": false,
+              "__typename": "Team"
+            },
+            "league": {
+              "id": 890,
+              "isMine": true,
+              "slug": "southjersey",
+              "isElectronicPaymentsEnabled": false,
+              "__typename": "League"
+            },
+            "orderItems": [],
+            "division": {
+              "id": 441441,
+              "isMine": true,
+              "scheduleInEdit": false,
+              "isTournament": false,
+              "__typename": "Division"
+            },
+            "__typename": "Match"
+          },
+          {
+            "week": 16,
+            "type": "EIGHT",
+            "id": 52789471,
+            "isBye": false,
+            "status": "UNPLAYED",
+            "scoresheet": null,
+            "startTime": "2026-12-22T19:30:00-05:00",
+            "isMine": false,
+            "isPaid": null,
+            "isTournament": false,
+            "isScored": false,
+            "isFinalized": false,
+            "isPlayoff": true,
+            "description": "",
+            "tableNumber": null,
+            "results": [],
+            "timeZone": {
+              "id": "169",
+              "name": "America/New_York",
+              "__typename": "TimeZone"
+            },
+            "location": {
+              "id": 39172,
+              "name": "The RailHouse",
+              "address": {
+                "id": 73686,
+                "name": "The RailHouse",
+                "__typename": "Address"
+              },
+              "__typename": "HostLocation"
+            },
+            "home": {
+              "id": 13138612,
+              "name": "8 Balls for Sale",
+              "number": "06804",
+              "isMine": false,
+              "__typename": "Team"
+            },
+            "away": {
+              "id": 13139029,
+              "name": "Lights Out",
+              "number": "06805",
+              "isMine": false,
+              "__typename": "Team"
+            },
             "league": {
               "id": 890,
               "isMine": true,

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-30T16:42:05.731Z",
+  "fetchedAt": "2026-12-18T18:04:08.402Z",
   "data": {
     "aliasSessionStats": {
       "alias": {
@@ -20,15 +20,15 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.25,
-            "ppm": 0.75,
-            "eightBallMatchPointsEarned": 6,
-            "matchesWon": 2,
-            "matchesPlayed": 8,
+            "pa": 0.3,
+            "ppm": 0.9,
+            "eightBallMatchPointsEarned": 9,
+            "matchesWon": 3,
+            "matchesPlayed": 10,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
-            "rackless": 0,
+            "rackless": 1,
             "__typename": "EightBallPlayer"
           },
           {
@@ -40,11 +40,11 @@
               "active": true,
               "__typename": "Team"
             },
-            "pa": 0.39999999999999997,
-            "ppm": 1.2,
-            "eightBallMatchPointsEarned": 6,
-            "matchesWon": 2,
-            "matchesPlayed": 5,
+            "pa": 0.4761904761904762,
+            "ppm": 1.4285714285714286,
+            "eightBallMatchPointsEarned": 10,
+            "matchesWon": 4,
+            "matchesPlayed": 7,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
@@ -1334,7 +1334,7 @@
             },
             "eightOnBreaks": 0,
             "eightBallBreakAndRuns": 0,
-            "rackless": 0,
+            "rackless": 1,
             "miniSlams": 0,
             "__typename": "EightBallPlayer"
           },
@@ -2388,24 +2388,24 @@
         "EightBallStats": [
           {
             "id": 802581128,
-            "matchesWon": 280,
-            "matchesPlayed": 519,
+            "matchesWon": 283,
+            "matchesPlayed": 523,
             "CLA": 0,
             "defensiveShotAvg": 0.73,
-            "matchCountForLastTwoYrs": 104,
-            "lastPlayed": "2026-11-17T00:00:00+00:00",
+            "matchCountForLastTwoYrs": 106,
+            "lastPlayed": "2026-12-10T00:00:00+00:00",
             "__typename": "EightBallLifetimeStatistics"
           }
         ],
         "NineBallStats": [
           {
             "id": 902581128,
-            "matchesWon": 166,
-            "matchesPlayed": 281,
+            "matchesWon": 167,
+            "matchesPlayed": 283,
             "CLA": 0,
             "defensiveShotAvg": 0.65,
-            "matchCountForLastTwoYrs": 73,
-            "lastPlayed": "2026-11-16T00:00:00+00:00",
+            "matchCountForLastTwoYrs": 74,
+            "lastPlayed": "2026-12-07T00:00:00+00:00",
             "__typename": "NineBallLifetimeStatistics"
           }
         ],
@@ -2571,36 +2571,6 @@
         "league": {
           "news": [
             {
-              "id": 58960,
-              "title": "15% Off APA Jackets",
-              "__typename": "News"
-            },
-            {
-              "id": 58959,
-              "title": "15% Off APA Pullovers and Hoodies",
-              "__typename": "News"
-            },
-            {
-              "id": 58957,
-              "title": "15% Off APA Tumblers",
-              "__typename": "News"
-            },
-            {
-              "id": 58958,
-              "title": "15% Off APA T-Shirts",
-              "__typename": "News"
-            },
-            {
-              "id": 58853,
-              "title": "15% Off APA Jerseys",
-              "__typename": "News"
-            },
-            {
-              "id": 58750,
-              "title": "15% Off APA Hats",
-              "__typename": "News"
-            },
-            {
               "id": 57704,
               "title": "Scorekeeper Tablet Mode Is Available Now",
               "__typename": "News"
@@ -2727,6 +2697,12 @@
             "name": "scorekeeperOfflineOrchestrator",
             "active": false,
             "__typename": "Feature"
+          },
+          {
+            "id": 15,
+            "name": "ReportIssueUpload",
+            "active": false,
+            "__typename": "Feature"
           }
         ]
       },
@@ -2772,17 +2748,39 @@
       "notificationBell": {
         "viewer": {
           "id": 3175746,
-          "notificationBellCount": 1,
+          "notificationBellCount": 3,
           "notifications": [
             {
-              "id": 329652416,
+              "id": 333439549,
               "type": "scoreSheetsReady",
               "title": "Scoresheets and Stats have been updated!",
               "body": "Scoresheets have been released and Stats for Division 068 have been updated",
               "isRead": false,
-              "createdDate": "2026-11-26T12:27:44+00:00",
+              "createdDate": "2026-12-18T00:59:55+00:00",
               "typeId": null,
-              "metaData": "{\"reportId\":14322918,\"leagueDivisionSessionScheduleMatchId\":51767557,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "metaData": "{\"reportId\":14464373,\"leagueDivisionSessionScheduleMatchId\":52778442,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "__typename": "Notification"
+            },
+            {
+              "id": 333434350,
+              "type": "ScheduleChanged",
+              "title": "Your division schedule has changed",
+              "body": "The schedule for Gl-68 has changed",
+              "isRead": false,
+              "createdDate": "2026-12-17T23:59:49+00:00",
+              "typeId": null,
+              "metaData": "{\"id\":441441,\"slug\":\"southjersey\"}",
+              "__typename": "Notification"
+            },
+            {
+              "id": 332326089,
+              "type": "scoreSheetsReady",
+              "title": "Scoresheets and Stats have been updated!",
+              "body": "Scoresheets have been released and Stats for Division 068 have been updated",
+              "isRead": false,
+              "createdDate": "2026-12-11T16:27:55+00:00",
+              "typeId": null,
+              "metaData": "{\"reportId\":14422574,\"leagueDivisionSessionScheduleMatchId\":52662985,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
               "__typename": "Notification"
             }
           ],
@@ -3144,15 +3142,15 @@
               "role": "MEMBER",
               "rosterPosition": 7,
               "nickName": "Intimidator",
-              "matchesPlayed": 8,
-              "matchesWon": 2,
+              "matchesPlayed": 10,
+              "matchesWon": 3,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
                 "__typename": "Session"
               },
               "skillLevel": 4,
-              "rank": 14,
+              "rank": 15,
               "team": {
                 "id": 13138612,
                 "name": "8 Balls for Sale",
@@ -3171,15 +3169,15 @@
               "role": "MEMBER",
               "rosterPosition": 5,
               "nickName": "Intimidator",
-              "matchesPlayed": 5,
-              "matchesWon": 4,
+              "matchesPlayed": 7,
+              "matchesWon": 5,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
                 "__typename": "Session"
               },
               "skillLevel": 4,
-              "rank": 1,
+              "rank": 2,
               "team": {
                 "id": 13152921,
                 "name": "Dead Pool",
@@ -3198,15 +3196,15 @@
               "role": "MEMBER",
               "rosterPosition": 3,
               "nickName": "Intimidator",
-              "matchesPlayed": 5,
-              "matchesWon": 2,
+              "matchesPlayed": 7,
+              "matchesWon": 4,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
                 "__typename": "Session"
               },
               "skillLevel": 4,
-              "rank": 8,
+              "rank": 9,
               "team": {
                 "id": 13138604,
                 "name": "Double Tap This!",

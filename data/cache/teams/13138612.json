@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T06:18:19.721Z",
+  "fetchedAt": "2026-12-18T17:58:27.367Z",
   "data": {
     "teamPage": {
       "team": {
@@ -7,7 +7,7 @@
         "name": "8 Balls for Sale",
         "number": "06804",
         "isTied": false,
-        "standing": 4,
+        "standing": 3,
         "division": {
           "id": 441441,
           "name": "Gl-68",
@@ -73,10 +73,10 @@
               },
               "__typename": "Alias"
             },
-            "matchesWon": 6,
-            "matchesPlayed": 7,
-            "pa": 0.6190476190476191,
-            "ppm": 1.8571428571428572,
+            "matchesWon": 7,
+            "matchesPlayed": 8,
+            "pa": 0.625,
+            "ppm": 1.875,
             "skillLevel": 6,
             "__typename": "EightBallPlayer",
             "member": {
@@ -123,11 +123,11 @@
               },
               "__typename": "Alias"
             },
-            "matchesWon": 3,
-            "matchesPlayed": 9,
-            "pa": 0.3333333333333333,
-            "ppm": 1,
-            "skillLevel": 3,
+            "matchesWon": 4,
+            "matchesPlayed": 10,
+            "pa": 0.39999999999999997,
+            "ppm": 1.2,
+            "skillLevel": 4,
             "__typename": "EightBallPlayer",
             "member": {
               "id": 3310666,
@@ -148,8 +148,8 @@
               },
               "__typename": "Alias"
             },
-            "matchesWon": 8,
-            "matchesPlayed": 10,
+            "matchesWon": 9,
+            "matchesPlayed": 11,
             "pa": 0.6666666666666666,
             "ppm": 2,
             "skillLevel": 4,
@@ -173,10 +173,10 @@
               },
               "__typename": "Alias"
             },
-            "matchesWon": 5,
-            "matchesPlayed": 8,
-            "pa": 0.4583333333333333,
-            "ppm": 1.375,
+            "matchesWon": 6,
+            "matchesPlayed": 9,
+            "pa": 0.48148148148148145,
+            "ppm": 1.4444444444444444,
             "skillLevel": 6,
             "__typename": "EightBallPlayer",
             "member": {
@@ -198,10 +198,10 @@
               },
               "__typename": "Alias"
             },
-            "matchesWon": 4,
-            "matchesPlayed": 12,
-            "pa": 0.4444444444444444,
-            "ppm": 1.3333333333333333,
+            "matchesWon": 5,
+            "matchesPlayed": 13,
+            "pa": 0.4615384615384615,
+            "ppm": 1.3846153846153846,
             "skillLevel": 3,
             "__typename": "EightBallPlayer",
             "member": {
@@ -267,8 +267,8 @@
       "team": {
         "id": 13138612,
         "sessionBonusPoints": 0,
-        "sessionPoints": 156,
-        "sessionTotalPoints": 156,
+        "sessionPoints": 171,
+        "sessionTotalPoints": 171,
         "division": {
           "id": 441441,
           "isTournament": false,
@@ -1400,18 +1400,35 @@
             "type": "EIGHT",
             "id": 52662984,
             "isBye": false,
-            "status": "UNPLAYED",
+            "status": "COMPLETED",
             "scoresheet": null,
             "startTime": "2026-12-15T19:30:00-05:00",
             "isMine": false,
             "isPaid": null,
             "isTournament": false,
-            "isScored": false,
-            "isFinalized": false,
+            "isScored": true,
+            "isFinalized": true,
             "isPlayoff": false,
             "description": "",
             "tableNumber": null,
-            "results": [],
+            "results": [
+              {
+                "homeAway": "HOME",
+                "points": {
+                  "total": 7,
+                  "__typename": "MatchResultPoints"
+                },
+                "__typename": "MatchResult"
+              },
+              {
+                "homeAway": "AWAY",
+                "points": {
+                  "total": 15,
+                  "__typename": "MatchResultPoints"
+                },
+                "__typename": "MatchResult"
+              }
+            ],
             "timeZone": {
               "id": "169",
               "name": "America/New_York",
@@ -1459,20 +1476,20 @@
             "__typename": "Match"
           },
           {
-            "week": null,
-            "type": null,
-            "id": null,
+            "week": 16,
+            "type": "EIGHT",
+            "id": 52789471,
             "isBye": false,
             "status": "UNPLAYED",
             "scoresheet": null,
             "startTime": "2026-12-22T19:30:00-05:00",
-            "isMine": true,
+            "isMine": false,
             "isPaid": null,
             "isTournament": false,
             "isScored": false,
             "isFinalized": false,
             "isPlayoff": true,
-            "description": "Playoff Week",
+            "description": "",
             "tableNumber": null,
             "results": [],
             "timeZone": {
@@ -1480,9 +1497,30 @@
               "name": "America/New_York",
               "__typename": "TimeZone"
             },
-            "location": null,
-            "home": null,
-            "away": null,
+            "location": {
+              "id": 39172,
+              "name": "The RailHouse",
+              "address": {
+                "id": 73686,
+                "name": "The RailHouse",
+                "__typename": "Address"
+              },
+              "__typename": "HostLocation"
+            },
+            "home": {
+              "id": 13138612,
+              "name": "8 Balls for Sale",
+              "number": "06804",
+              "isMine": false,
+              "__typename": "Team"
+            },
+            "away": {
+              "id": 13139029,
+              "name": "Lights Out",
+              "number": "06805",
+              "isMine": false,
+              "__typename": "Team"
+            },
             "league": {
               "id": 890,
               "isMine": true,
@@ -1491,6 +1529,69 @@
               "__typename": "League"
             },
             "orderItems": null,
+            "division": {
+              "id": 441441,
+              "isMine": true,
+              "scheduleInEdit": false,
+              "isTournament": false,
+              "__typename": "Division"
+            },
+            "__typename": "Match"
+          },
+          {
+            "week": 16,
+            "type": "EIGHT",
+            "id": 52778442,
+            "isBye": false,
+            "status": "UNPLAYED",
+            "scoresheet": "https://api.poolplayers.com/scoresheets/PrintOMSScoresheet/52778442/3175746/3",
+            "startTime": "2026-12-22T19:30:00-05:00",
+            "isMine": true,
+            "isPaid": false,
+            "isTournament": false,
+            "isScored": false,
+            "isFinalized": false,
+            "isPlayoff": true,
+            "description": "",
+            "tableNumber": null,
+            "results": [],
+            "timeZone": {
+              "id": "169",
+              "name": "America/New_York",
+              "__typename": "TimeZone"
+            },
+            "location": {
+              "id": 90042,
+              "name": "Wilson's Pub",
+              "address": {
+                "id": 40206,
+                "name": "Wilson's Pub",
+                "__typename": "Address"
+              },
+              "__typename": "HostLocation"
+            },
+            "home": {
+              "id": 13139030,
+              "name": "Top Dawgs",
+              "number": "06806",
+              "isMine": true,
+              "__typename": "Team"
+            },
+            "away": {
+              "id": 13138981,
+              "name": "Poolin’ & Boolin’",
+              "number": "06801",
+              "isMine": false,
+              "__typename": "Team"
+            },
+            "league": {
+              "id": 890,
+              "isMine": true,
+              "slug": "southjersey",
+              "isElectronicPaymentsEnabled": false,
+              "__typename": "League"
+            },
+            "orderItems": [],
             "division": {
               "id": 441441,
               "isMine": true,
