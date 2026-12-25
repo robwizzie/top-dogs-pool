@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-27T21:56:09.638Z",
+  "fetchedAt": "2026-12-25T19:16:57.829Z",
   "data": {
     "aliasSessionStats": {
       "alias": {
@@ -22,9 +22,9 @@
             },
             "pa": 0.6666666666666666,
             "ppm": 2,
-            "eightBallMatchPointsEarned": 16,
-            "matchesWon": 6,
-            "matchesPlayed": 8,
+            "eightBallMatchPointsEarned": 22,
+            "matchesWon": 9,
+            "matchesPlayed": 11,
             "eightBallBreakAndRuns": 0,
             "eightOnBreaks": 0,
             "miniSlams": 0,
@@ -3662,12 +3662,12 @@
         "EightBallStats": [
           {
             "id": 800143361,
-            "matchesWon": 477,
-            "matchesPlayed": 921,
+            "matchesWon": 480,
+            "matchesPlayed": 924,
             "CLA": null,
             "defensiveShotAvg": 0.59,
-            "matchCountForLastTwoYrs": 71,
-            "lastPlayed": "2026-11-24T00:00:00+00:00",
+            "matchCountForLastTwoYrs": 72,
+            "lastPlayed": "2026-12-15T00:00:00+00:00",
             "__typename": "EightBallLifetimeStatistics"
           }
         ],
@@ -3675,11 +3675,11 @@
           {
             "id": 900143361,
             "matchesWon": 443,
-            "matchesPlayed": 819,
+            "matchesPlayed": 821,
             "CLA": 5,
             "defensiveShotAvg": 0.55,
             "matchCountForLastTwoYrs": 78,
-            "lastPlayed": "2026-11-16T00:00:00+00:00",
+            "lastPlayed": "2026-12-14T00:00:00+00:00",
             "__typename": "NineBallLifetimeStatistics"
           }
         ],
@@ -3691,7 +3691,7 @@
         "id": 143361,
         "member": {
           "id": 1017774,
-          "consecutiveYearsPlayed": 27,
+          "consecutiveYearsPlayed": 28,
           "membershipHistory": [
             {
               "id": 1793130,
@@ -3989,6 +3989,17 @@
                 "__typename": "League"
               },
               "__typename": "MembershipHistory"
+            },
+            {
+              "id": 7950060,
+              "year": 2027,
+              "leaguePaidIn": {
+                "id": 890,
+                "name": "APA of South Jersey",
+                "salutation": "Dave Piotrowski & Michelle Miller",
+                "__typename": "League"
+              },
+              "__typename": "MembershipHistory"
             }
           ],
           "__typename": "Member"
@@ -4031,26 +4042,6 @@
         "feature": false,
         "league": {
           "news": [
-            {
-              "id": 58957,
-              "title": "15% Off APA Tumblers",
-              "__typename": "News"
-            },
-            {
-              "id": 58958,
-              "title": "15% Off APA T-Shirts",
-              "__typename": "News"
-            },
-            {
-              "id": 58853,
-              "title": "15% Off APA Jerseys",
-              "__typename": "News"
-            },
-            {
-              "id": 58750,
-              "title": "15% Off APA Hats",
-              "__typename": "News"
-            },
             {
               "id": 57704,
               "title": "Scorekeeper Tablet Mode Is Available Now",
@@ -4178,6 +4169,12 @@
             "name": "scorekeeperOfflineOrchestrator",
             "active": false,
             "__typename": "Feature"
+          },
+          {
+            "id": 15,
+            "name": "ReportIssueUpload",
+            "active": false,
+            "__typename": "Feature"
           }
         ]
       },
@@ -4223,28 +4220,17 @@
       "notificationBell": {
         "viewer": {
           "id": 3175746,
-          "notificationBellCount": 2,
+          "notificationBellCount": 1,
           "notifications": [
             {
-              "id": 329652416,
+              "id": 333439549,
               "type": "scoreSheetsReady",
               "title": "Scoresheets and Stats have been updated!",
               "body": "Scoresheets have been released and Stats for Division 068 have been updated",
               "isRead": false,
-              "createdDate": "2026-11-26T12:27:44+00:00",
+              "createdDate": "2026-12-18T00:59:55+00:00",
               "typeId": null,
-              "metaData": "{\"reportId\":14322918,\"leagueDivisionSessionScheduleMatchId\":51767557,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
-              "__typename": "Notification"
-            },
-            {
-              "id": 328801231,
-              "type": "scoreSheetsReady",
-              "title": "Scoresheets and Stats have been updated!",
-              "body": "Scoresheets have been released and Stats for Division 068 have been updated",
-              "isRead": false,
-              "createdDate": "2026-11-20T22:12:50+00:00",
-              "typeId": null,
-              "metaData": "{\"reportId\":14291698,\"leagueDivisionSessionScheduleMatchId\":51767552,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
+              "metaData": "{\"reportId\":14464373,\"leagueDivisionSessionScheduleMatchId\":52778442,\"format\":\"8-Ball\",\"slug\":\"southjersey\"}",
               "__typename": "Notification"
             }
           ],
@@ -4606,8 +4592,8 @@
               "role": "MEMBER",
               "rosterPosition": 4,
               "nickName": "Hank",
-              "matchesPlayed": 8,
-              "matchesWon": 6,
+              "matchesPlayed": 11,
+              "matchesWon": 9,
               "session": {
                 "id": 140,
                 "name": "Fall 2026",
@@ -4633,7 +4619,7 @@
               "role": "MEMBER",
               "rosterPosition": 3,
               "nickName": "Hank",
-              "matchesPlayed": 7,
+              "matchesPlayed": 9,
               "matchesWon": 3,
               "session": {
                 "id": 140,
@@ -4641,7 +4627,7 @@
                 "__typename": "Session"
               },
               "skillLevel": 5,
-              "rank": 4,
+              "rank": 6,
               "team": {
                 "id": 13138614,
                 "name": "Untouchables",
